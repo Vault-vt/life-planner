@@ -406,24 +406,65 @@ function vHome(){
 }
 /* ---------- Days / Week / Month ---------- */
 function dsel(){return P.dd||todayS()}
+const mixc=(a,b,k)=>{const x=rgbOf(a),y=rgbOf(b);if(!x||!y)return a;return'#'+[0,1,2].map(n=>Math.round(x[n]*(1-k)+y[n]*k).toString(16).padStart(2,'0')).join('')};
+const pastel=col=>mixc(tm(col),c.surface,isDk()?.74:.66);
+const mins=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const durOf=i=>{const a=mins(i.s),b=mins(i.e);return a!=null&&b!=null&&b>a?b-a:30};
+const durLbl=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')):m+' min';
+const kcol=k=>(IK[k]||IK.Task)[1],kic=k=>(IK[k]||IK.Task)[0];
+function dayHead(mode,S,T){
+  const segs=[['month','Month'],['week','Week'],['day','Day']];
+  return '<div style="display:flex;padding:4px;border-radius:14px;background:'+c.soft+';gap:2px">'+segs.map(m=>{const on=m[0]===mode;return'<button data-act="vw:'+m[0]+'" style="flex:1;height:34px;border-radius:11px;border:0;background:'+(on?c.selBg:'transparent')+';color:'+(on?c.selFg:c.ink)+';font-size:13px;font-weight:700">'+m[1]+'</button>'}).join('')+'</div>';
+}
+function navRow(mode,S,T){
+  const label=mode==='month'?mname(S):mode==='week'?fd(wkOf(S)[0])+' - '+fd(wkOf(S)[6]):dlong(S);
+  return '<div style="display:flex;align-items:center;gap:8px"><button data-act="ddn:-1" style="width:40px;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:18px">‹</button><button data-act="ddn:0" style="flex:1;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:13px;font-weight:700">'+label+(S===T&&mode==='day'?' · today':'')+'</button><button data-act="ddn:1" style="width:40px;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:18px">›</button></div>';
+}
+function catBar(days,thin){
+  const cnt={};days.forEach(d=>itemsOn(d).forEach(x=>{cnt[x.k]=(cnt[x.k]||0)+1}));
+  const tot=Object.values(cnt).reduce((a,b)=>a+b,0),ks=Object.keys(cnt);
+  if(!tot)return'<div style="height:8px;border-radius:4px;background:'+c.soft+'"></div>';
+  return '<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px">'+ks.map(k=>'<span style="width:'+(cnt[k]/tot*100)+'%;background:'+kcol(k)+'"></span>').join('')+'</div>'+(thin?'':'<div style="display:flex;justify-content:space-between;margin:5px 0 0;font-size:10px;font-weight:600;color:'+c.muted+'">'+ks.map(k=>'<span>'+k+' '+Math.round(cnt[k]/tot*100)+'%</span>').join('')+'</div>');
+}
 function vDay(mode){
   const T=todayS(),S=dsel();
-  let o='<div style="display:flex;padding:4px;border-radius:14px;background:'+c.soft+';gap:2px">'+[['day','Day'],['week','Week'],['month','Month']].map(m=>{const on=m[0]===mode;return'<button data-act="vw:'+m[0]+'" style="flex:1;height:34px;border-radius:11px;border:0;background:'+(on?c.selBg:'transparent')+';color:'+(on?c.selFg:c.ink)+';font-size:13px;font-weight:700">'+m[1]+'</button>'}).join('')+'</div>';
-  const step=mode==='day'?1:mode==='week'?7:30;
-  const label=mode==='month'?mname(S):mode==='week'?fd(wkOf(S)[0])+' - '+fd(wkOf(S)[6]):dlong(S);
-  o+='<div style="display:flex;align-items:center;gap:8px"><button data-act="ddn:-1" style="width:40px;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:18px">‹</button><button data-act="ddn:0" style="flex:1;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:13px;font-weight:700">'+label+(S===T&&mode==='day'?' · today':'')+'</button><button data-act="ddn:1" style="width:40px;height:40px;border-radius:13px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:18px">›</button></div>';
-  if(mode==='day'){const L=itemsOn(S),dn=L.filter(i=>isDone(i,S)).length;
-    o+=L.length?card(title(dn+' of '+L.length+' done',L.length+' items')+L.map((i,n)=>(n?hr:'')+itemRow(i,S)).join(''),'#8B73F0'):empty('calendar-days','Nothing on this day','Tap + to add an item.','#8B73F0');
-  }else if(mode==='week'){
-    wkOf(S).forEach((d,i)=>{const L=itemsOn(d),on=d===T;o+=card('<div data-act="dday:'+d+'" style="display:flex;align-items:center;gap:10px"><span style="width:44px;text-align:center"><span style="display:block;font-size:10px;font-weight:700;color:'+c.muted+'">'+DN[i]+'</span><span style="display:block;font-family:Fraunces,serif;font-size:22px;line-height:24px">'+new Date(d+'T12:00:00').getDate()+'</span></span><span style="flex:1;min-width:0;font-size:12px;line-height:17px;color:'+(L.length?c.ink:c.muted)+'">'+(L.length?L.slice(0,3).map(x=>(x.s?x.s+' ':'')+esc(x.t)).join('<br>')+(L.length>3?'<br>+'+(L.length-3)+' more':''):'Free')+'</span>'+(L.length?'<span style="font-size:11px;font-weight:700;color:'+c.muted+'">'+L.filter(x=>isDone(x,d)).length+'/'+L.length+'</span>':'')+'</div>',on?c.selBg:'#8B73F0')});
-  }else{
-    const first=S.slice(0,8)+'01',lead=wd(first),last=new Date(new Date(first+'T12:00:00').getFullYear(),new Date(first+'T12:00:00').getMonth()+1,0).getDate();
-    let cells=DL.split('').map(l=>'<span style="text-align:center;font-size:10px;font-weight:700;color:'+c.muted+'">'+l+'</span>').join('');
-    for(let i=0;i<lead;i++)cells+='<span></span>';
-    for(let n=1;n<=last;n++){const d=S.slice(0,8)+pad2(n),L=itemsOn(d),sel=d===S,tdy=d===T;cells+='<button data-act="dday:'+d+'" style="border:0;border-radius:12px;aspect-ratio:1;background:'+(sel?c.selBg:tdy?c.accSoft:c.soft)+';color:'+(sel?c.selFg:c.ink)+';font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">'+n+'<span style="display:flex;gap:2px;height:5px">'+L.slice(0,3).map(x=>'<span style="width:5px;height:5px;border-radius:3px;background:'+(sel?c.selFg:tm((IK[x.k]||IK.Task)[1]))+'"></span>').join('')+'</span></button>'}
-    o+=card('<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">'+cells+'</div>',c.selBg);
-    const L=itemsOn(S);o+=L.length?card(title(dlong(S),L.length+' items')+L.map((i,n)=>(n?hr:'')+itemRow(i,S)).join(''),'#8B73F0'):note('Nothing on '+dlong(S)+'.');
+  let o=dayHead(mode,S,T)+navRow(mode,S,T);
+  const sv2=(ic,s,col)=>sv(I(ic),s,col||'currentColor',1.8);
+  if(mode==='day'){
+    const L=itemsOn(S),strip=wkOf(S);
+    o+='<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">'+strip.map((d,n)=>{const on=d===S,td=d===T;return'<button data-act="dday:'+d+'" style="border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;color:'+c.muted+';font-size:11px;font-weight:500"><span>'+DN[n][0]+'</span><span style="width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:'+(on?c.selBg:td?c.accSoft:'transparent')+';color:'+(on?c.selFg:c.ink)+'">'+new Date(d+'T12:00:00').getDate()+'</span></button>'}).join('')+'</div>';
+    if(!L.length)return o+empty('calendar-days','Nothing on this day','Tap + to add an item.','#8B73F0');
+    o+='<div style="display:flex;flex-direction:column;margin-top:4px">'+L.map(i=>{
+      const col=kcol(i.k),dn=isDone(i,S),dur=durOf(i),H=Math.max(52,Math.min(104,44+dur*0.4)),st=i.s||'',en=i.e||(st?(('0'+Math.floor((mins(st)+dur)/60)%24).slice(-2)+':'+('0'+(mins(st)+dur)%60).slice(-2)):'');
+      return '<div style="display:grid;grid-template-columns:44px 16px minmax(0,1fr);column-gap:8px"><div style="text-align:right;padding-top:2px"><div style="font-size:13px;font-weight:700;line-height:16px">'+(st||'Any')+'</div><div style="font-size:11px;line-height:15px;color:'+c.muted+'">'+(st?en:'time')+'</div></div><div style="position:relative"><span style="position:absolute;left:7px;top:0;bottom:0;width:2px;background:'+c.line+'"></span><span style="position:absolute;left:2px;top:3px;width:12px;height:12px;border-radius:6px;background:'+col+';border:2px solid '+c.bg+';box-sizing:border-box;box-shadow:0 0 0 1px '+col+'"></span></div><div style="padding-bottom:8px"><div style="box-sizing:border-box;min-height:'+H+'px;border-radius:18px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;background:'+pastel(col)+';color:'+c.ink+'"><span data-act="sheet:item:'+i.id+'" style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0"><span style="flex:none;width:30px;height:30px;border-radius:11px;background:'+c.chip+';display:flex;align-items:center;justify-content:center">'+sv2(kic(i.k),17)+'</span><span style="min-width:0;flex:1"><span style="display:block;font-size:14px;font-weight:700;line-height:18px;'+(dn?'opacity:.55;text-decoration:line-through':'')+'">'+esc(i.t)+'</span><span style="display:block;font-size:11px;line-height:14px;color:'+c.muted+'">'+durLbl(dur)+(i.rep!=='once'?' · '+repLbl(i):'')+'</span></span></span>'+boxA(dn,'itd:'+i.id+':'+S)+'</div></div></div>'}).join('')+'</div>';
+    return o;
   }
+  if(mode==='week'){
+    const days=wkOf(S),HR0=6,HR1=23,PX=32,TOT=(HR1-HR0)*PX;
+    o+='<div>'+catBar(days)+'</div>';
+    o+='<div style="display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:3px"><span></span>'+days.map((d,n)=>{const on=d===S,td=d===T;return'<button data-act="dday:'+d+'" style="border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:13px;background:'+(on?c.selBg:td?c.accSoft:'transparent')+';color:'+(on?c.selFg:c.ink)+'"><span style="font-size:10px;font-weight:600;opacity:.8">'+DN[n]+'</span><span style="font-size:15px;font-weight:700">'+new Date(d+'T12:00:00').getDate()+'</span></button>'}).join('')+'</div>';
+    const axis=[];for(let h=HR0;h<HR1;h+=3)axis.push('<span style="position:absolute;right:3px;top:'+((h-HR0)*PX-5)+'px;font-size:9px;font-weight:600;color:'+c.muted+'">'+('0'+h).slice(-2)+':00</span>');
+    const cols=days.map(d=>{const L=itemsOn(d).filter(i=>i.s);return'<div style="position:relative;height:'+TOT+'px;border-radius:12px;overflow:hidden;background-color:'+(d===T?c.todayBg:'transparent')+';background-image:repeating-linear-gradient(to bottom,transparent 0,transparent '+(PX-1)+'px,'+c.line+' '+(PX-1)+'px,'+c.line+' '+PX+'px)">'+L.map(i=>{const col=kcol(i.k),top=Math.max(0,(mins(i.s)-HR0*60)/60*PX),hh=Math.max(20,durOf(i)/60*PX-2);return'<div data-act="dday:'+d+'" style="position:absolute;left:2px;right:2px;top:'+top+'px;height:'+hh+'px;box-sizing:border-box;border-radius:8px;background:'+pastel(col)+';border-left:3px solid '+col+';display:flex;align-items:flex-start;justify-content:center;padding-top:3px;overflow:hidden;color:'+c.ink+'">'+sv2(kic(i.k),13)+'</div>'}).join('')+'</div>'}).join('');
+    const now=new Date(),nm=now.getHours()*60+now.getMinutes(),showNow=days.includes(T)&&nm>=HR0*60&&nm<HR1*60,nt=(nm-HR0*60)/60*PX;
+    o+='<div style="position:relative;display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:3px"><div style="position:relative;height:'+TOT+'px">'+axis.join('')+'</div>'+cols+(showNow?'<span style="position:absolute;left:30px;right:0;top:'+nt+'px;height:2px;background:'+c.acc+';border-radius:1px"></span><span style="position:absolute;left:27px;top:'+(nt-3)+'px;width:8px;height:8px;border-radius:4px;background:'+c.acc+'"></span>':'')+'</div>';
+    const any=days.map(d=>itemsOn(d).filter(i=>!i.s).length);
+    if(any.some(n=>n))o+='<div style="font-size:11px;color:'+c.muted+';font-weight:600">Any time: '+days.map((d,n)=>any[n]?DN[n]+' ('+any[n]+')':'').filter(Boolean).join(' · ')+'</div>';
+    o+='<div style="font-size:11px;color:'+c.muted+';font-weight:500;text-align:center">Tap a day to see what is planned</div>';
+    return o;
+  }
+  const first=S.slice(0,8)+'01',lead=wd(first),last=new Date(new Date(first+'T12:00:00').getFullYear(),new Date(first+'T12:00:00').getMonth()+1,0).getDate();
+  const all=[];for(let n=1;n<=last;n++)all.push(S.slice(0,8)+pad2(n));
+  o+=catBar(all,true);
+  let cells=DL.split('').map(l=>'<span style="text-align:center;font-size:11px;font-weight:600;color:'+c.muted+'">'+l+'</span>').join('');
+  const tot=Math.ceil((lead+last)/7)*7;
+  for(let g=0;g<tot;g++){
+    const n=g-lead+1,inM=n>=1&&n<=last,d=inM?S.slice(0,8)+pad2(n):addD(first,n-1),dd=new Date(d+'T12:00:00').getDate(),L=itemsOn(d),sel=d===S,tdy=d===T;
+    cells+='<button data-act="dday:'+d+'" style="box-sizing:border-box;height:58px;border:0;border-radius:14px;padding:7px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px;background:'+(sel?c.selBg:tdy?c.accSoft:c.surface)+';box-shadow:0 4px 12px '+c.soft2+';opacity:'+(inM?1:.4)+';color:'+(sel?c.selFg:c.ink)+'"><span style="font-size:14px;font-weight:700">'+dd+'</span><span style="display:flex;flex-direction:column;align-items:center;gap:3px">'+[...new Set(L.map(x=>x.k))].slice(0,3).map(k=>'<span style="width:22px;height:3px;border-radius:2px;background:'+kcol(k)+'"></span>').join('')+'</span></button>';
+  }
+  o+='<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">'+cells+'</div>';
+  o+='<div style="display:flex;flex-wrap:wrap;gap:5px">'+Object.keys(IK).map(k=>'<span style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:10px;background:'+pastel(kcol(k))+';color:'+c.ink+';font-size:11px;font-weight:600">'+sv2(kic(k),12)+k+'</span>').join('')+'</div>';
+  const L=itemsOn(S);
+  o+='<div style="border-radius:20px;background:'+c.surface+';box-shadow:0 8px 22px '+c.soft2+';padding:10px 14px;display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:700">'+dlong(S)+' <span style="color:'+c.muted+';font-weight:500">· '+L.length+' item'+(L.length===1?'':'s')+'</span></div>'+(L.length?L.map(i=>'<div data-act="sheet:item:'+i.id+'" style="display:flex;align-items:center;gap:10px;font-size:12px"><span style="width:7px;height:7px;border-radius:4px;background:'+kcol(i.k)+'"></span><span style="width:40px;color:'+c.muted+';font-weight:500">'+(i.s||'Any')+'</span><span style="font-weight:600;'+(isDone(i,S)?'opacity:.55;text-decoration:line-through':'')+'">'+esc(i.t)+'</span></div>').join(''):'<div style="font-size:12px;color:'+c.muted+'">Nothing planned.</div>')+'</div>';
   return o;
 }
 function wkOf(s){const w=wd(s);return[0,1,2,3,4,5,6].map(i=>addD(s,i-w))}
