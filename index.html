@@ -68,9 +68,12 @@ function IDEAS0(){return[]}
 function MONEY0(){return{cur:'MRU',budget:0,open:0,ex:false,cats:{out:['Food','Transport','Beauty','Clothes','Family','Bills','Gifts','Group project','Other'],in:['Family','Pocket money','Gift','Group project','Other']},tx:[],sav:[]}}
 function JN0(){return{}}
 let D=SAVED.D||DD0();
+function fixD(){const B=DD0();['sp','goals','study','pr','rv'].forEach(k=>{if(D[k]==null)D[k]=B[k]});if(!D.money)D.money=MONEY0();if(!D.jn)D.jn={};if(!D.ideas)D.ideas=[];
 D.it=D.it||[];D.hb=D.hb||[];D.hob=D.hob||[];D.rm=D.rm||[];D.mood=D.mood||{};D.water=D.water||{};
 D.cr=D.cr||{r:{Morning:[],Evening:[]},sch:[],pr:[]};D.q=D.q||{goal:2,pg:{},juz:Array(30).fill(false),kh:0,stop:0,wird:[],hifz:[]};D.pd=D.pd||{cyc:[],sym:{}};D.rmd=D.rmd||{start:'',fast:{},acts:{},nights:{}};
 if(D.pr&&D.pr.manual===undefined){D.pr.manual=false;D.pr.adj=0}
+}
+fixD();
 
 if(!D.money)D.money=MONEY0();
 D.money.cats&&(D.money.cats.in=D.money.cats.in.map(n=>n==='Allowance'?'Pocket money':n));D.money.tx&&D.money.tx.forEach(x=>{if(x.cat==='Allowance')x.cat='Pocket money'});
@@ -96,11 +99,13 @@ function visTab(id){return id==='settings'||id==='more'||!P.hidden.includes(id)}
 let c,I;
 const sv=(d,s,col,w)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
 const tm=col=>{const a=rgbOf(col),b=rgbOf(c.primary);if(!a||!b)return col;const k=.45;return'#'+[0,1,2].map(i=>Math.round(a[i]*(1-k)+b[i]*k).toString(16).padStart(2,'0')).join('')};
-const tintC=d=>{const p=(h,i)=>parseInt(h.slice(1+i*2,3+i*2),16);const m=c.dk?0.74:0.8,b=c.surface;const t=(i)=>Math.round(p(d,i)*(1-m)+p(b,i)*m);return'rgb('+t(0)+','+t(1)+','+t(2)+')'};
+const isDk=()=>{const a=rgbOf(c.bg);return !!a&&(a[0]+a[1]+a[2])<300};
+const lite=col=>{if(!isDk())return col;const a=rgbOf(col);if(!a)return col;return'#'+[0,1,2].map(i=>Math.round(a[i]+(255-a[i])*.42).toString(16).padStart(2,'0')).join('')};
+const tintC=d=>{const p=(h,i)=>parseInt(h.slice(1+i*2,3+i*2),16);const m=isDk()?0.6:0.8,b=c.surface;const t=(i)=>Math.round(p(d,i)*(1-m)+p(b,i)*m);return'rgb('+t(0)+','+t(1)+','+t(2)+')'};
 const box=on=>'<span style="width:24px;height:24px;border-radius:12px;box-sizing:border-box;border:1.5px solid '+(on?c.ckBg:c.muted)+';background:'+(on?c.ckBg:'transparent')+';color:'+c.ckFg+';display:flex;align-items:center;justify-content:center;font-size:12px;flex:none">'+(on?'✓':'')+'</span>';
 const card=(inner,col0,extra,col=col0?tm(col0):c.selBg)=>'<div style="border-radius:22px;padding:14px;background:'+c.surface+';border-left:6px solid '+(col||c.selBg)+';box-shadow:0 8px 22px '+c.soft2+';'+(extra||'')+'">'+inner+'</div>';
 const title=(t,sub)=>'<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:15px;font-weight:700">'+t+'</span>'+(sub?'<span style="font-size:11px;font-weight:600;color:'+c.muted+'">'+sub+'</span>':'')+'</div>';
-const tile=(d,col0,s,col=tm(col0))=>'<span style="width:'+(s||40)+'px;height:'+(s||40)+'px;border-radius:13px;background:'+tintC(col)+';color:'+col+';display:flex;align-items:center;justify-content:center;flex:none">'+sv(I(d),(s||40)*0.48,'currentColor',1.8)+'</span>';
+const tile=(d,col0,s,col=tm(col0))=>'<span style="width:'+(s||40)+'px;height:'+(s||40)+'px;border-radius:13px;background:'+tintC(col)+';color:'+lite(col)+';display:flex;align-items:center;justify-content:center;flex:none">'+sv(I(d),(s||40)*0.48,'currentColor',1.8)+'</span>';
 const rowH=(d,col,t,sub,right,act)=>'<div '+(act?'data-act="'+act+'" ':'')+'style="display:flex;align-items:center;gap:12px;padding:9px 0">'+tile(d,col)+'<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700;line-height:17px">'+t+'</span><span style="display:block;font-size:11px;color:'+c.muted+';line-height:14px;margin-top:1px">'+sub+'</span></span>'+(right||'')+'</div>';
 let hr='';
 const bar=(p,col0,col=col0&&tm(col0))=>'<div style="height:8px;border-radius:4px;background:'+c.soft+';overflow:hidden"><span style="display:block;height:100%;width:'+Math.round(p*100)+'%;border-radius:4px;background:'+(col||c.selBg)+'"></span></div>';
@@ -375,7 +380,7 @@ const itemsOn=d=>D.it.filter(i=>occ(i,d)).sort(sortT);
 const isDone=(o,d)=>!!(o.done&&o.done[d]);
 const empty=(ic,t,s,col)=>card('<div style="text-align:center;padding:16px 8px"><span style="display:inline-flex;margin-bottom:8px">'+tile(ic,col||'#8B73F0',46)+'</span><div style="font-family:Fraunces,serif;font-size:20px">'+t+'</div><div style="font-size:12px;color:'+c.muted+';margin-top:4px;line-height:17px">'+s+'</div></div>',col||'#8B73F0');
 const FACEP=[['Happy','M10.5 13.5h.01M21.5 13.5h.01','M10 19 Q16 25 22 19'],['Calm','M10.5 13.5h.01M21.5 13.5h.01','M12 20.5 Q16 23 20 20.5'],['Grateful','M10.5 13h.01M21.5 13h.01','M9.5 18.5 Q16 27 22.5 18.5'],['Excited','M10.5 13h.01M21.5 13h.01','M9.5 18.5 Q16 28.5 22.5 18.5 Z'],['Okay','M10.5 13.5h.01M21.5 13.5h.01','M11.5 22 H20.5'],['Tired','M9 14.5h3M20 14.5h3','M13 22.5 Q16 21.5 19 22.5'],['Sad','M10.5 15h.01M21.5 15h.01','M11 23.5 Q16 19.5 21 23.5'],['Anxious','M10.5 14h.01M21.5 14h.01','M10.5 22 Q12.5 20 14.5 22 T18.5 22 T22 22'],['Angry','M10.5 15h.01M21.5 15h.01','M11.5 23 Q16 20.5 20.5 23'],['Unwell','M10.5 14h.01M21.5 14h.01','M11 22.5 q1.7-1.7 3.3 0t3.3 0 3.3 0']];
-function moodRow(){const T=todayS(),cur=D.mood[T];return'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px">'+FACEP.map((f,i)=>{const on=cur===i;return'<button data-act="mood:'+i+'" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:'+c.ink+'"><svg width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="'+(on?c.onPrimary:c.ink)+'" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="14.2" fill="'+(on?c.primary:'none')+'" stroke="'+(on?c.primary:c.ink)+'" stroke-width="1.4"/><path d="'+f[1]+'" stroke-width="2.7"/><path d="'+f[2]+'" stroke-width="1.7"/></svg><span style="font-size:10px;font-weight:'+(on?700:600)+'">'+f[0]+'</span></button>'}).join('')+'</div>'}
+function moodRow(){const T=todayS(),cur=D.mood[T];return'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px">'+FACEP.map((f,i)=>{const on=cur===i;return'<button data-act="mood:'+i+'" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:'+c.ink+'"><svg width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="'+(on?c.onPrimary:(isDk()?c.primary:c.ink))+'" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="14.2" fill="'+(on?c.primary:(isDk()?c.soft:'none'))+'" stroke="'+(on?c.primary:(isDk()?c.primary:c.ink))+'" stroke-width="1.4"/><path d="'+f[1]+'" stroke-width="2.7"/><path d="'+f[2]+'" stroke-width="1.7"/></svg><span style="font-size:10px;font-weight:'+(on?700:600)+'">'+f[0]+'</span></button>'}).join('')+'</div>'}
 function waterCard(){const T=todayS(),n=D.water[T]||0,g=D.wg||8;return card('<div style="display:flex;align-items:center;gap:12px">'+tile('droplet','#4FA8E8')+'<span style="flex:1"><span style="display:block;font-size:14px;font-weight:700">Water</span><span style="display:block;font-size:11px;color:'+c.muted+'">'+n+' of '+g+' glasses · '+(n*0.25).toFixed(2).replace(/0$/,'')+' L</span></span><span style="display:flex;gap:6px;align-items:center"><button data-act="wat:-1" style="width:38px;height:38px;border-radius:12px;border:0;background:'+c.soft+';color:'+c.ink+';font-size:18px">-</button><button data-act="wat:1" style="height:38px;border-radius:12px;border:0;padding:0 14px;background:'+c.selBg+';color:'+c.selFg+';font-size:13px;font-weight:700">+ 1 glass</button></span></div><div style="display:flex;gap:5px;margin-top:10px">'+Array.from({length:g},(_,i)=>'<span style="flex:1;height:8px;border-radius:4px;background:'+(i<n?tm('#4FA8E8'):c.soft)+'"></span>').join('')+'</div>','#4FA8E8')}
 function itemRow(i,d,showT){const k=IK[i.k]||IK.Task,t=(i.s?i.s+(i.e?' - '+i.e:''):'Any time');return'<div style="display:flex;align-items:center;gap:12px;padding:9px 0"><span data-act="sheet:item:'+i.id+'" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">'+tile(k[0],k[1])+'<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700;line-height:17px;'+(isDone(i,d)?'opacity:.55;text-decoration:line-through':'')+'">'+esc(i.t)+'</span><span style="display:block;font-size:11px;color:'+c.muted+';margin-top:1px">'+t+(i.rep!=='once'?' · '+repLbl(i):'')+'</span></span></span>'+boxA(isDone(i,d),'itd:'+i.id+':'+d)+'</div>'}
 function dayCard(d,L){return card(L.map((i,n)=>(n?hr:'')+itemRow(i,d)).join(''),c.selBg)}
@@ -658,7 +663,7 @@ function backupData(){return JSON.stringify({app:'lifeplanner',v:1,at:new Date()
 function importData(text,fromSheet){
   let o;try{o=JSON.parse(text)}catch(e){return'That is not a backup'}
   if(!o||o.app!=='lifeplanner'||!o.D)return'That is not a backup';
-  Object.assign(P,o.P||{});Object.keys(TICK).forEach(k=>delete TICK[k]);Object.assign(TICK,o.T||{});D=o.D;
+  Object.assign(P,o.P||{});Object.keys(TICK).forEach(k=>delete TICK[k]);Object.assign(TICK,o.T||{});D=o.D;fixD();
   P.sheet=null;P.pm=null;window.__unlocked={};save();render();toastMsg('Backup restored');return undefined;
 }
 
@@ -685,7 +690,7 @@ function setView(v){
 function rgbOf(s){let m=String(s).match(/^#([0-9a-f]{6})$/i);if(m){const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255]}m=String(s).match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);return m?[+m[1],+m[2],+m[3]]:null}
 function recolor(root,col){
   const keep=new Set();Object.values(c).forEach(v=>{if(typeof v==='string'){const r=rgbOf(v);if(r)keep.add(r.join(','))}});
-  const fix=s=>s.replace(/#[0-9a-fA-F]{6}\b|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)/g,m=>{const r=rgbOf(m);if(!r||keep.has(r.join(',')))return m;const lum=(.299*r[0]+.587*r[1]+.114*r[2])/255;if(Math.max(...r)-Math.min(...r)<(lum>.78?7:30))return m;return(c.dk?lum<.4:lum>.78)?tintC(col):col});
+  const fix=s=>s.replace(/#[0-9a-fA-F]{6}\b|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)/g,m=>{const r=rgbOf(m);if(!r||keep.has(r.join(',')))return m;const lum=(.299*r[0]+.587*r[1]+.114*r[2])/255;if(Math.max(...r)-Math.min(...r)<(lum>.78?7:30))return m;return(isDk()?lum<.4:lum>.78)?tintC(col):col});
   root.querySelectorAll('[style]').forEach(e=>{const s=e.getAttribute('style'),n=fix(s);if(n!==s)e.setAttribute('style',n)});
   root.querySelectorAll('[stroke],[fill]').forEach(e=>{['stroke','fill'].forEach(a=>{const v=e.getAttribute(a);if(v&&/^#|^rgb/.test(v)){const n=fix(v);if(n!==v)e.setAttribute(a,n)}})});
 }
