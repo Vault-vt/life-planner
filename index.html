@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;overscroll-behavi
 #phone .vin{animation:vin .28s cubic-bezier(.2,.8,.2,1) both}
 #phone .sin{animation:sin .32s cubic-bezier(.2,.9,.25,1) both}
 #phone .bin{animation:bin .25s ease both}
-#phone [data-act],#phone button{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .14s,background-color .2s,box-shadow .2s;user-select:none;-webkit-user-select:none}
+#phone [data-act],#phone button{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .14s;user-select:none;-webkit-user-select:none}
 #phone button:active,#phone [data-act]:active{transform:scale(.97);opacity:.9}
 #phone [data-act^="sheet:item"]:active,#phone [data-act="close"]:active{transform:none;opacity:1}
 #phone input,#phone textarea,#phone select{font-size:16px}
@@ -1209,7 +1209,7 @@ async function fbInit(){
     A.getRedirectResult(FB.auth).catch(()=>{});
     A.onAuthStateChanged(FB.auth,u=>{
       FB.user=u||null;
-      if(u){try{if(!P.nm&&u.displayName){P.nm=u.displayName.split(' ')[0].slice(0,20);save()}}catch(e){}try{localStorage.setItem('lp4in','1')}catch(e){}gateShow(false);gateBusy=false;gateMsg='';fbSt('wait');fbListen();try{render()}catch(e){}}
+      if(u){try{if(!P.nm&&!localStorage.getItem('lp4asked')){localStorage.setItem('lp4asked','1');setTimeout(()=>{if(!P.nm&&!P.sheet){P.sheet='myname';P.sarg='x';render()}},1500)}}catch(e){}try{localStorage.setItem('lp4in','1')}catch(e){}gateShow(false);gateBusy=false;gateMsg='';fbSt('wait');fbListen();try{render()}catch(e){}}
       else{if(FB.unsub){FB.unsub();FB.unsub=null}try{localStorage.removeItem('lp4in')}catch(e){}gateShow(true)}
     });
     window.addEventListener('online',()=>{if(FB.user)fbPush()});
