@@ -24,6 +24,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;overscroll-behavi
 #phone *{-webkit-tap-highlight-color:transparent}
 #phone button{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sin{from{transform:translateY(100%)}to{transform:none}}
+@keyframes bin{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+#phone .vin{animation:vin .28s cubic-bezier(.2,.8,.2,1) both}
+#phone .sin{animation:sin .32s cubic-bezier(.2,.9,.25,1) both}
+#phone .bin{animation:bin .25s ease both}
+#phone [data-act],#phone button{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .14s,background-color .2s,box-shadow .2s;user-select:none;-webkit-user-select:none}
+#phone button:active,#phone [data-act]:active{transform:scale(.97);opacity:.9}
+#phone [data-act^="sheet:item"]:active,#phone [data-act="close"]:active{transform:none;opacity:1}
+#phone input,#phone textarea,#phone select{font-size:16px}
+#phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#phone input,#phone textarea{-webkit-user-select:text;user-select:text}
+body.desk #phone [data-act]:hover{filter:brightness(.97)}
 #top,#panel{display:none}
 #row{display:flex;align-items:center;justify-content:center}
 body.desk #side{display:flex;flex-direction:column;align-items:center;width:84px;flex:none;height:100%;box-sizing:border-box;padding:20px 0;gap:8px}
@@ -866,6 +881,8 @@ function render(fresh){
   if(P.sheet&&FORMS[P.sheet])root.insertAdjacentHTML('beforeend',formHTML(FORMS[P.sheet](P.sarg)));
   if(P.pm)root.insertAdjacentHTML('beforeend',pinHTML());
   inner.scrollTop=fresh?(scrollMem[P.view]||0):prevScroll;
+  if(fresh&&pad&&!isDesk()||fresh&&isDesk()){const tgt=pad||inner;tgt.classList.add('vin')}
+  {const sk=P.sheet?P.sheet+':'+P.sarg:'';if(sk&&sk!==window.__lsk){root.querySelectorAll('[data-sheet]').forEach(s=>s.classList.add('sin'));const bd=root.querySelector('[data-act="close"]');if(bd)bd.classList.add('bin')}window.__lsk=sk}
   const spans=phone.querySelectorAll('nav > div > span');
   const lefts=[...spans].slice(0,3).map(s=>s.style.left);
   if(navPrev&&spans.length>=3){[...spans].slice(0,3).forEach((s,i)=>{const to=lefts[i];s.style.transition='none';s.style.left=navPrev[i];void s.offsetWidth;s.style.transition='left .38s cubic-bezier(.3,1.3,.5,1)';s.style.left=to})}
@@ -994,7 +1011,7 @@ function act(a){
   if(k==='bakcp'){const t=backupData();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{P.lastBak=todayS();save();render();toastMsg('Backup copied')},()=>{P.sheet='bakshow';render()})}else{P.sheet='bakshow';render()}return}
 }
 function toastMsg(t){const root=phone.firstElementChild;const d=document.createElement('div');d.textContent=t;d.setAttribute('style','position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:'+c.selBg+';color:'+c.selFg+';padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:50');root.appendChild(d);setTimeout(()=>d.remove(),1600)}
-function onTap(e){
+function onTap(e){try{if(e.target.closest&&e.target.closest('[data-act]')&&navigator.vibrate)navigator.vibrate(6)}catch(_){}
   const el=e.target;
   if(el.closest&&el.closest('label,input,textarea,select'))return;
   const ac=el.closest('[data-act]');
