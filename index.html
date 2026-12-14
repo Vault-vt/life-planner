@@ -120,7 +120,7 @@ const SEGS={day:['view',{Month:'month',Week:'week',Day:'day'}],week:['view',{Mon
  care:['ctab',{Routine:'routine',Schedule:'schedule',Products:'products'}],period:['ptab',{Today:'today',Calendar:'calendar',History:'history'}],ramadan:['rmtab',{Today:'today',Month:'month',Nights:'nights'}]};
 const FACE=['Happy','Calm','Grateful','Excited','Okay','Tired','Sad','Anxious','Angry','Unwell'];
 const TABLIST=[['sports','Sports','dumbbell','#FF9A62'],['goals','Goals','flag','#8B73F0'],['prayer','Prayer','mosque','#2FC7B8'],['review','Weekly review','clipboard-list','#F27C9E'],['period','Period','flower-2','#D77ACB'],['ramadan','Ramadan','moon-star','#F2B63C'],['study','Study','graduation-cap','#4FA8E8'],['settings','Settings','settings','#8A8FA3']];
-function save(){try{localStorage.setItem('lp4',JSON.stringify({P:Object.assign({},P,{sheet:null,detail:'none',pm:null,sarg:null}),T:TICK,D}))}catch(e){}}
+function save(){try{localStorage.setItem('lp4',JSON.stringify({P:Object.assign({},P,{sheet:null,detail:'none',pm:null,sarg:null}),T:TICK,D}))}catch(e){}try{FBhook()}catch(_){}}
 const isDesk=()=>window.innerWidth>=980;
 function width(){if(isDesk())return Math.min(980,window.innerWidth-250);return window.innerWidth<390?390:Math.min(480,window.innerWidth)}
 function visTab(id){return id==='settings'||id==='more'||!P.hidden.includes(id)}
@@ -715,6 +715,7 @@ function askText(k){const T=todayS(),L=itemsOn(T);const plan=L.map(i=>(i.s?i.s+'
  return'Hi Claude!'}
 function act2(k,x,y){
   if(k==='deskplus'){if(PLUSV.includes(P.view))plusAct();else{P.sheet='item';P.sarg='new';render()}return 1}
+  if(k==='acct'){if(x==='sync'){clearTimeout(FB.pt);fbPush();toastMsg('Syncing…')}else if(x==='out'){if(confirm('Sign out? Your data stays in your account.'))fbOut()}return 1}
   if(k==='scedit'){P.scE=!P.scE;save();render();return 1}
   if(k==='sc'){let a=(P.sc&&P.sc.length?P.sc.slice():['done','notes','water','new']);const i=a.indexOf(x);if(i>=0)a.splice(i,1);else if(a.length<4)a.push(x);else return toastMsg('Choose up to 4');P.sc=a;save();render();return 1}
   if(k==='hmn'){P.hm=x;save();render();return 1}
@@ -866,7 +867,7 @@ function render(fresh){
     const head=pad.firstElementChild;
     const back=document.createElement('button');back.dataset.act='go:more';back.setAttribute('style','align-self:flex-start;height:30px;border-radius:11px;border:0;padding:0 12px;background:'+c.soft+';color:'+c.ink+';font-size:12px;font-weight:700;order:-1');back.textContent='‹ More';pad.insertBefore(back,head)}
   if(P.view==='settings')[...inner.querySelectorAll('div')].forEach(d=>{const t=d.textContent.trim();if(d.children.length<=3&&/^(Ramadan tab|Backup)(Off|Export)/.test(t)){d.remove()}});
-  if(P.view==='settings')inner.insertAdjacentHTML('beforeend','<div style="padding:12px 18px 0">'+vTabsCard()+'</div>');
+  if(P.view==='settings')inner.insertAdjacentHTML('beforeend','<div style="padding:12px 18px 0">'+vAccountCard()+'</div><div style="padding:12px 18px 0">'+vTabsCard()+'</div>');
   const pb=root.querySelector('button[aria-label="Add to this day"]');if(pb&&(!PLUSV.includes(P.view)||isDesk()))pb.style.display='none';
   /* bottom bar: show the chosen tabs */
   const nav=phone.querySelector('nav');
@@ -1086,6 +1087,134 @@ function fit(){
 }
 window.addEventListener('resize',fit);
 fit();render(true);
+
+/* ===== Account + cloud sync (Firebase) ===== */
+const FB_CONFIG={apiKey:"AIzaSyAh_kSPArphy4xFvKh98ZxEJcKVDqDUssc",authDomain:"kerima-planner.firebaseapp.com",projectId:"kerima-planner",storageBucket:"kerima-planner.firebasestorage.app",messagingSenderId:"215878617425",appId:"1:215878617425:web:202a27ee5c49d14684eb70"};
+const FBV='10.14.1',DEVID=(()=>{try{let d=localStorage.getItem('lp4dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('lp4dev',d)}return d}catch(e){return'dev'}})();
+const FB={on:!!FB_CONFIG,user:null,st:'off',m:null,db:null,auth:null,unsub:null,pt:null,applying:false,lastErr:'',pending:null};
+const SYNC_P=['theme','hidden','nav','nm','sc','plan'];
+const LG={
+ en:{dir:'ltr',t:'Sign in to your planner',s:'Your data follows you on every device.',em:'Email',pw:'Password',in:'Sign in',up:'Create account',g:'Continue with Google',fg:'Forgot password?',or:'or',have:'Already have an account? Sign in',no:'New here? Create an account',sent:'Reset link sent. Check your email.',needem:'Type your email first.',busy:'One moment…',
+  e:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/weak-password':'Password needs at least 6 characters.','auth/invalid-email':'This email does not look right.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many tries. Wait a bit.','auth/popup-closed-by-user':'Sign-in was cancelled.','auth/unauthorized-domain':'This website is not allowed in Firebase yet.','auth/operation-not-allowed':'This sign-in method is not turned on in Firebase.'},def:'Something went wrong. Try again.'},
+ fr:{dir:'ltr',t:'Connectez-vous à votre agenda',s:'Vos données vous suivent sur tous vos appareils.',em:'E-mail',pw:'Mot de passe',in:'Se connecter',up:'Créer un compte',g:'Continuer avec Google',fg:'Mot de passe oublié ?',or:'ou',have:'Déjà un compte ? Se connecter',no:'Nouveau ? Créer un compte',sent:'Lien envoyé. Vérifiez votre e-mail.',needem:"Saisissez d'abord votre e-mail.",busy:'Un instant…',
+  e:{'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/email-already-in-use':'Cet e-mail a déjà un compte. Connectez-vous.','auth/weak-password':'Au moins 6 caractères.','auth/invalid-email':"Cet e-mail n'est pas valide.",'auth/network-request-failed':'Pas de connexion internet.','auth/too-many-requests':'Trop de tentatives. Patientez.','auth/popup-closed-by-user':'Connexion annulée.','auth/unauthorized-domain':"Ce site n'est pas encore autorisé dans Firebase.",'auth/operation-not-allowed':"Cette méthode n'est pas activée dans Firebase."},def:"Une erreur s'est produite. Réessayez."},
+ ar:{dir:'rtl',t:'سجّلي الدخول إلى مخططك',s:'بياناتك تتبعك على كل أجهزتك.',em:'البريد الإلكتروني',pw:'كلمة المرور',in:'تسجيل الدخول',up:'إنشاء حساب',g:'المتابعة مع Google',fg:'نسيت كلمة المرور؟',or:'أو',have:'لديك حساب؟ سجّلي الدخول',no:'جديدة هنا؟ أنشئي حسابًا',sent:'أُرسل رابط إعادة التعيين. افتحي بريدك.',needem:'اكتبي بريدك أولًا.',busy:'لحظة…',
+  e:{'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/email-already-in-use':'هذا البريد لديه حساب بالفعل. سجّلي الدخول.','auth/weak-password':'كلمة المرور 6 أحرف على الأقل.','auth/invalid-email':'البريد غير صالح.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.','auth/too-many-requests':'محاولات كثيرة. انتظري قليلًا.','auth/popup-closed-by-user':'أُلغي تسجيل الدخول.','auth/unauthorized-domain':'هذا الموقع غير مسموح به في Firebase بعد.','auth/operation-not-allowed':'طريقة الدخول هذه غير مفعّلة في Firebase.'},def:'حدث خطأ. حاولي مجددًا.'}
+};
+function lgKey(){try{const s=localStorage.getItem('lp4lang');if(LG[s])return s}catch(e){}const n=(navigator.language||'en').slice(0,2);return LG[n]?n:'en'}
+function lgSet(k){try{localStorage.setItem('lp4lang',k)}catch(e){}gateDraw()}
+let gateMode='in',gateBusy=false,gateMsg='',gateOk=false;
+function gateEl(){let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';g.style.cssText='position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;background:'+(isDk()?'#17141f':'#f6f2f7')+';font-family:Figtree,system-ui,sans-serif';document.body.appendChild(g)}return g}
+function gateShow(on){const g=gateEl();g.style.display=on?'block':'none';if(on)gateDraw()}
+function gateDraw(){
+  const g=gateEl(),k=lgKey(),L=LG[k],dk=isDk();
+  const ink=dk?'#f1ecf7':'#403A60',mut=dk?'#a79fb8':'#7a7390',sf=dk?'#241f30':'#fff',ln=dk?'#3a3349':'#e4dde9',pl='#403A60',pk='#E9A8B9';
+  const keepEm=(document.getElementById('g-em')||{}).value||'',keepPw=(document.getElementById('g-pw')||{}).value||'';
+  g.dir=L.dir;g.style.background=dk?'#17141f':'#f6f2f7';
+  const lb=(c,t)=>'<button data-g="lang:'+c+'" style="border:0;border-radius:10px;padding:7px 12px;font:700 12px Figtree,system-ui;cursor:pointer;background:'+(k===c?pl:'transparent')+';color:'+(k===c?pk:mut)+'">'+t+'</button>';
+  const inp='width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid '+ln+';background:'+sf+';color:'+ink+';padding:0 14px;font-size:16px;font-family:inherit;outline:none';
+  g.innerHTML='<div style="max-width:420px;margin:0 auto;padding:28px 22px 40px;display:flex;flex-direction:column;gap:14px;min-height:100%;box-sizing:border-box;justify-content:center">'
+   +'<div style="display:flex;justify-content:center;gap:4px;background:'+(dk?'#241f30':'#ece6f0')+';border-radius:13px;padding:4px;align-self:center">'+lb('ar','العربية')+lb('en','English')+lb('fr','Français')+'</div>'
+   +'<div style="width:72px;height:72px;border-radius:22px;background:'+pl+';align-self:center;display:flex;align-items:center;justify-content:center;margin-top:10px"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="'+pk+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></div>'
+   +'<div style="text-align:center;font:600 26px Fraunces,Georgia,serif;color:'+ink+'">'+L.t+'</div>'
+   +'<div style="text-align:center;font-size:14px;color:'+mut+';margin-top:-6px">'+L.s+'</div>'
+   +'<input id="g-em" type="email" autocomplete="email" inputmode="email" placeholder="'+L.em+'" style="'+inp+';direction:ltr;text-align:'+(L.dir==='rtl'?'right':'left')+'">'
+   +'<input id="g-pw" type="password" autocomplete="'+(gateMode==='up'?'new-password':'current-password')+'" placeholder="'+L.pw+'" style="'+inp+';direction:ltr;text-align:'+(L.dir==='rtl'?'right':'left')+'">'
+   +(gateMsg?'<div style="font-size:13px;font-weight:600;color:'+(gateOk?'#2c9a6b':'#d4506b')+';text-align:center">'+gateMsg+'</div>':'')
+   +'<button data-g="go" style="height:52px;border:0;border-radius:16px;background:'+pl+';color:'+pk+';font:700 16px Figtree,system-ui;cursor:pointer;opacity:'+(gateBusy?.6:1)+'">'+(gateBusy?L.busy:(gateMode==='up'?L.up:L.in))+'</button>'
+   +'<div style="display:flex;align-items:center;gap:10px;color:'+mut+';font-size:12px"><div style="flex:1;height:1px;background:'+ln+'"></div>'+L.or+'<div style="flex:1;height:1px;background:'+ln+'"></div></div>'
+   +'<button data-g="google" style="height:52px;border-radius:16px;border:1.5px solid '+ln+';background:'+sf+';color:'+ink+';font:700 15px Figtree,system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>'+L.g+'</button>'
+   +'<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600"><button data-g="mode" style="background:none;border:0;color:'+ink+';cursor:pointer;font:inherit;padding:6px 0;text-align:start">'+(gateMode==='up'?L.have:L.no)+'</button><button data-g="reset" style="background:none;border:0;color:'+mut+';cursor:pointer;font:inherit;padding:6px 0">'+L.fg+'</button></div></div>';
+  const e=document.getElementById('g-em'),p=document.getElementById('g-pw');e.value=keepEm;p.value=keepPw;
+  p.addEventListener('keydown',ev=>{if(ev.key==='Enter')gateGo()});
+}
+function gateErr(e){const L=LG[lgKey()];gateOk=false;gateMsg=(L.e[e&&e.code])||L.def;gateBusy=false;gateDraw()}
+async function gateGo(){
+  if(gateBusy||!FB.m)return;const L=LG[lgKey()];const em=document.getElementById('g-em').value.trim(),pw=document.getElementById('g-pw').value;
+  if(!em||!pw){gateOk=false;gateMsg=L.e['auth/invalid-credential'];return gateDraw()}
+  gateBusy=true;gateMsg='';gateDraw();
+  try{const A=FB.m.A;if(gateMode==='up')await A.createUserWithEmailAndPassword(FB.auth,em,pw);else await A.signInWithEmailAndPassword(FB.auth,em,pw)}catch(e){gateErr(e)}
+}
+async function gateGoogle(){
+  if(!FB.m)return;gateBusy=false;gateMsg='';const A=FB.m.A;const pr=new A.GoogleAuthProvider();
+  try{await A.signInWithPopup(FB.auth,pr)}catch(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){try{await A.signInWithRedirect(FB.auth,pr)}catch(e2){gateErr(e2)}}else gateErr(e)}
+}
+async function gateReset(){
+  const L=LG[lgKey()];const em=document.getElementById('g-em').value.trim();if(!em){gateOk=false;gateMsg=L.needem;return gateDraw()}
+  try{await FB.m.A.sendPasswordResetEmail(FB.auth,em);gateOk=true;gateMsg=L.sent;gateDraw()}catch(e){gateErr(e)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;
+  if(a.startsWith('lang:'))lgSet(a.slice(5));else if(a==='go')gateGo();else if(a==='google')gateGoogle();else if(a==='reset')gateReset();else if(a==='mode'){gateMode=gateMode==='up'?'in':'up';gateMsg='';gateDraw()}});
+
+/* data <-> cloud */
+function snapData(){const p={};SYNC_P.forEach(k=>{if(P[k]!==undefined)p[k]=P[k]});return JSON.stringify({p,T:TICK,D})}
+function lrev(){try{return +localStorage.getItem('lp4rev')||0}catch(e){return 0}}
+function setrev(n){try{localStorage.setItem('lp4rev',String(n))}catch(e){}}
+function FBhook(){if(!FB.on||!FB.user||FB.applying)return;setrev(Date.now());clearTimeout(FB.pt);FB.pt=setTimeout(fbPush,1200);fbSt('wait')}
+function fbSt(s){FB.st=s;try{const el=document.getElementById('acct-st');if(el)el.textContent=acctTxt()}catch(e){}}
+function acctTxt(){return FB.st==='ok'?'Synced':FB.st==='wait'?'Saving…':FB.st==='off'?'Offline':FB.st==='err'?'Could not sync: '+FB.lastErr:'Connecting…'}
+async function fbPush(){
+  if(!FB.user||!FB.m)return;const F=FB.m.F;
+  try{await F.setDoc(F.doc(FB.db,'users',FB.user.uid),{data:snapData(),rev:lrev()||Date.now(),dev:DEVID,email:FB.user.email||''});fbSt('ok')}catch(e){FB.lastErr=(e&&e.code)||'error';fbSt(navigator.onLine?'err':'off')}
+}
+function fbApply(o,rev){
+  const typing=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if(typing||P.sheet){clearTimeout(FB.pending);FB.pending=setTimeout(()=>fbApply(o,rev),2500);return}
+  FB.applying=true;
+  try{
+    Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,o.D||{});
+    Object.keys(TICK).forEach(k=>delete TICK[k]);Object.assign(TICK,o.T||{});
+    Object.assign(P,o.p||{});fixD();setrev(rev);save();
+  }catch(e){}
+  FB.applying=false;try{render()}catch(e){}
+}
+function fbListen(){
+  const F=FB.m.F;if(FB.unsub)FB.unsub();let first=true;
+  FB.unsub=F.onSnapshot(F.doc(FB.db,'users',FB.user.uid),snap=>{
+    const d=snap.exists()?snap.data():null;
+    if(first){first=false;
+      if(!d){setrev(Date.now());fbPush();return}
+      let o=null;try{o=JSON.parse(d.data)}catch(e){}
+      if(o&&(d.rev||0)>lrev()){try{if(lrev()===0)localStorage.setItem('lp4_before_login',localStorage.getItem('lp4')||'')}catch(e){}fbApply(o,d.rev||0)}
+      else if(lrev()>(d.rev||0))fbPush();
+      fbSt('ok');return}
+    if(snap.metadata.hasPendingWrites||!d)return;
+    if(d.dev===DEVID)return;
+    if((d.rev||0)>lrev()){let o=null;try{o=JSON.parse(d.data)}catch(e){}if(o)fbApply(o,d.rev||0)}
+    fbSt('ok');
+  },e=>{FB.lastErr=(e&&e.code)||'error';fbSt('err')});
+}
+async function fbInit(){
+  if(!FB.on)return;
+  const hadIn=(()=>{try{return localStorage.getItem('lp4in')==='1'}catch(e){return false}})();
+  if(!hadIn)gateShow(true);
+  try{
+    const b='https://www.gstatic.com/firebasejs/'+FBV+'/';
+    const [AP,A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+    const app=AP.initializeApp(FB_CONFIG);FB.m={AP,A,F};FB.auth=A.getAuth(app);
+    try{FB.db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){FB.db=F.getFirestore(app)}
+    A.getRedirectResult(FB.auth).catch(()=>{});
+    A.onAuthStateChanged(FB.auth,u=>{
+      FB.user=u||null;
+      if(u){try{localStorage.setItem('lp4in','1')}catch(e){}gateShow(false);gateBusy=false;gateMsg='';fbSt('wait');fbListen();try{render()}catch(e){}}
+      else{if(FB.unsub){FB.unsub();FB.unsub=null}try{localStorage.removeItem('lp4in')}catch(e){}gateShow(true)}
+    });
+    window.addEventListener('online',()=>{if(FB.user)fbPush()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&FB.user&&FB.st==='wait'){clearTimeout(FB.pt);fbPush()}});
+  }catch(e){FB.lastErr='load';FB.st='off';if(!hadIn)gateDraw()}
+}
+async function fbOut(){
+  try{if(FB.user){clearTimeout(FB.pt);await fbPush()}}catch(e){}
+  try{if(FB.unsub)FB.unsub();await FB.m.A.signOut(FB.auth)}catch(e){}
+  try{['lp4','lp4rev','lp4in'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  location.reload();
+}
+function vAccountCard(){
+  try{if(!FB.on)return ''}catch(e){return ''}
+  const em=FB.user?(FB.user.email||''):'';
+  return card('<div style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:700;font-size:15px">Account</div><div style="font-size:13px;color:'+c.muted+'">'+(em||'Not signed in')+'</div><div id="acct-st" style="font-size:12px;font-weight:600;color:'+c.muted+'">'+acctTxt()+'</div><div style="display:flex;gap:8px">'+btn('Sync now','acct:sync')+btn('Sign out','acct:out')+'</div></div>');
+}
+fbInit();
 
 try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 </script>
