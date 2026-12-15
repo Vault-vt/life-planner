@@ -241,6 +241,13 @@ function vStudy(){
 const TABS=[['day','Days','calendar-days','#8B73F0'],['tracks','Tracks','route','#2FD9A8'],['quran','Quran','book-open','#1FA38F'],['home','Home','house','#6C8CF2'],['care','Self-care','flower-2','#E86F9A'],['reminders','Reminders','bell','#E0724F'],['sports','Sports','dumbbell','#FF9A62'],['goals','Goals','flag','#A56FE0'],['money','Money','wallet','#2FC7B8'],['journal','Journal','book-heart','#C58B5B'],['ideas','Ideas','lightbulb','#F2B63C'],['prayer','Prayer','mosque','#2FC7B8'],['review','Weekly review','clipboard-list','#C58B5B'],['period','Period','droplets','#D77ACB'],['ramadan','Ramadan','moon-star','#F2B63C'],['study','Study','graduation-cap','#4FA8E8']];
 const TAB=id=>TABS.find(t=>t[0]===id)||[id,id,'circle','#8A8FA3'];
 function barIds(){return P.nav.filter(id=>visTab(id)).slice(0,8)}
+function deskIds(){const b=P.nav.filter(id=>id!=='more'&&id!=='settings'&&visTab(id)&&TABS.some(t=>t[0]===id));return b.concat(TABS.map(t=>t[0]).filter(id=>visTab(id)&&!b.includes(id)))}
+function ih0(){return window.innerHeight<760?44:56}
+function isDark(){return P.mode==='dark'||(P.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function modeTog(act){const dk=isDark(),ic=(d,side)=>'<span style="position:absolute;'+side+':8px;top:7px;color:'+c.muted+';display:flex">'+sv(d,14,'currentColor',2)+'</span>';
+  return'<button '+(act?'data-act="'+act+'" ':'')+'aria-label="Light or dark" title="Light or dark" style="position:relative;width:58px;height:30px;border-radius:15px;border:1px solid '+c.line+';background:'+c.soft+';padding:0;flex:none;cursor:pointer">'+ic(I('sun'),'left')+ic(I('moon'),'right')+'<span data-knob="1" style="position:absolute;top:2px;left:'+(dk?'30px':'2px')+';width:24px;height:24px;border-radius:12px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px '+c.soft2+'">'+sv(I(dk?'moon':'sun'),14,'currentColor',2)+'</span></button>'}
+function slideMode(btn){if(window.__sliding)return;const dk=isDark(),k=btn&&(btn.querySelector('[data-knob]')||btn.lastElementChild);const go=()=>{window.__sliding=false;P.mode=dk?'light':'dark';save();render()};
+  if(!k)return go();window.__sliding=true;k.style.transition='left .24s cubic-bezier(.3,.9,.4,1)';void k.offsetWidth;k.style.left=dk?'2px':'30px';setTimeout(go,250)}
 function vMore(){
   const inBar=barIds(),list=TABS.filter(t=>visTab(t[0])&&!inBar.includes(t[0]));
   const tl=t=>'<button data-act="go:'+t[0]+'" style="position:relative;text-align:left;border:0;padding:14px;border-radius:22px;background:'+c.surface+';border-left:6px solid '+t[3]+';box-shadow:0 8px 22px '+c.soft2+';display:flex;flex-direction:column;gap:14px;color:'+c.ink+'">'+tile(t[2],t[3],44)+(P.pinH&&P.locked[t[0]]?'<span style="position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:15px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center">'+sv(I('lock'),16,'currentColor',2)+'</span>':'')+'<span style="font-size:15px;font-weight:700">'+t[1]+'</span></button>';
@@ -252,7 +259,7 @@ function vTabsCard(){
   const rows=TABS.map((t,i)=>{const hid=P.hidden.includes(t[0]),lk=!!P.locked[t[0]]&&!!P.pinH,bar=inBar.includes(t[0]);
     return(i?hr:'')+'<div style="display:flex;align-items:center;gap:10px;padding:9px 0'+(hid?';opacity:.95':'')+'">'+tile(t[2],t[3],38)+'<span style="flex:1;min-width:0;font-size:14px;font-weight:700;'+(hid?'opacity:.55':'')+'">'+t[1]+'</span>'+iconBtn('bar:'+t[0],'panel-bottom',bar,'In the bottom bar')+iconBtn('hide:'+t[0],hid?'eye-off':'eye',hid,hid?'Show':'Hide')+iconBtn('lock:'+t[0],lk?'lock':'lock-open',lk,lk?'Unlock':'Lock')+'</div>'}).join('');
   const head='<div style="display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;color:'+c.muted+';text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px"><span style="flex:1">Tab</span><span style="width:40px;text-align:center">Bar</span><span style="width:40px;text-align:center">Hide</span><span style="width:40px;text-align:center">Lock</span></div>';
-  const c1=card(title('Tabs','Bar '+inBar.length+' of 8')+head+rows+'<div style="font-size:11px;color:'+c.muted+';margin-top:8px;line-height:15px">Bar: show it in the bottom bar (up to 8, More is always there). Hide: remove it everywhere. Lock: ask for your PIN before it opens.</div>','#8A8FA3');
+  const c1=card(title('Tabs','Bar '+inBar.length+' of 8')+head+rows+'<div style="font-size:11px;color:'+c.muted+';margin-top:8px;line-height:15px">Bar: show it in the phone bottom bar (up to 8, More is always there). On a laptop, the side bar shows every tab that is not hidden. Hide: remove it everywhere. Lock: ask for your PIN before it opens.</div>','#8A8FA3');
   const on=!!P.pinH;
   const c2=card('<div style="display:flex;align-items:center;gap:12px">'+tile(on?'lock':'lock-open',on?'#2FC7B8':'#8A8FA3',44)+'<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">Settings lock</span><span style="display:block;font-size:12px;font-weight:700;color:'+(on?'#2FC7B8':c.muted)+'">'+(on?'On: Settings and locked tabs ask for your PIN':'Off: anyone can open everything')+'</span></span></div>'+
     '<div style="display:flex;gap:8px;margin-top:12px">'+(on?btn('Change PIN','pinchg',1)+btn('Turn off','pinoff',1):btn('Set a PIN','pinset'))+'</div>'+
@@ -865,7 +872,7 @@ function act2(k,x,y){
   if(k==='hmd'){P.dd=x;P.view='day';save();render(true);return 1}
   if(k==='arrT'){P.arrT=!P.arrT;save();render();return 1}
   if(k==='thid'){D.thid[x]=!D.thid[x];if(!D.thid[x])delete D.thid[x];save();render();return 1}
-  if(k==='dmode'){P.mode=P.mode==='dark'?'light':'dark';save();render();return 1}
+  if(k==='dmode'){slideMode(document.querySelector('#top [data-act="dmode"]'));return 1}
   const T=todayS();
   if(k==='itd'){const i=D.it.find(q=>q.id===x);if(i){i.done=i.done||{};i.done[y]?delete i.done[y]:i.done[y]=1}save();render();return 1}
   if(k==='rmd'){const i=D.rm.find(q=>q.id===x);if(i){i.done=i.done||{};i.done[y]?delete i.done[y]:i.done[y]=1}save();render();return 1}
@@ -1038,7 +1045,7 @@ function render(fresh){
    if(isDesk()&&hd)hd.style.display='none';
    const ORIG2=['day','tracks','quran','home','care','reminders','more'];
    const meta2=id=>{const di=ORIG2.indexOf(id);if(di>=0&&vals.nb.items[di])return{label:vals.nb.items[di].label,d:vals.nb.items[di].d};const t=TAB(id);return{label:t[1],d:I(t[2])}};
-   deskUI(navItems(),meta2,sub,ttl)}
+   deskUI(deskIds(),meta2,sub,ttl)}
   applyTicks();applyWater();
 }
 
@@ -1053,16 +1060,20 @@ function deskUI(items,meta,sub,ttl){
   const ra=(h,a)=>{const x=rgbOf(h)||[233,168,185];return'rgba('+x[0]+','+x[1]+','+x[2]+','+a+')'};
   const glow=dk?ra(A0,.7):ra(A0,.95),beam=dk?mixc(A0,'#ffffff',.35):mixc(A0,I0,.45),fgOn=dk?'#fff':c.ink,fgOff=dk?'rgba(255,255,255,.6)':c.muted;
   rail.style.cssText='position:relative;overflow:hidden;background:'+(dk?c.surface:'#fff')+';border-right:1px solid '+c.soft2+';color:'+c.ink;
-  const cur=activeNavId();
-  const ic=(id,label,d)=>{const a=P.view==='settings'?id==='settings':cur===id;return '<button data-act="go:'+id+'" '+(a?'data-on="1" ':'')+'title="'+label+'" aria-label="'+label+'" style="position:relative;width:84px;height:56px;background:transparent;color:'+(a?fgOn:fgOff)+';display:flex;align-items:center;justify-content:center;flex:none;padding:0">'+sv(d,a?22:20,'currentColor',1.8)+'</button>'};
-  rail.innerHTML='<span id="rcone" style="position:absolute;left:0;top:-200px;width:84px;height:76px;clip-path:polygon(0 33%,0 67%,100% 100%,100% 0);background:linear-gradient(to right,'+glow+',rgba(255,255,255,0));pointer-events:none;transition:top .28s cubic-bezier(.3,.8,.3,1)"></span><span id="rbeam" style="position:absolute;left:0;top:-200px;width:5px;height:30px;border-radius:0 6px 6px 0;background:'+beam+';pointer-events:none;transition:top .28s cubic-bezier(.3,.8,.3,1)"></span>'
-    +'<div style="width:40px;height:40px;border-radius:14px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:20px;font-weight:600;margin:0 0 24px;flex:none;position:relative">'+esc((FBname()||'K').charAt(0).toUpperCase())+'</div>'
-    +items.map(id=>{const m=meta(id);return ic(id,m.label,m.d)}).join('')+'<div style="flex:1"></div>'+ic('settings','Settings',I('settings'));
-  const onb=rail.querySelector('[data-on]');if(onb){const y=onb.offsetTop+28;const cn=rail.querySelector('#rcone'),bm=rail.querySelector('#rbeam');const ly=window.__rly;if(ly!=null){cn.style.transition=bm.style.transition='none';cn.style.top=(ly-38)+'px';bm.style.top=(ly-15)+'px';void cn.offsetTop;cn.style.transition=bm.style.transition=''}requestAnimationFrame(()=>{cn.style.top=(y-38)+'px';bm.style.top=(y-15)+'px'});window.__rly=y}
+  const cur=(v=>(v==='week'||v==='month')?'day':v)(P.view);
+  const ic=(id,label,d)=>{const a=P.view==='settings'?id==='settings':cur===id;return '<button data-act="go:'+id+'" '+(a?'data-on="1" ':'')+'title="'+label+'" aria-label="'+label+'" style="position:relative;width:84px;height:'+ih+'px;background:transparent;color:'+(a?fgOn:fgOff)+';display:flex;align-items:center;justify-content:center;flex:none;padding:0">'+sv(d,a?22:20,'currentColor',1.8)+'</button>'};
+  const ih=Math.max(34,Math.min(56,Math.floor((window.innerHeight-20-54-ih0()-8)/Math.max(1,items.length)))),ch=ih+20,bh=Math.min(30,ih-6);
+  rail.innerHTML='<span id="rcone" style="position:absolute;left:0;top:-200px;width:84px;height:'+ch+'px;clip-path:polygon(0 33%,0 67%,100% 100%,100% 0);background:linear-gradient(to right,'+glow+',rgba(255,255,255,0));pointer-events:none;transition:top .28s cubic-bezier(.3,.8,.3,1)"></span><span id="rbeam" style="position:absolute;left:0;top:-200px;width:5px;height:'+bh+'px;border-radius:0 6px 6px 0;background:'+beam+';pointer-events:none;transition:top .28s cubic-bezier(.3,.8,.3,1)"></span>'
+    +'<div style="width:40px;height:40px;border-radius:14px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:20px;font-weight:600;margin:0 0 '+(ih<50?14:24)+'px;flex:none;position:relative">'+esc((FBname()||'K').charAt(0).toUpperCase())+'</div>'
+    +'<div id="rlist" style="display:flex;flex-direction:column;align-items:center;width:100%;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none">'+items.map(id=>{const m=meta(id);return ic(id,m.label,m.d)}).join('')+'</div><div style="flex:1"></div>'+ic('settings','Settings',I('settings'));
+  const rl=rail.querySelector('#rlist');if(rl){rl.scrollTop=window.__rls||0;const ob=rl.querySelector('[data-on]');if(ob){const t=ob.offsetTop-rl.offsetTop;if(t<rl.scrollTop)rl.scrollTop=t;else if(t+ih>rl.scrollTop+rl.clientHeight)rl.scrollTop=t+ih-rl.clientHeight}}
+  const onb=rail.querySelector('[data-on]');const cn=rail.querySelector('#rcone'),bm=rail.querySelector('#rbeam');const yOf=()=>onb.offsetTop+ih/2-(onb.closest('#rlist')?rl.scrollTop:0);
+  if(rl)rl.onscroll=()=>{window.__rls=rl.scrollTop;if(onb){const y=yOf();cn.style.transition=bm.style.transition='none';cn.style.top=(y-ch/2)+'px';bm.style.top=(y-bh/2)+'px';window.__rly=y}};
+  if(onb){const y=yOf();const ly=window.__rly;if(ly!=null){cn.style.transition=bm.style.transition='none';cn.style.top=(ly-ch/2)+'px';bm.style.top=(ly-bh/2)+'px';void cn.offsetTop;cn.style.transition=bm.style.transition=''}requestAnimationFrame(()=>{cn.style.top=(y-ch/2)+'px';bm.style.top=(y-bh/2)+'px'});window.__rly=y}
   const days=['day','week','month'].includes(P.view),S=dsel();
-  const plus='<button data-act="deskplus" style="height:42px;padding:0 20px;border-radius:14px;background:'+c.selBg+';color:'+c.selFg+';font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px">+ New item</button>';
+  const nar=window.innerWidth<1000,plus='<button data-act="deskplus" title="New item" aria-label="New item" style="height:42px;padding:0 '+(nar?'0;width:42px;justify-content:center;font-size:22px':'20px;font-size:14px')+';border-radius:14px;background:'+c.selBg+';color:'+c.selFg+';font-weight:700;display:flex;align-items:center;gap:8px">'+(nar?'+':'+ New item')+'</button>';
   const nb=t=>'<button data-act="'+t[0]+'" style="'+(t[2]?'height:42px;padding:0 16px;font-size:13px;font-weight:700;border-radius:13px;background:'+c.soft+';color:'+c.ink:'width:42px;height:42px;border-radius:13px;background:'+c.soft+';color:'+c.ink+';font-size:18px')+'">'+t[1]+'</button>';
-  const mt='<button data-act="dmode" title="Light or dark" style="height:42px;padding:0 14px;border-radius:13px;background:'+c.soft+';color:'+c.ink+';font-size:13px;font-weight:700">'+(P.mode==='dark'?'Light':'Dark')+'</button>';
+  const mt=modeTog('dmode');
   const seg=days?'<div style="display:flex;padding:4px;border-radius:14px;background:'+c.soft+';gap:2px">'+[['day','Day'],['week','Week'],['month','Month']].map(m=>'<button data-act="vw:'+m[0]+'" style="height:34px;padding:0 16px;border-radius:11px;background:'+(P.view===m[0]?c.selBg:'transparent')+';color:'+(P.view===m[0]?c.selFg:c.ink)+';font-size:13px;font-weight:700">'+m[1]+'</button>').join('')+'</div>':'';
   if(days){
     const wk=wkOf(S),v=P.view;
@@ -1070,9 +1081,9 @@ function deskUI(items,meta,sub,ttl){
     else if(v==='week'){const j=new Date(wk[0]+'T12:00:00'),y0=new Date(j.getFullYear(),0,1),wn=Math.ceil(((j-y0)/864e5+y0.getDay()+1)/7);sub='Week '+wn;ttl=wkTtl(wk[0],wk[6])}
     else{sub=new Date(S+'T12:00:00').getFullYear();ttl=new Date(S+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}
   }
-  top.innerHTML='<div><div style="font-size:13px;color:'+c.muted+';font-weight:500">'+sub+'</div><div class="dttl" style="font-family:Fraunces,serif;font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap;color:'+c.ink+'">'+ttl+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(days?nb(['ddn:-1','‹'])+nb(['ddn:0','Today',1])+nb(['ddn:1','›'])+seg:mt)+plus+'</div>';
+  top.innerHTML='<div><div style="font-size:13px;color:'+c.muted+';font-weight:500">'+sub+'</div><div class="dttl" style="font-family:Fraunces,serif;font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap;color:'+c.ink+'">'+ttl+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(days?nb(['ddn:-1','‹'])+nb(['ddn:0','Today',1])+nb(['ddn:1','›'])+seg:'')+mt+plus+'</div>';
   const showP=P.view!=='settings';
-  pan.className=showP?'on':'';
+  pan.className=showP?'on':'';pan.style.color=c.ink;
   if(showP){
     const T=todayS(),L=itemsOn(T),done=L.filter(i=>itDone(i,T)),next=L.filter(i=>!itDone(i,T)),q=streakQ();
     const row=i=>{const k=ikOf(i),dn=itDone(i,T);return '<div data-q="'+esc(i.t.toLowerCase())+'" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:16px;background:'+(dn?'transparent':pastel(k[1]))+';border-left:'+(dn?'0':'4px solid '+k[1])+'"><span data-act="sheet:item:'+i.id+'" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0"><span style="width:30px;height:30px;border-radius:10px;background:'+c.chip+';display:flex;align-items:center;justify-content:center;flex:none;color:'+c.ink+'">'+sv(I(k[0]),16,'currentColor',1.8)+'</span><span style="min-width:0"><span style="display:block;font-size:13px;font-weight:700;'+(dn?'opacity:.6':'')+'">'+esc(i.t)+'</span><span style="display:block;font-size:11px;color:'+c.muted+'">'+(i.s||'Any time')+'</span></span></span>'+itMark(i,T)+'</div>'};
@@ -1182,7 +1193,7 @@ function onTap(e){try{if(e.target.closest&&e.target.closest('[data-act]')&&navig
   const bx=el.closest('span');
   if(bx&&isBox(bx)&&!noTickViews.includes(v)){const k=boxKey(bx);TICK[k]=!isOn(bx);applyTicks();save();return}
   if(btn&&v==='tracks'&&P.ttab==='today'){const t=btn.textContent.trim();if(t==='+ 1 glass'){P.glass=Math.min(8,P.glass+1);applyWater();save();return}if(t==='-'){P.glass=Math.max(0,P.glass-1);applyWater();save();return}}
-  if(lab==='Light or dark'){P.mode=P.mode==='dark'?'light':'dark';save();return render()}
+  if(lab==='Light or dark'){return slideMode(btn)}
   const nav=el.closest('nav');
   if(nav&&btn){const i=[...nav.querySelectorAll('button')].indexOf(btn);if(i>=0){const it=navItems()[i];if(it)return setView(it)}}
   if(btn&&SEGS[v]){const t=textOf(btn),m=SEGS[v][1];if(m[t]!==undefined&&btn.parentElement.querySelectorAll('button').length>=2){const k=SEGS[v][0];if(k==='view')return setView(m[t]);P[k]=m[t];save();return render()}}
