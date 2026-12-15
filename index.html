@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>My Life Planner</title>
 <meta name="theme-color" content="#403A60">
 <link rel="manifest" href="manifest.json">
@@ -44,7 +44,7 @@ body.desk #phone [data-act]:hover{filter:brightness(.97)}
 #sbar{position:fixed;left:0;right:0;top:0;height:var(--st);z-index:60;pointer-events:none;background:#F7F6F9}
 body.desk #sbar{display:none}
 body:not(.desk) #main{align-items:flex-start}
-body:not(.desk) #phone nav{bottom:max(14px,calc(var(--sb) - 4px))!important}
+body:not(.desk) #phone nav{bottom:max(14px,calc(var(--sb) - 4px))!important}html.iosa body:not(.desk) #phone nav{bottom:max(22px,calc(var(--sb) - 4px))!important}html.iosa body:not(.desk) #phone button[aria-label="Add to this day"]{bottom:92px!important}
 body:not(.desk) #phone button[aria-label="Add to this day"]{bottom:calc(84px + max(0px,calc(var(--sb) - 18px)))!important}
 #row{display:flex;align-items:center;justify-content:center}
 body.desk #side{display:flex;flex-direction:column;align-items:center;width:84px;flex:none;height:100%;box-sizing:border-box;padding:20px 0 0}
@@ -1248,7 +1248,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){window.__u
 function fit(){
   const w=window.innerWidth;let h=window.innerHeight;
   const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  if(sa&&!isDesk()){const por=window.innerHeight>=window.innerWidth;h=Math.max(h,document.documentElement.clientHeight,por?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width))}
+  const stg=document.getElementById('stage');const sh=stg?stg.getBoundingClientRect().height:0;if(sh>100)h=sh;
+  document.documentElement.classList.toggle('iosa',navigator.standalone===true&&!isDesk());
   phone.style.width=(isDesk()?width():Math.min(480,w))+'px';phone.style.height=h+'px';
   phone.style.zoom='';
   if(w<390){const z=w/390;phone.style.zoom=z;phone.style.width='390px';phone.style.height=(h/z)+'px'}
