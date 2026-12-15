@@ -50,7 +50,7 @@ body.desk #row{flex:1;min-height:0;align-items:stretch;justify-content:flex-star
 body.desk #phone{flex:1;width:auto!important;height:auto!important;min-width:0;border-radius:24px}
 body.desk #panel.on{display:flex;flex-direction:column;gap:12px;width:300px;flex:none;overflow-y:auto;padding-bottom:20px}
 body.desk #panel::-webkit-scrollbar{width:0}
-body.desk #phone nav{display:none!important} @media (max-width:1180px){body.desk #panel.on{width:262px} body.desk #row{gap:16px;padding:0 16px 0 4px} body.desk #top{padding:20px 16px 12px 6px}}
+body.desk #phone nav{display:none!important} @media (max-width:1180px){body.desk #panel.on{width:262px} body.desk #row{gap:16px;padding:0 16px 0 4px} body.desk #top{padding:20px 16px 12px 6px}} body.desk #top button{white-space:nowrap} @media (max-width:999px){body.desk #panel.on{display:none} body.desk #side{width:70px} body.desk .dttl{font-size:26px!important} body.desk #top{gap:8px}}
 </style>
 </head>
 <body>
@@ -121,8 +121,8 @@ const SEGS={day:['view',{Month:'month',Week:'week',Day:'day'}],week:['view',{Mon
 const FACE=['Happy','Calm','Grateful','Excited','Okay','Tired','Sad','Anxious','Angry','Unwell'];
 const TABLIST=[['sports','Sports','dumbbell','#FF9A62'],['goals','Goals','flag','#8B73F0'],['prayer','Prayer','mosque','#2FC7B8'],['review','Weekly review','clipboard-list','#F27C9E'],['period','Period','flower-2','#D77ACB'],['ramadan','Ramadan','moon-star','#F2B63C'],['study','Study','graduation-cap','#4FA8E8'],['settings','Settings','settings','#8A8FA3']];
 function save(){try{localStorage.setItem('lp4',JSON.stringify({P:Object.assign({},P,{sheet:null,detail:'none',pm:null,sarg:null}),T:TICK,D}))}catch(e){}try{FBhook()}catch(_){}}
-const isDesk=()=>window.innerWidth>=860;
-function width(){if(isDesk())return Math.min(980,window.innerWidth-250);return window.innerWidth<390?390:Math.min(480,window.innerWidth)}
+const isDesk=()=>window.innerWidth>=700&&(window.innerWidth>=1024||matchMedia('(pointer:fine)').matches);
+function width(){if(isDesk())return Math.min(980,window.innerWidth-(window.innerWidth<1000?110:250));return window.innerWidth<390?390:Math.min(480,window.innerWidth)}
 function visTab(id){return id==='settings'||id==='more'||!P.hidden.includes(id)}
 
 /* ---- builders for the screens the design did not have yet ---- */
@@ -293,7 +293,7 @@ function vQuranDesk(){
   P.qtab=sv0;
   return '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start">'+out+'</div>';
 }
-const BUILD={home:vHome,day:()=>vDay('day'),week:()=>vDay('week'),month:()=>vDay('month'),tracks:vTracks,quran:()=>{const W=window.innerWidth;return isDesk()&&(W-84-(W<1180?298:354))>=840?vQuranDesk():vQuran()},reminders:vReminders,care:vCare,period:vPeriod,ramadan:vRamadan,money:vMoney,journal:vJournal,ideas:vIdeas,sports:vSports,goals:vGoals,prayer:vPrayer,review:vReview,study:vStudy,more:vMore};
+const BUILD={home:vHome,day:()=>vDay('day'),week:()=>vDay('week'),month:()=>vDay('month'),tracks:vTracks,quran:()=>{const W=window.innerWidth;return isDesk()&&(W<1000?W-110:W-84-(W<1180?298:354))>=840?vQuranDesk():vQuran()},reminders:vReminders,care:vCare,period:vPeriod,ramadan:vRamadan,money:vMoney,journal:vJournal,ideas:vIdeas,sports:vSports,goals:vGoals,prayer:vPrayer,review:vReview,study:vStudy,more:vMore};
 
 
 const ITYPE={App:['smartphone','#8B73F0'],Project:['folder-kanban','#4FA8E8'],Work:['briefcase','#FF9A62'],Business:['rocket','#F2B63C'],Study:['graduation-cap','#2FC7B8'],Personal:['heart','#F27C9E'],Note:['notebook-pen','#8A8FA3'],Design:['palette','#D77ACB'],Content:['video','#E0724F'],Learn:['book-open','#1FA38F'],Gift:['gift','#F27C9E'],Trip:['map-pin','#4FA8E8'],Other:['sparkles','#8A8FA3']};
@@ -1070,7 +1070,7 @@ function deskUI(items,meta,sub,ttl){
     else if(v==='week'){const j=new Date(wk[0]+'T12:00:00'),y0=new Date(j.getFullYear(),0,1),wn=Math.ceil(((j-y0)/864e5+y0.getDay()+1)/7);sub='Week '+wn;ttl=wkTtl(wk[0],wk[6])}
     else{sub=new Date(S+'T12:00:00').getFullYear();ttl=new Date(S+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}
   }
-  top.innerHTML='<div><div style="font-size:13px;color:'+c.muted+';font-weight:500">'+sub+'</div><div style="font-family:Fraunces,serif;font-size:34px;font-weight:500;line-height:1.1;color:'+c.ink+'">'+ttl+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(days?nb(['ddn:-1','‹'])+nb(['ddn:0','Today',1])+nb(['ddn:1','›'])+seg:mt)+plus+'</div>';
+  top.innerHTML='<div><div style="font-size:13px;color:'+c.muted+';font-weight:500">'+sub+'</div><div class="dttl" style="font-family:Fraunces,serif;font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap;color:'+c.ink+'">'+ttl+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(days?nb(['ddn:-1','‹'])+nb(['ddn:0','Today',1])+nb(['ddn:1','›'])+seg:mt)+plus+'</div>';
   const showP=P.view!=='settings';
   pan.className=showP?'on':'';
   if(showP){
