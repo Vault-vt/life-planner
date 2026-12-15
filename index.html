@@ -50,7 +50,7 @@ body.desk #row{flex:1;min-height:0;align-items:stretch;justify-content:flex-star
 body.desk #phone{flex:1;width:auto!important;height:auto!important;min-width:0;border-radius:24px}
 body.desk #panel.on{display:flex;flex-direction:column;gap:12px;width:300px;flex:none;overflow-y:auto;padding-bottom:20px}
 body.desk #panel::-webkit-scrollbar{width:0}
-body.desk #phone nav{display:none!important}
+body.desk #phone nav{display:none!important} @media (max-width:1180px){body.desk #panel.on{width:262px} body.desk #row{gap:16px;padding:0 16px 0 4px} body.desk #top{padding:20px 16px 12px 6px}}
 </style>
 </head>
 <body>
@@ -83,7 +83,7 @@ function renderTpl(vals){let o='';for(const ch of tplDoc.childNodes)o+=R(ch,vals
 /* ---- state ---- */
 const SAVED={};try{Object.assign(SAVED,JSON.parse(localStorage.getItem('lp4')||'{}'))}catch(e){}
 const P=Object.assign({view:'home',mode:'light',theme:'plum',ttab:'today',qtab:'today',rtab:'upcoming',ctab:'routine',ptab:'today',rmtab:'today',sptab:'work',pytab:'today',gltab:'all',detail:'none',bar:'spot',arr:'0',scroll:'0',mood0:0,glass:5,hidden:['study','ramadan'],plan:'glutes',locked:{},pinH:'',recH:'',lastBak:'',nav:['day','tracks','quran','home','care','reminders']},SAVED.P||{});
-const TICK=SAVED.T||{};P.detail='none';P.sheet=null;P.pm=null;
+const TICK=SAVED.T||{};Object.keys(TICK).forEach(k=>{if(k.indexOf('settings|')===0)delete TICK[k]});P.detail='none';P.sheet=null;P.pm=null;
 const pad2=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 const todayS=()=>ymd(new Date());
@@ -121,7 +121,7 @@ const SEGS={day:['view',{Month:'month',Week:'week',Day:'day'}],week:['view',{Mon
 const FACE=['Happy','Calm','Grateful','Excited','Okay','Tired','Sad','Anxious','Angry','Unwell'];
 const TABLIST=[['sports','Sports','dumbbell','#FF9A62'],['goals','Goals','flag','#8B73F0'],['prayer','Prayer','mosque','#2FC7B8'],['review','Weekly review','clipboard-list','#F27C9E'],['period','Period','flower-2','#D77ACB'],['ramadan','Ramadan','moon-star','#F2B63C'],['study','Study','graduation-cap','#4FA8E8'],['settings','Settings','settings','#8A8FA3']];
 function save(){try{localStorage.setItem('lp4',JSON.stringify({P:Object.assign({},P,{sheet:null,detail:'none',pm:null,sarg:null}),T:TICK,D}))}catch(e){}try{FBhook()}catch(_){}}
-const isDesk=()=>window.innerWidth>=980;
+const isDesk=()=>window.innerWidth>=860;
 function width(){if(isDesk())return Math.min(980,window.innerWidth-250);return window.innerWidth<390?390:Math.min(480,window.innerWidth)}
 function visTab(id){return id==='settings'||id==='more'||!P.hidden.includes(id)}
 
@@ -261,7 +261,39 @@ function vTabsCard(){
   const c3=card(title('Backup',lb)+'<div style="font-size:12px;color:'+c.muted+';margin:6px 0 10px;line-height:16px">Everything is saved on this phone and in your account. Download a backup once a week, then you can restore it here or on a new phone.</div><div style="display:flex;gap:8px">'+btn('Download','bakdl')+btn('Copy','bakcp',1)+btn('Import','sheet:import',1)+'</div>','#4FA8E8');
   return'<div style="display:flex;flex-direction:column;gap:12px">'+c1+c2+c3+'</div>';
 }
-const BUILD={home:vHome,day:()=>vDay('day'),week:()=>vDay('week'),month:()=>vDay('month'),tracks:vTracks,quran:vQuran,reminders:vReminders,care:vCare,period:vPeriod,ramadan:vRamadan,money:vMoney,journal:vJournal,ideas:vIdeas,sports:vSports,goals:vGoals,prayer:vPrayer,review:vReview,study:vStudy,more:vMore};
+
+function brightC(){const dk=P.mode==='dark'||(P.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);return dk?c.selBg:c.selFg}
+function helloH(){return 'Hello <span style="color:'+brightC()+'">Kerima</span>'}
+function setTabsDecorate(inner){
+  const cur=P.stab||'look';
+  const groups=[['look','Look'],['hours','Hours'],['tabs','Tabs'],['backup','Backup'],['account','Account']];
+  const cards=[];
+  const pick=el=>{const t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(/^App color/.test(t)||/^Your own two colors/.test(t)||/^Look\s?Light/.test(t))return'look';
+    if(/^Day screen hours/.test(t))return'hours';
+    if(/^Tabs\s?Bar/.test(t)||/^Settings lock/.test(t))return'tabs';
+    if(/^Backup/.test(t))return'backup';
+    if(/^Account/.test(t))return'account';return null};
+  inner.querySelectorAll('div').forEach(d=>{if(d.closest('[data-stab-bar]'))return;if(d.style.borderRadius!=='22px')return;const g=pick(d);if(!g)return;cards.push([d,g])});
+  const seen=new Set();
+  cards.forEach(([d,g])=>{if([...seen].some(x=>x.contains(d)))return;seen.add(d);d.style.display=g===cur?'':'none'});
+  new Set(cards.map(x=>x[0].parentElement)).forEach(w=>{if(!w||w===inner)return;const vis=[...w.children].some(ch=>ch.style.display!=='none');if(!vis)w.style.display='none'});
+  [...inner.children].forEach(w=>{if(w===inner.firstElementChild)return;const vis=[...w.querySelectorAll('div')].some(d=>d.style.borderRadius==='22px'&&d.style.display!=='none'&&(!d.parentElement||d.parentElement.style.display!=='none'));if(!vis&&w.querySelector('div'))w.style.display='none'});
+  const head=inner.querySelector('h1');let anchor=head;while(anchor&&anchor.parentElement&&anchor.parentElement!==inner.firstElementChild)anchor=anchor.parentElement;
+  const bar=document.createElement('div');bar.dataset.stabBar='1';
+  bar.style.cssText='overflow-x:auto;scrollbar-width:none;margin:2px 0 0';
+  bar.innerHTML='<div style="display:flex;padding:4px;border-radius:14px;background:'+c.soft+';gap:2px;min-width:max-content">'+groups.map(l=>{const on=l[0]===cur;return'<button data-act="seg:stab:'+l[0]+'" style="flex:1;height:34px;padding:0 10px;border-radius:11px;border:0;background:'+(on?c.selBg:'transparent')+';color:'+(on?c.selFg:c.ink)+';font-size:13px;font-weight:700;white-space:nowrap">'+l[1]+'</button>'}).join('')+'</div>';
+  const pad=inner.firstElementChild;
+  if(anchor&&anchor.parentElement===pad)anchor.after(bar);else pad.appendChild(bar);
+}
+function vQuranDesk(){
+  const sv0=P.qtab,cols=[['today','Today'],['hifz','Hifz'],['khatma','Khatma']];
+  const out=cols.map(([t,l])=>{P.qtab=t;const seg=segH([['today','Today'],['hifz','Hifz'],['khatma','Khatma']],t,'qtab');let h=vQuran();if(h.indexOf(seg)===0)h=h.slice(seg.length);
+    return '<div style="min-width:0;display:flex;flex-direction:column;gap:12px"><div style="font-family:Fraunces,serif;font-size:22px;font-weight:500;color:'+c.ink+'">'+l+'</div>'+h+'</div>'}).join('');
+  P.qtab=sv0;
+  return '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start">'+out+'</div>';
+}
+const BUILD={home:vHome,day:()=>vDay('day'),week:()=>vDay('week'),month:()=>vDay('month'),tracks:vTracks,quran:()=>{const W=window.innerWidth;return isDesk()&&(W-84-(W<1180?298:354))>=840?vQuranDesk():vQuran()},reminders:vReminders,care:vCare,period:vPeriod,ramadan:vRamadan,money:vMoney,journal:vJournal,ideas:vIdeas,sports:vSports,goals:vGoals,prayer:vPrayer,review:vReview,study:vStudy,more:vMore};
 
 
 const ITYPE={App:['smartphone','#8B73F0'],Project:['folder-kanban','#4FA8E8'],Work:['briefcase','#FF9A62'],Business:['rocket','#F2B63C'],Study:['graduation-cap','#2FC7B8'],Personal:['heart','#F27C9E'],Note:['notebook-pen','#8A8FA3'],Design:['palette','#D77ACB'],Content:['video','#E0724F'],Learn:['book-open','#1FA38F'],Gift:['gift','#F27C9E'],Trip:['map-pin','#4FA8E8'],Other:['sparkles','#8A8FA3']};
@@ -573,7 +605,7 @@ function vQuran(){
     const dueN=L.filter(x=>x.due&&!x.h.rev[T]).length;
     o+=card('<div style="font-size:11px;font-weight:600;color:'+c.muted+'">Memorized</div><div style="font-family:Fraunces,serif;font-size:26px;line-height:32px">'+(Q.hifz.length?Q.hifz.length+' surah'+(Q.hifz.length===1?'':'s'):'Nothing yet')+'</div><div style="font-size:11px;color:'+c.muted+';margin-top:2px">'+(Q.hifz.length?(dueN?dueN+' to review today':'All reviewed, well done'):'Add what you learn and review it every few days')+'</div><div style="display:flex;gap:8px;margin-top:12px"><button data-act="sheet:learn:new" style="flex:1;height:44px;border-radius:15px;border:0;background:'+c.selBg+';color:'+c.selFg+';font-size:14px;font-weight:700">+ I learned something new</button></div>',TL);
     if(Q.hifz.length){o+='<div style="font-family:Fraunces,serif;font-size:21px;margin:4px 2px 0">Review today</div>';
-      o+=L.map(x=>{const h=x.h;return'<div style="border-radius:22px;padding:11px 14px;background:'+c.surface+';border-left:6px solid '+tl+';box-shadow:0 8px 22px '+c.soft2+';display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:12px;background:'+tintC(tl)+';color:'+lite(tl)+';display:flex;align-items:center;justify-content:center;flex:none">'+sv('M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5',17,'currentColor',1.9)+'</span><span data-act="sheet:learn:'+h.id+'" style="flex:1"><span style="display:block;font-family:Fraunces,serif;font-size:16px">'+esc(h.n)+'</span><span style="display:block;font-size:11px;color:'+(x.due&&!h.rev[T]?'#E74C5E':c.muted)+'">'+(h.rev[T]?'Reviewed today':'Learned '+(x.age?x.age+' days ago':'today')+(x.due?' · due':''))+'</span></span>'+boxA(h.rev[T],'hrv:'+h.id)+'</div>'}).join('')}
+      o+=L.map(x=>{const h=x.h;return'<div style="border-radius:22px;padding:11px 14px;background:'+c.surface+';border-left:6px solid '+tl+';box-shadow:0 8px 22px '+c.soft2+';display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:12px;background:'+tintC(tl)+';color:'+lite(tl)+';display:flex;align-items:center;justify-content:center;flex:none">'+sv('M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5',17,'currentColor',1.9)+'</span><span data-act="sheet:learn:'+h.id+'" style="flex:1"><span style="display:block;font-family:Fraunces,serif;font-size:16px">'+esc(h.n)+'</span><span style="display:block;font-size:11px;color:'+(x.due&&!h.rev[T]?'#E74C5E':c.muted)+'">'+(h.rev[T]?'Reviewed today':(Object.keys(h.rev).length?'Last review ':'Learned ')+(x.age>1?x.age+' days ago':x.age===1?'yesterday':'today')+(x.due?' · due':''))+'</span></span>'+boxA(h.rev[T],'hrv:'+h.id)+'</div>'}).join('')}
   }else{
     const done=Q.juz.filter(Boolean).length,nxt=Q.juz.findIndex(v=>!v);
     o+=card('<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:11px;font-weight:600;color:'+c.muted+'">Khatma '+(Q.kh+1)+'</div><div style="font-family:Fraunces,serif;font-size:26px;line-height:30px">'+done+' of 30 juz</div><div style="font-size:11px;color:'+c.muted+';margin-top:2px">'+(Q.kh?Q.kh+' completed before':'Tap a juz when you finish it')+'</div></div>'+ringS(done/30,64,Math.round(done/30*100)+'%','',TL,TL)+'</div>',TL);
@@ -963,13 +995,13 @@ function render(fresh){
   const pad=inner.firstElementChild;
   if(P.view==='care'||P.view==='ramadan')recolor(inner,tm(TAB(P.view)[3]));
   if(isNew&&pad){
-    let [sub,ttl]=NEWV[P.view];if(P.view==='home'){sub=dlong(todayS());ttl='Hello'+(P.nm?', '+P.nm:'')}if(P.view==='day'||P.view==='week'||P.view==='month'){const S0=dsel();if(P.view==='day'){sub=new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'});ttl=new Date(S0+'T12:00:00').getDate()+' '+new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}else if(P.view==='week'){const w=wkOf(S0);sub='Week '+isoWeek(w[0]);ttl=wkTtl(w[0],w[6])}else{sub=S0.slice(0,4);ttl=new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}}
+    let [sub,ttl]=NEWV[P.view];if(P.view==='home'){sub=dlong(todayS());ttl='Hello Kerima'}if(P.view==='day'||P.view==='week'||P.view==='month'){const S0=dsel();if(P.view==='day'){sub=new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'});ttl=new Date(S0+'T12:00:00').getDate()+' '+new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}else if(P.view==='week'){const w=wkOf(S0);sub='Week '+isoWeek(w[0]);ttl=wkTtl(w[0],w[6])}else{sub=S0.slice(0,4);ttl=new Date(S0+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}}
     const head=pad.firstElementChild;
     while(pad.children.length>1)pad.removeChild(pad.lastElementChild);
     while(inner.children.length>1)inner.removeChild(inner.lastElementChild);
     const h1=head.querySelector('h1');const subEl=h1?h1.previousElementSibling:null;
     if(subEl)subEl.textContent=sub;if(h1)h1.textContent=ttl;
-    if(h1&&P.view==='home'){const tg=head.querySelector('button[aria-label="Light or dark"]');if(tg&&!head.querySelector('[data-act="sheet:myname:x"]')){const av=document.createElement('button');av.dataset.act='sheet:myname:x';av.setAttribute('aria-label','Your name');av.style.cssText='width:34px;height:34px;border-radius:17px;border:0;background:'+c.selBg+';color:'+c.selFg+';font-family:Fraunces,serif;font-size:16px;flex:none';av.textContent=(P.nm||'K').trim()[0].toUpperCase();tg.parentElement.appendChild(av)}}
+    if(h1&&P.view==='home'){h1.innerHTML=helloH();const tg=null;if(tg){const av=document.createElement('button');av.dataset.act='sheet:myname:x';av.setAttribute('aria-label','Your name');av.style.cssText='width:34px;height:34px;border-radius:17px;border:0;background:'+c.selBg+';color:'+c.selFg+';font-family:Fraunces,serif;font-size:16px;flex:none';av.textContent=(P.nm||'K').trim()[0].toUpperCase();tg.parentElement.appendChild(av)}}
     if(h1&&(P.view==='day'||P.view==='week'||P.view==='month')){h1.style.fontSize='25px';const tg=head.querySelector('button[aria-label="Light or dark"]');if(tg&&!head.querySelector('[data-act="ddn:0"]')){const bs='height:30px;border:0;background:'+c.soft+';color:'+c.ink+';font-weight:700;padding:0';const g=document.createElement('div');g.style.cssText='display:flex;align-items:center;border-radius:15px;background:'+c.soft+';overflow:hidden;border:1px solid '+c.line;g.innerHTML='<button data-act="ddn:-1" style="'+bs+';width:28px;font-size:16px">‹</button><button data-act="ddn:0" style="'+bs+';padding:0 6px;font-size:12px">Today</button><button data-act="ddn:1" style="'+bs+';width:28px;font-size:16px">›</button>';tg.parentElement.insertBefore(g,tg)}}
     const holder=document.createElement('div');holder.style.cssText='display:flex;flex-direction:column;gap:12px;margin-top:0';
     holder.innerHTML=BUILD[P.view]();pad.appendChild(holder);
@@ -978,7 +1010,7 @@ function render(fresh){
     const head=pad.firstElementChild;
     const back=document.createElement('button');back.dataset.act='go:more';back.setAttribute('style','align-self:flex-start;height:30px;border-radius:11px;border:0;padding:0 12px;background:'+c.soft+';color:'+c.ink+';font-size:12px;font-weight:700;order:-1');back.textContent='‹ More';pad.insertBefore(back,head)}
   if(P.view==='settings')[...inner.querySelectorAll('div')].forEach(d=>{const t=d.textContent.trim();if(d.children.length<=3&&/^(Ramadan tab|Backup)(Off|Export)/.test(t)){d.remove()}});
-  if(P.view==='settings')inner.insertAdjacentHTML('beforeend','<div style="padding:12px 18px 0">'+vAccountCard()+'</div><div style="padding:12px 18px 0">'+vTabsCard()+'</div>');
+  if(P.view==='settings'){inner.insertAdjacentHTML('beforeend','<div style="padding:12px 18px 0">'+vAccountCard()+'</div><div style="padding:12px 18px 0">'+vTabsCard()+'</div>');setTabsDecorate(inner)}
   const pb=root.querySelector('button[aria-label="Add to this day"]');if(pb&&(!PLUSV.includes(P.view)||isDesk()))pb.style.display='none';
   if(pb&&pb.style.display!=='none'){let ly=inner.scrollTop;pb.style.transition='transform .25s,opacity .25s';inner.addEventListener('scroll',()=>{const y=inner.scrollTop,end=y+inner.clientHeight>=inner.scrollHeight-6;if(y<ly-2||end||y<12){pb.style.transform='';pb.style.opacity='';pb.style.pointerEvents=''}else if(y>ly+2){pb.style.transform='translateY(110px)';pb.style.opacity='0';pb.style.pointerEvents='none'}ly=y},{passive:true})}
   /* bottom bar: show the chosen tabs */
@@ -1002,7 +1034,7 @@ function render(fresh){
   navPrev=lefts;
   if(isDesk()){const fade=[...root.children].find(ch=>/linear-gradient\(to bottom/.test(ch.getAttribute('style')||'')&&/height:100px/.test(ch.getAttribute('style')||''));if(fade)fade.style.display='none';inner.style.paddingBottom='60px'}
   {const hd=pad&&pad.firstElementChild,h1=hd&&hd.querySelector&&hd.querySelector('h1'),se=h1&&h1.previousElementSibling;
-   const sub=se?se.textContent:'',ttl=h1?h1.textContent:'';
+   const sub=se?se.textContent:'',ttl=P.view==='home'?helloH():(h1?esc(h1.textContent):'');
    if(isDesk()&&hd)hd.style.display='none';
    const ORIG2=['day','tracks','quran','home','care','reminders','more'];
    const meta2=id=>{const di=ORIG2.indexOf(id);if(di>=0&&vals.nb.items[di])return{label:vals.nb.items[di].label,d:vals.nb.items[di].d};const t=TAB(id);return{label:t[1],d:I(t[2])}};
@@ -1039,7 +1071,7 @@ function deskUI(items,meta,sub,ttl){
     else{sub=new Date(S+'T12:00:00').getFullYear();ttl=new Date(S+'T12:00:00').toLocaleDateString('en-GB',{month:'long'})}
   }
   top.innerHTML='<div><div style="font-size:13px;color:'+c.muted+';font-weight:500">'+sub+'</div><div style="font-family:Fraunces,serif;font-size:34px;font-weight:500;line-height:1.1;color:'+c.ink+'">'+ttl+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(days?nb(['ddn:-1','‹'])+nb(['ddn:0','Today',1])+nb(['ddn:1','›'])+seg:mt)+plus+'</div>';
-  const showP=['home','day','week','month'].includes(P.view);
+  const showP=P.view!=='settings';
   pan.className=showP?'on':'';
   if(showP){
     const T=todayS(),L=itemsOn(T),done=L.filter(i=>itDone(i,T)),next=L.filter(i=>!itDone(i,T)),q=streakQ();
@@ -1052,13 +1084,13 @@ function deskUI(items,meta,sub,ttl){
 }
 
 /* ---- ticks and water ---- */
-const noTickViews=['day','week','month'];
+const noTickViews=['day','week','month','settings'];
 function textOf(n){return(n.textContent||'').replace(/\s+/g,' ').trim()}
 function isBox(s){const w=parseInt(s.style.width),h=parseInt(s.style.height);return w>=22&&w<=30&&w===h&&parseInt(s.style.borderRadius)===w/2&&s.style.display!=='none'&&s.textContent.trim().length<=1&&s.tagName==='SPAN'&&/border/.test(s.getAttribute('style'))}
 function boxList(){return[...phone.querySelectorAll('span')].filter(isBox)}
 function boxKey(b){let n=b.parentElement,k='';while(n&&n!==phone){const t=textOf(n).replace(/✓/g,'').trim();if(t.length>3&&t.length<160){k=t;break}n=n.parentElement}return P.view+'|'+P.ttab+P.ctab+P.rmtab+P.qtab+P.sptab+P.plan+'|'+k}
 function isOn(b){const k=boxKey(b);return k in TICK?TICK[k]:b.textContent.trim()==='✓'}
-function applyTicks(){boxList().forEach(b=>{const k=boxKey(b);if(!(k in TICK))return;const on=TICK[k];b.style.background=on?c.ckBg:'transparent';b.style.border='1.5px solid '+(on?c.ckBg:c.muted);b.style.color=c.ckFg;b.textContent=on?'✓':''})}
+function applyTicks(){if(P.view==='settings')return;boxList().forEach(b=>{const k=boxKey(b);if(!(k in TICK))return;const on=TICK[k];b.style.background=on?c.ckBg:'transparent';b.style.border='1.5px solid '+(on?c.ckBg:c.muted);b.style.color=c.ckFg;b.textContent=on?'✓':''})}
 function applyWater(){
   const g=P.glass;
   [...phone.querySelectorAll('span')].forEach(s=>{if(/^\d\/8$/.test(s.textContent.trim())&&parseInt(s.style.width)===84)s.textContent=g+'/8'});
@@ -1321,7 +1353,7 @@ async function fbInit(){
     A.getRedirectResult(FB.auth).catch(()=>{});
     A.onAuthStateChanged(FB.auth,u=>{
       FB.user=u||null;
-      if(u){try{if(!P.nm&&!localStorage.getItem('lp4asked')){localStorage.setItem('lp4asked','1');setTimeout(()=>{if(!P.nm&&!P.sheet){P.sheet='myname';P.sarg='x';render()}},1500)}}catch(e){}try{localStorage.setItem('lp4in','1')}catch(e){}gateShow(false);gateBusy=false;gateMsg='';fbSt('wait');fbListen();try{render()}catch(e){}}
+      if(u){try{localStorage.setItem('lp4in','1')}catch(e){}gateShow(false);gateBusy=false;gateMsg='';fbSt('wait');fbListen();try{render()}catch(e){}}
       else{if(FB.unsub){FB.unsub();FB.unsub=null}try{localStorage.removeItem('lp4in')}catch(e){}gateShow(true)}
     });
     window.addEventListener('online',()=>{if(FB.user)fbPush()});
@@ -1339,7 +1371,7 @@ function vAccountCard(){
   try{if(!FB.on)return ''}catch(e){return ''}
   const em=FB.user?(FB.user.email||''):'',nm=FBname(),L=(nm||em||'K').charAt(0).toUpperCase();
   return card('<div style="display:flex;flex-direction:column;gap:12px"><div style="font-weight:700;font-size:15px">Account</div>'
-   +'<div data-act="sheet:myname:x" style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;border-radius:22px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:32px;font-weight:600;flex:none">'+escT(L)+'</span><span style="min-width:0"><span style="display:block;font-family:Fraunces,serif;font-size:20px;line-height:24px">'+escT(nm||'Add your name')+'</span><span style="display:block;font-size:12px;color:'+c.muted+';overflow:hidden;text-overflow:ellipsis">'+escT(em||'Not signed in')+'</span></span></div>'
+   +'<div style="display:flex;align-items:center;gap:14px"><span style="width:64px;height:64px;border-radius:22px;background:'+c.selBg+';color:'+c.selFg+';display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:32px;font-weight:600;flex:none">'+escT(L)+'</span><span style="min-width:0"><span style="display:block;font-family:Fraunces,serif;font-size:20px;line-height:24px">'+escT(em?em.split('@')[0]:'Not signed in')+'</span><span style="display:block;font-size:12px;color:'+c.muted+';overflow:hidden;text-overflow:ellipsis">'+escT(em||'Sign in to keep your planner on every device')+'</span></span></div>'
    +'<div id="acct-st" style="font-size:12px;font-weight:600;color:'+c.muted+'">'+acctTxt()+'</div>'
    +'<div style="display:flex;gap:8px">'+btn('Sync now','acct:sync')+btn('Sign out','acct:out')+'</div>'
    +'<div style="font-size:11px;line-height:15px;color:'+c.muted+'">Everything saves to your account by itself. Sync now sends this device’s changes and fetches the latest from your other devices.</div></div>');
