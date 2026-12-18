@@ -284,8 +284,9 @@ function vTabsCard(){
   const lb=P.lastBak?'Last backup: '+fd(P.lastBak):'No backup yet';
   const c3=card(title('Backup',lb)+'<div style="font-size:12px;color:'+c.muted+';margin:6px 0 10px;line-height:16px">Everything is saved on this phone and in your account. Download a backup once a week, then you can restore it here or on a new phone.</div><div style="display:flex;gap:8px">'+btn('Download','bakdl')+btn('Copy','bakcp',1)+btn('Import','sheet:import',1)+'</div>','#4FA8E8');
   let hasOld=false;try{hasOld=!!localStorage.getItem('lp4_old')}catch(e){}
+  const c35=card('<div data-notr="1" style="font-family:Fraunces,serif;font-size:20px;line-height:26px">'+L3('Sample data','Données d\'exemple','بيانات تجريبية')+'</div><div data-notr="1" style="font-size:12px;color:'+c.muted+';margin:6px 0 10px;line-height:16px">'+L3('Fill every tab with example data to see how the app looks and to try it. When you are done, tap Clear all my data below and start your real data.','Remplis chaque onglet avec des données d\'exemple pour voir l\'app et l\'essayer. Ensuite, touche Effacer toutes mes données en bas et commence tes vraies données.','املئي كل التبويبات ببيانات تجريبية لتري شكل التطبيق وتجربيه. بعد ذلك اضغطي على مسح كل بياناتي في الأسفل وابدئي ببياناتك الحقيقية.')+'</div><div style="display:flex;gap:8px">'+btn(L3('Fill with sample data','Remplir avec l\'exemple','املئي ببيانات تجريبية'),'sheet:sample')+'</div>','#F2B63C');
   const c4=card(title('Start fresh','Clear everything you added')+'<div style="font-size:12px;color:'+c.muted+';margin:6px 0 10px;line-height:16px">Deletes your plans, habits, hobbies, dhikr counts, Quran, money, journal and the rest. Your name, language, theme and tabs stay.</div><div style="display:flex;gap:8px">'+btn('Clear all my data','sheet:wipe')+(hasOld?btn('Bring back old data','wipeundo',1):'')+'</div>','#E0726B');
-  return'<div style="display:flex;flex-direction:column;gap:12px">'+c1+c2+c3+c4+'</div>';
+  return'<div style="display:flex;flex-direction:column;gap:12px">'+c1+c2+c3+c35+c4+'</div>';
 }
 
 function brightC(){const dk=P.mode==='dark'||(P.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);return dk?c.selBg:c.selFg}
@@ -299,7 +300,7 @@ function setTabsDecorate(inner){
     if(/^App color/.test(t)||/^Your own two colors/.test(t)||/^Look\s?Light/.test(t))return'look';
     if(/^Day screen hours/.test(t))return'hours';
     if(/^Tabs\s?Bar/.test(t)||/^Settings lock/.test(t))return'tabs';
-    if(/^Backup/.test(t)||/^(Start fresh|Repartir de zéro|البدء من جديد)/.test(t))return'backup';
+    if(/^Backup/.test(t)||/^(Start fresh|Repartir de zéro|البدء من جديد|Sample data|Données d'exemple|بيانات تجريبية)/.test(t))return'backup';
     if(/^Account/.test(t))return'account';return null};
   inner.querySelectorAll('div').forEach(d=>{if(d.closest('[data-stab-bar]'))return;if(d.style.borderRadius!=='22px')return;const g=pick(d);if(!g)return;cards.push([d,g])});
   const seen=new Set();
@@ -687,7 +688,7 @@ function planCard(i,d){const k=ikOf(i),col=tm(k[1]),dn=itDone(i,d),sub=i.e?durLb
 function vHome(){
   const T=todayS(),L=itemsOn(T).slice().sort(sortT),dn=L.filter(i=>itDone(i,T)).length;
   const sc=(P.sc&&P.sc.length?P.sc:['done','notes','water','new']);
-  let o='<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:700;color:'+c.muted+'">Shortcuts</span><button data-act="scedit" style="height:26px;border-radius:10px;border:0;padding:0 12px;background:'+(P.scE?c.selBg:c.soft)+';color:'+(P.scE?c.selFg:c.ink)+';font-size:11px;font-weight:700">'+(P.scE?'Done':'Edit')+'</button></div>';
+  let o=(D.sample?sampleBanner():'')+'<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:700;color:'+c.muted+'">Shortcuts</span><button data-act="scedit" style="height:26px;border-radius:10px;border:0;padding:0 12px;background:'+(P.scE?c.selBg:c.soft)+';color:'+(P.scE?c.selFg:c.ink)+';font-size:11px;font-weight:700">'+(P.scE?'Done':'Edit')+'</button></div>';
   if(P.scE){o+='<div style="border-radius:16px;padding:10px 12px;background:'+c.soft+';font-size:12px;line-height:16px">You can have up to 8 shortcuts, in two rows. Tap one below to add it. In Your shortcuts, tap the arrow to move one earlier, or the x to remove it.</div>';
     o+='<div style="font-size:11px;font-weight:700;color:'+c.muted+'">Your shortcuts · '+sc.length+' of 8</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+sc.map((id,n)=>{const m=SCUTS[id];if(!m)return'';return'<div style="display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;padding:0 6px 0 8px;background:'+c.surface+';box-shadow:0 4px 12px '+c.soft2+'">'+(id==='done'?tile('circle-check','#E9A8B9',28):tile(m[1],m[2],28))+'<span style="flex:1;min-width:0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+m[0]+'</span>'+(n?'<button data-act="scmv:'+id+'" aria-label="Move '+m[0]+' earlier" style="width:26px;height:26px;border-radius:9px;border:0;padding:0;background:'+c.soft+';color:'+c.ink+';display:flex;align-items:center;justify-content:center">'+sv('M15 18l-6-6 6-6',13,'currentColor',2.4)+'</button>':'')+'<button data-act="sc:'+id+'" aria-label="Remove '+m[0]+'" style="width:26px;height:26px;border-radius:9px;border:0;padding:0;background:'+c.soft+';color:'+c.muted+';display:flex;align-items:center;justify-content:center">'+sv('M18 6 6 18M6 6l12 12',12,'currentColor',2.4)+'</button></div>'}).join('')+'</div>';
     const rest=Object.keys(SCUTS).filter(id=>!sc.includes(id));
@@ -1118,6 +1119,7 @@ const whyIc=r=>({Sick:'heart-pulse',Period:'droplet',Travel:'plane',Family:'user
 const exBanner=d=>prEx(d)?'<div style="border-radius:18px;padding:12px 14px;background:'+mixc(PDC,c.surface,isDk()?.75:.87)+';display:flex;gap:12px;align-items:center">'+tile('droplet',PDC,36)+'<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">Period day</span><span style="display:block;font-size:12px;line-height:16px;color:'+c.muted+'">Prayers are excused today. Your streaks stay safe.</span></span></div>':'';
 /* ---------- Home: full day ---------- */
 
+FORMS.sample=()=>({t:L3('Fill with sample data?','Remplir avec l\'exemple ?','ملء التطبيق ببيانات تجريبية؟'),s:L3('To see the app full and try every tab','Pour voir l\'app remplie et essayer chaque onglet','لتري التطبيق ممتلئا وتجربي كل التبويبات'),ic:'sparkles',col:'#F2B63C',f:[{type:'html',html:'<div data-notr="1" style="font-size:13px;line-height:19px;color:'+c.ink+'">'+L3('This puts example plans, tracks, Quran, dhikr, prayers, money, cards, Ramadan, recipes and more in every tab. What is in the app now is replaced.','Cela met des plans, suivis, Coran, dhikr, prières, argent, cartes, Ramadan, recettes et plus dans chaque onglet. Ce qui est dans l\'app maintenant est remplacé.','سيضع هذا خططا ومتابعات وقرآنا وأذكارا وصلوات ومالا وبطاقات ورمضان ووصفات وغيرها في كل التبويبات. ما في التطبيق الآن سيُستبدل.')+'</div><div data-notr="1" style="font-size:12px;line-height:17px;color:'+c.muted+';margin-top:8px">'+L3('When you are done, tap Clear it on Home, or Clear all my data in Settings, Backup.','Quand tu as fini, touche Effacer sur l\'Accueil, ou Effacer toutes mes données dans Réglages, Sauvegarde.','عندما تنتهين اضغطي على امسحيها في الرئيسية، أو مسح كل بياناتي في الإعدادات، النسخ الاحتياطي.')+'</div>'}],ok:L3('Fill it','Remplir','املئي'),fn:()=>{setTimeout(sampleFill,30)}});
 FORMS.why=d=>{const w=why(d)||{};const o={t:'What happened?',s:fdDate(d),ic:'heart',col:WHYC,f:[{k:'r',l:'Reason',type:'select',opts:WHYO,v:w.r||''},{k:'n',l:'Note (optional)',type:'textarea',rows:2,v:w.n||'',ph:L3('Fever, stayed in bed','Fièvre, restée au lit','حمى، بقيت في السرير'),h:'With a reason, your streaks stay. Just missed means the streak starts again, and that is okay.'}],ok:'Save',quiet:1,fn:v=>{if(!v.r)return'Pick a reason';D.why=D.why||{};D.why[d]={r:v.r,n:String(v.n||'').trim().slice(0,200)}},after:()=>whyEx(d)?'Saved. Your streak stays':'Saved'};if(w.r)o.del=()=>{delete D.why[d]};return o};
 /* ---------- v18: full day (whole day), make-up prayers ---------- */
 function fdSeen(k){D.fds=D.fds||{};if(!D.fds[k])D.fds[k]=todayS();return D.fds[k]}
@@ -1797,6 +1799,95 @@ function wipeAll(){try{localStorage.setItem('lp4_old',backupData())}catch(e){}
  try{idbDo('readwrite',st=>st.clear()).catch(()=>{})}catch(e){}
  try{localStorage.removeItem('lpphc')}catch(e){}
  setrev(Date.now());save();render();toastMsg('All cleared. Your name, language and settings stayed.')}
+function sampleFill(){try{localStorage.setItem('lp4_old',backupData())}catch(e){}
+ const pr=D.pr||{},mo=D.money||{};D=DD0();fixD();D.pr.times=pr.times||{};D.pr.manual=!!pr.manual;D.pr.adj=pr.adj||0;if(mo.cur)D.money.cur=mo.cur;
+ Object.keys(TICK).forEach(k=>delete TICK[k]);
+ const T=todayS(),A=n=>addD(T,n);let sn=7;const rnd=()=>{sn=(sn*9301+49297)%233280;return sn/233280},R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pk=a=>a[Math.floor(rnd()*a.length)];
+ const back=(n,f)=>{for(let i=n;i>=0;i--)f(A(-i),i)},id=x=>'smp'+x,EV=[0,1,2,3,4,5,6];
+ const it=(i,t,k,d,s,e,rep,days,col,ic,o)=>Object.assign({id:id(i),t,k,d,s,e,rep,days,rem:0,col,ic,steps:[],pl:'',br:'',nt:'',done:{}},o||{});
+ D.it=[it(1,'Quran, morning','Quran',A(-30),'06:30','07:00','daily',EV,'#2FC7B8','book-open',{rem:1}),
+  it(2,'Walk 20 minutes','Track',A(-30),'07:15','07:35','daily',EV,'#2FD9A8','route'),
+  it(3,'Java class','Study',A(-30),'08:00','10:00','days',[1,3],'#8B73F0','code-xml',{rem:1,pl:'ISIKOMUNIK, room 12',steps:[{t:'Bring laptop'},{t:'Finish exercise 4'}],nt:'Ask about the project'}),
+  it(4,'French lesson','Study',A(-30),'11:00','12:00','days',[2,4],'#4FA8E8','graduation-cap'),
+  it(5,'Math revision','Study',A(-30),'14:00','15:30','days',[0,2,6],'#2FD9A8','calculator',{steps:[{t:'Chapter 3'},{t:'Past exam 2024'}]}),
+  it(6,'Exercise','Track',A(-30),'17:30','18:00','daily',EV,'#FF9A62','dumbbell'),
+  it(7,'Reading','Track',A(-30),'21:00','21:30','daily',EV,'#F2B63C','book-marked'),
+  it(8,'Skincare','Self-care',A(-30),'22:00','22:15','daily',EV,'#F27C9E','sparkles'),
+  it(9,'Call grandma','Task',T,'19:00','19:20','once',[],'#4FA8E8','phone',{rem:1}),
+  it(10,'Print the card sets','Task',T,'','','once',[],'#6C8CF2','check',{steps:[{t:'Buy 250g paper'},{t:'Print 20 sets'}]}),
+  it(11,'Group project meeting','Task',A(1),'16:00','17:30','once',[],'#FF9A62','users',{rem:1,pl:'Library'}),
+  it(12,'Doctor appointment','Task',A(2),'10:00','11:00','once',[],'#D77ACB','stethoscope',{rem:1,pl:'Clinic',br:'Card and papers'}),
+  it(13,'Planner app work','Task',A(3),'20:00','22:00','once',[],'#8B73F0','code-xml'),
+  it(14,'Family lunch','Task',A(5),'13:00','15:00','once',[],'#F27C9E','heart'),
+  it(15,'Algorithms exam','Study',A(8),'09:00','11:00','once',[],'#4FA8E8','graduation-cap',{rem:1,pl:'Amphi B',br:'Pen, ID card'}),
+  it(16,'Clean my room','Task',A(-1),'','','once',[],'#6C8CF2','check')];
+ back(14,(d,i)=>{D.it.forEach(x=>{if(x.rep!=='once'&&(i>0||x.s<'12:00')&&rnd()>.25)x.done[d]=1})});D.it[15].done[A(-1)]=1;
+ D.hb=[{id:id(20),n:'Walk 20 minutes',col:'#2FC7B8',ic:'route',log:{}},{id:id(21),n:'No phone after 11pm',col:'#8B73F0',ic:'moon',log:{}},{id:id(22),n:'Drink water first thing',col:'#4FA8E8',ic:'droplet',log:{}},{id:id(23),n:'Make my bed',col:'#F27C9E',ic:'bed',log:{}}];
+ D.hob=[{id:id(25),n:'Drawing',goal:3,col:'#D77ACB',ic:'palette',log:{}},{id:id(26),n:'Coding side projects',goal:4,col:'#8B73F0',ic:'code',log:{}},{id:id(27),n:'Sewing',goal:2,col:'#FF9A62',ic:'scissors',log:{}}];
+ D.ctk=[{id:'smpc1',n:'Steps',u:'k steps',g:8,col:'#7BA7E8'},{id:'smpc2',n:'French words',u:'words',g:10,col:'#F29EBD'}];D.tk={sleep:{},ex:{},rd:{},smpc1:{},smpc2:{}};D.tord=['water','sleep','ex','rd','pr','mood','smpc1','smpc2'];
+ D.tg={sleep:8,ex:30,rd:30};D.wg=8;D.wml=250;
+ const PNs=['Fajr','Dhuhr','Asr','Maghrib','Isha'],nowH=new Date().getHours();
+ back(60,(d,i)=>{const r=rnd();D.water[d]=i===0?4:R(4,9);D.mood[d]=i===0?1:R(0,4);
+  D.tk.sleep[d]=pk([6,6.5,7,7.5,8,8.5]);if(r>.25)D.tk.ex[d]=pk([15,20,30,35,45]);if(r>.15)D.tk.rd[d]=pk([10,20,30,40]);D.tk.smpc1[d]=R(4,12);D.tk.smpc2[d]=R(3,15);
+  D.hb.forEach((h,j)=>{if(rnd()>0.15+j*0.07||i<4&&j<2)h.log[d]=1});D.hob.forEach(h=>{if(rnd()>0.6)h.log[d]=R(20,90)});
+  D.pr.log[d]={};PNs.forEach((p,j)=>{if(i===0&&(j>2||j*5+5>nowH))return;if(rnd()>0.07||i<3)D.pr.log[d][p]=true});
+  D.q.pg[d]=i===0?2:R(1,5)});
+ D.q.goal=3;D.q.stop=226;D.q.kh=1;D.q.juz=Array(30).fill(false).map((x,i)=>i<11);
+ D.q.wird=[{id:id(30),t:'Quran, morning',s:'06:30',log:{}},{id:id(31),t:'Quran, evening',s:'21:30',log:{}},{id:id(32),t:'Surah Al-Kahf on Friday',s:'',log:{}}];back(30,d=>{D.q.wird.forEach(w=>{if(rnd()>.3)w.log[d]=1})});
+ D.q.hifz=[{id:id(33),n:'Surah Al-Mulk',d:A(-50),rev:{[A(-3)]:1,[A(-10)]:1}},{id:id(34),n:'Surah Yasin, verses 1 to 40',d:A(-30),rev:{[A(-1)]:1}},{id:id(35),n:'Surah Ar-Rahman',d:A(-20),rev:{[A(-6)]:1}},{id:id(36),n:'Surah Al-Waqiah, verses 1 to 30',d:A(-6),rev:{}},{id:id(37),n:'Ayat Al-Kursi',d:A(-90),rev:{[T]:1}}];
+ D.dz=[['الصلاة على النبي',100],['سبحان الله وبحمده',100],['أستغفر الله',100],['لا حول ولا قوة إلا بالله',33]].map((q,j)=>{const z={id:id(60+j),n:q[0],goal:q[1],col:DZC[j%DZC.length],d0:A(-30),log:{}};back(25,(d,i)=>{if(rnd()>.2)z.log[d]=i===0?Math.round(q[1]*(j?0.4:1)):(rnd()>.25?q[1]:R(10,q[1]-1))});return z});
+ D.du=[{id:id(66),t:'اللهم وفقني في دراستي واجعل علمي نافعا',s:''},{id:id(67),t:'اللهم احفظ أهلي وبارك لي فيهم',s:''}];
+ D.duq={};back(10,(d,i)=>{const m={};['atina','qalb'].forEach(k=>{if(rnd()>.3)m[k]=1});if(Object.keys(m).length)D.duq[d]=m});
+ D.rm=[{id:id(40),t:'Take vitamins',s:'08:00',d:A(-30),rep:'daily',days:[],done:{}},{id:id(41),t:'Call the doctor',s:'10:30',d:A(1),rep:'once',days:[],done:{}},{id:id(42),t:'Send the bulletin',s:'12:00',d:A(-30),rep:'days',days:[1,3,5],done:{}},{id:id(43),t:'Water the plants',s:'18:00',d:A(-30),rep:'days',days:[0,3],done:{}},{id:id(44),t:'Pay the internet bill',s:'12:00',d:A(4),rep:'once',days:[],done:{}},{id:id(45),t:'Buy printer ink',s:'17:00',d:T,rep:'once',days:[],done:{}},{id:id(46),t:'Birthday gift for my friend',s:'09:00',d:A(9),rep:'once',days:[],done:{}}];
+ D.cr.r={Morning:[{t:'Wash face',sub:'Water and mild cleanser',log:{[T]:1}},{t:'Moisturizer',sub:'Light cream',log:{[T]:1}},{t:'Sunscreen',sub:'SPF 50',log:{}},{t:'Lip balm',sub:'',log:{}}],Evening:[{t:'Remove makeup',sub:'Micellar water',log:{}},{t:'Wash face',sub:'',log:{}},{t:'Night cream',sub:'',log:{}},{t:'Hair oil on ends',sub:'Argan',log:{}}]};
+ D.cr.sch=[{id:id(50),t:'Face mask',days:[2,5],note:'Clay mask, 10 minutes',ic:'sparkles',col:'#8B73F0',log:{}},{id:id(51),t:'Hair wash',days:[1,4],note:'',ic:'droplets',col:'#4FA8E8',log:{}},{id:id(52),t:'Hair oil',days:[0,3],note:'Leave overnight',ic:'flower-2',col:'#2FC7B8',log:{}},{id:id(53),t:'Scrub',days:[6],note:'Sugar and honey',ic:'sparkles',col:'#F27C9E',log:{}}];
+ D.cr.pr=[{id:id(55),n:'Face cleanser',opened:A(-40),lv:'Half',col:'#8B73F0',used:''},{id:id(56),n:'Sunscreen SPF 50',opened:A(-70),lv:'Running low',col:'#FF9A62',used:''},{id:id(57),n:'Argan oil',opened:A(-20),lv:'Enough',col:'#2FC7B8',used:''},{id:id(58),n:'Night cream',opened:A(-5),lv:'Full',col:'#4FA8E8',used:''},{id:id(59),n:'Clay mask',opened:A(-100),lv:'Empty',col:'#D77ACB',used:''}];
+ D.sp.weights=[];back(56,(d,i)=>{if(i%4===0)D.sp.weights.push([d,+(56.8-(56-i)*0.04+rnd()*0.4).toFixed(1)])});D.sp.target={kg:53,by:A(90)};
+ D.sp.meas=[['Waist',68,70],['Hips',96,97],['Arm',27,27.5],['Thigh',55,56]];
+ D.sp.plans={p1:['Home workout','#FF9A62',[['Squats','3 x 15'],['Push ups on knees','3 x 10'],['Plank','3 x 40 sec'],['Lunges','3 x 12'],['Glute bridge','3 x 15'],['Jumping jacks','2 x 30']]],p2:['Morning stretch','#2FC7B8',[['Neck rolls','1 min'],['Cat cow','10 times'],['Hamstring stretch','2 x 30 sec']]]};
+ D.sp.goalDays=4;D.sp.log={};back(30,d=>{if(rnd()>.45)D.sp.log[d]={plan:'p1',min:R(20,45)}});D.sp.ex={[T+'|p1|0']:true,[T+'|p1|1']:true};
+ D.sp.meals=[['Breakfast','Eggs, bread and tea','sunrise'],['Lunch','Rice, fish and salad','sun'],['Snack','Dates and yogurt','apple'],['Dinner','Soup and bread','moon']];D.sp.mk={[T+'|0']:true,[T+'|1']:true};D.sp.shake={[T]:1};
+ D.goals=[{n:'Finish my Licence 3',col:'#8B73F0',ic:'graduation-cap',date:'2027-07-01',link:'',steps:[['Pass first semester exams',1],['Choose the final project',1],['Write the report',0],['Defend the project',0]]},
+  {n:'Memorize Juz Tabarak',col:'#2FC7B8',ic:'book-open',date:'2027-03-01',link:'Quran, morning',steps:[['Al-Mulk',1],['Al-Qalam',1],['Al-Haqqah',0],['Al-Maarij',0],['Nuh',0]]},
+  {n:'Launch Kerima Apps',col:'#FF9A62',ic:'rocket',date:'2027-05-15',link:'',steps:[['Make the logo',1],['Finish the planner',0],['Make a simple website',0]]},
+  {n:'Speak French with confidence',col:'#4FA8E8',ic:'flag',date:'',link:'French words',steps:[['Learn 500 words',1],['Watch one film a week',0],['Talk 10 minutes with a friend',0]]},
+  {n:'Save for a new laptop',col:'#F27C9E',ic:'flag',date:'2027-04-01',link:'',steps:[['Set the budget',1],['Save every month',0]]},
+  {n:'Read 12 books this year',col:'#F2B63C',ic:'book-marked',date:'',link:'',steps:[['Book 1',1],['Book 2',1],['Book 3',1]],done:1}];
+ D.study=[['French essay','Assignment',A(3)],['Networks lab report','Assignment',A(6)],['Algorithms exam','Exam',A(8)],['Database project','Project',A(14)],['Accounting exam','Exam',A(19)],['Final project proposal','Project',A(30)]];
+ const M=D.money;M.acc=MACC0();M.acc[0].open=24000;M.acc[1].open=1500;M.acc[2].open=2000;M.acc.push({id:'smpbank',n:'BMCI',ic:'landmark',col:'#5E86C9',open:20000});M.budget=15000;M.tx=[];
+ M.cards=[{id:'smpk1',n:'My Visa',bk:'BMCI',l4:'4821',nt:'Visa',lk:'blue',acc:'smpbank'},{id:'smpk2',n:'Travel card',bk:'Swiss bank',l4:'5510',nt:'Mastercard',lk:'red',acc:''},{id:'smpk3',n:'Shopping',bk:'BMCI',l4:'0937',nt:'Mastercard',lk:'gold',acc:'smpbank'}];M.cards.forEach(q=>q.col=cdLook(q).sw);
+ const OUT=[['Food',[150,300,450,600],['Lunch at school','Juice','Snacks','Groceries']],['Transport',[100,200,300],['Taxi','Bus']],['Beauty',[500,800,1200],['Cream','Henna']],['Clothes',[1500,2500],['New melhfa','Shoes']],['Family',[1000,2000],['For mom']],['Bills',[1500],['Internet']],['Gifts',[700,1200],['Friend birthday']],['Group project',[300,500],['My part of supplies']]];
+ let k=0;back(75,(d,i)=>{if(rnd()>.35){const o=pk(OUT),ac=pk(['cash','cash','bankily','masrvi','card']),x={id:'smpm'+(k++),d,kind:'out',amt:pk(o[1]),cat:o[0],note:pk(o[2]),acc:ac==='card'?'':ac};if(ac==='card')x.cd=pk(['smpk1','smpk3']);M.tx.push(x)}
+  if(i%14===3)M.tx.push({id:'smpm'+(k++),d,kind:'in',amt:6000,cat:'Pocket money',note:'',acc:'bankily'});if(i%25===7)M.tx.push({id:'smpm'+(k++),d,kind:'in',amt:2500,cat:'Gift',note:'From my aunt',acc:'cash'});if(i%30===11)M.tx.push({id:'smpm'+(k++),d,kind:'in',amt:4000,cat:'Family',note:'Printing work',acc:'masrvi'})});
+ M.tx.push({id:'smpm'+(k++),d:A(-4),kind:'mv',amt:2000,acc:'bankily',to:'cash',cat:'Move',note:'Took cash out'});
+ M.sav=[{n:'New laptop',target:60000,saved:23500},{n:'Umrah trip',target:150000,saved:41000},{n:'Printer paper stock',target:5000,saved:4200}];
+ const G=['Finished my Java exercise','Mom made my favorite food','A long walk at sunset','My friend called me','Read 30 pages','Slept well'],Q=['What made me smile today? My little brother joking at dinner.','What am I proud of? I did not give up on the bug.','What did I learn? How to use flexbox properly.'];
+ back(20,(d,i)=>{if(i%3===2&&i>2)return;D.jn[d]={mood:['Happy','Calm','Grateful','Tired','Excited','Okay'][i%6],good:G[i%6]+'\n'+G[(i+2)%6]+'\n'+G[(i+4)%6],q:Q[i%3],imp:'Sleep before midnight',free:i%2?'Today was busy but good. I worked on the planner and studied for the exam. Tomorrow I want to start earlier.':''}});
+ D.ideas=[{id:'smpi1',t:'Planner app for students',note:'A simple planner with tracks, Quran and money. Arabic and English.',type:'App',st:'Building',star:1,steps:[['Finish the laptop view',1],['Test with friends',0]],tags:'kerima apps',d:A(-40)},
+  {id:'smpi2',t:'Wedding invitation cards',note:'Printable cards with names and date, three designs.',type:'Design',st:'Exploring',star:1,steps:[['Sketch 3 designs',0]],tags:'print',d:A(-12)},
+  {id:'smpi3',t:'Snapchat filters for graduation',note:'',type:'Content',st:'Spark',star:0,steps:[],tags:'filters',d:A(-3)},
+  {id:'smpi4',t:'Small printing business',note:'Certificates and cards.',type:'Business',st:'Exploring',star:1,steps:[['Price list',1],['Instagram page',0]],tags:'print',d:A(-60)},
+  {id:'smpi5',t:'Learn React Native',note:'',type:'Learn',st:'Parked',star:0,steps:[],tags:'',d:A(-80)},
+  {id:'smpi6',t:'Trip to Atar in spring',note:'With the family, 3 days.',type:'Trip',st:'Spark',star:0,steps:[],tags:'family',d:A(-5)},
+  {id:'smpi7',t:'Gift box for mom',note:'',type:'Gift',st:'Done',star:0,steps:[['Buy the box',1],['Fill it',1]],tags:'',d:A(-25)}];
+ const rc=(i,n,cat,min,serv,ing,steps,note,mk)=>{const r={id:id(70+i),n,cat,min,serv,ing,steps,note,ph:'',made:{},d:A(-60+i)};(mk||[]).forEach(x=>r.made[A(-x)]=1);return r};
+ D.rc=[rc(0,'Thieboudienne','Lunch',90,6,['1 kg rice','1 big fish','Tomato paste','Carrots, cabbage, eggplant','Onions and garlic','Oil, salt, pepper'],['Stuff the fish with garlic and parsley','Fry the fish, then the vegetables','Cook the sauce with tomato paste','Cook the rice in the sauce'],'Less salt next time',[5,26]),
+  rc(1,'Mint tea','Drinks',20,4,['Green tea','Fresh mint','Sugar'],['Rinse the tea','Boil with water','Add mint and sugar','Pour from high to make foam'],'',[1,2,3]),
+  rc(2,'Crepes','Breakfast',30,4,['2 cups flour','3 eggs','2 cups milk','1 spoon sugar','Pinch of salt'],['Mix everything','Rest 15 minutes','Cook thin in a hot pan'],'Mama likes them with honey',[8]),
+  rc(3,'Lentil soup','Soups',40,4,['1 cup red lentils','1 onion','1 carrot','Cumin','Lemon'],['Fry the onion','Add lentils, carrot and water','Cook 25 minutes and blend','Add lemon'],'',[12]),
+  rc(4,'Chocolate cake','Sweets',50,8,['200 g flour','150 g sugar','3 eggs','Cocoa','Butter'],['Mix the dry things','Add eggs and butter','Bake 35 minutes at 180'],'',[]),
+  rc(5,'Fresh salad','Salads',10,2,['Lettuce','Tomato','Cucumber','Olive oil','Lemon'],['Cut everything','Mix with oil and lemon'],'',[3])];
+ D.rv={};D.rv[wkDays()[0]]={good:'Studied every day and went for walks.',change:'Sleep earlier on weekdays.',q:'',imp:'',free:''};
+ D.pd.cyc=[{s:A(-93),e:A(-88)},{s:A(-65),e:A(-60)},{s:A(-37),e:A(-32)},{s:A(-9),e:A(-4)}];D.pd.sym={[A(-9)]:['Cramps','Tired'],[A(-8)]:['Cramps','Cravings'],[A(-7)]:['Headache']};D.pd.nt={[A(-9)]:'Heat pad helped'};
+ D.why={[A(-15)]:{r:'Sick',n:'Fever'}};delete D.pr.log[A(-15)];
+ D.qd=[{id:id(80),p:'Fajr',d:A(-2),r:'Slept',n:'',done:''},{id:id(81),p:'Asr',d:A(-18),r:'Travel',n:'',done:A(-16)},{id:id(82),p:'Isha',d:A(-20),r:'Forgot',n:'',done:''}];D.pr.log[A(-2)].Fajr=false;delete D.pr.log[A(-2)].Fajr;
+ const st=A(-11),RM=D.rmd={start:st,fast:{},acts:{},nights:{},owe:{},hist:{}},per=pdSet();
+ back(11,(d,i)=>{if(!per.has(d)&&(i>0||nowH>=19))RM.fast[d]=1;const a={};['quran','tar','dhk','sad','wat'].forEach(x=>{if(rnd()>.35)a[x]=1});if(RM.fast[d])a.fast=1;RM.acts[d]=a});
+ [['2025','2025-03-01',[4,5],1],['2024','2024-03-11',[10,11,12],0],['2023','2023-03-23',[2,3],1]].forEach(([y,s0,miss,all])=>{const h=RM.hist[y]={start:s0,fast:{},nights:{21:1,23:1,25:1,27:1,29:1}};for(let i=0;i<30;i++){const d=addD(s0,i);if(!miss.includes(i))h.fast[d]=1;else RM.owe[d]={a:0,r:'Period',done:all||i!==11?addD(s0,40+i):''}}});
+ RM.owe[addD('2024-03-11',11)].r='Sick';
+ D.sample=1;['jtab','duo','dzsel'].forEach(k=>delete P[k]);P.view='home';P.sheet=null;try{localStorage.removeItem('lpphc')}catch(e){}
+ rmOwe();setrev(Date.now());save();render();toastMsg(L3('Sample data added. Try every tab.','Données d\'exemple ajoutées. Essaie chaque onglet.','أُضيفت بيانات تجريبية. جرّبي كل التبويبات.'))}
+function sampleBanner(){return'<div style="border-radius:18px;padding:12px 14px;background:'+mixc('#F2B63C',c.surface,isDk()?.78:.86)+';display:flex;gap:12px;align-items:center;margin-bottom:12px">'+tile('sparkles','#F2B63C',36)+'<span style="flex:1;min-width:0"><span data-notr="1" style="display:block;font-size:14px;font-weight:700">'+L3('This is sample data','Ce sont des données d\'exemple','هذه بيانات تجريبية')+'</span><span data-notr="1" style="display:block;font-size:11.5px;line-height:15px;color:'+c.muted+'">'+L3('Try every tab. When you are ready for your real data, clear it.','Essaie chaque onglet. Quand tu es prête pour tes vraies données, efface-les.','جرّبي كل التبويبات. وعندما تكونين جاهزة لبياناتك الحقيقية، امسحيها.')+'</span></span><button data-act="sheet:wipe" style="height:34px;border-radius:12px;border:0;padding:0 12px;background:'+c.selBg+';color:'+c.selFg+';font-size:12px;font-weight:700;white-space:nowrap" data-notr="1">'+L3('Clear it','Effacer','امسحيها')+'</button></div>'}
 function wipeUndo(){let t='';try{t=localStorage.getItem('lp4_old')||''}catch(e){}if(!t)return toastMsg('Nothing to bring back');const r=importData(t,true);if(!r){try{localStorage.removeItem('lp4_old')}catch(e){}}return r}
 function backupData(){return JSON.stringify({app:'lifeplanner',v:1,at:new Date().toISOString(),P:Object.assign({},P,{sheet:null,detail:'none',pm:null,sarg:null,navW:null,navIdx:null}),T:TICK,D})}
 function importData(text,fromSheet){
