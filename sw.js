@@ -1,4 +1,4 @@
-const CACHE = "planner-v2";
+const CACHE = "planner-v3";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./favicon-32.png"];
 
 self.addEventListener("install", function(e) {
@@ -38,6 +38,32 @@ self.addEventListener("fetch", function(e) {
         return r;
       }).catch(function() { return cached; });
       return cached || net;
+    })
+  );
+});
+
+// Lock screen notifications: the server sends a message, this shows it.
+self.addEventListener("push", function(e) {
+  var j = {};
+  try { j = e.data ? e.data.json() : {}; } catch (err) { try { j = { body: e.data.text() }; } catch (err2) {} }
+  var n = j.notification || j.data || j;
+  var title = n.title || "Kerima Planner";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: n.body || "",
+    icon: "icon-192.png",
+    badge: "icon-192.png",
+    tag: n.tag || undefined,
+    renotify: !!n.tag,
+    data: { url: "./" }
+  }));
+});
+
+self.addEventListener("notificationclick", function(e) {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(list) {
+      for (var i = 0; i < list.length; i++) { if ("focus" in list[i]) return list[i].focus(); }
+      return self.clients.openWindow("./");
     })
   );
 });
