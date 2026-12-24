@@ -2505,7 +2505,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function snapData(){const p={};SYNC_P.forEach(k=>{if(P[k]!==undefined)p[k]=P[k]});return JSON.stringify({p,T:TICK,D})}
 function lrev(){try{return +localStorage.getItem('lp4rev')||0}catch(e){return 0}}
 function setrev(n){try{localStorage.setItem('lp4rev',String(n))}catch(e){}}
-function FBhook(){if(!FB.on||!FB.user||FB.applying)return;setrev(Date.now());clearTimeout(FB.pt);FB.pt=setTimeout(fbPush,1200);fbSt('wait')}
+function FBhook(){if(!FB.on||!FB.user||FB.applying)return;setrev(Math.max(Date.now(),lrev()+1));clearTimeout(FB.pt);FB.pt=setTimeout(fbPush,1200);fbSt('wait')}
 function fbSt(s){FB.st=s;try{const el=document.getElementById('acct-st');if(el)el.textContent=acctTxt()}catch(e){}}
 function acctTxt(){return FB.st==='ok'?'Synced':FB.st==='wait'?'Saving…':FB.st==='off'?'Offline':FB.st==='err'?'Could not sync: '+FB.lastErr:'Connecting…'}
 async function fbPush(){
