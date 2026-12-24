@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My English program · Kerima Planner</title>
+<meta name="claude:search" content="A personal English learning program for a B1 learner aiming for B2, with daily 30-minute lessons. Each lesson has a short grammar explanation, six words or phrases, practice questions that check themselves, spelling and punctuation fixes, and a short writing task with a Copy button. Light soft teal look with explanations in Arabic, English or French. Also called a study plan, lesson course or English curriculum.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--field:#dcefeb;--soft:#eef7f5;--ink:#14302b;--mute:#4e6863;--line:#c9e0db;--teal:#2f8f80;--accent:#e4566b;--okbg:#e3f4ef;--nobg:#fdecef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.15;margin:0 0 12px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"Noto Naskh Arabic",serif;line-height:1.45}
+h1{font-size:clamp(30px,5.5vw,46px)}
+h2{font-size:24px}h3{font-size:19px}
+.en{font-family:Inter,system-ui,sans-serif;font-size:16px}
+a{color:var(--teal)}
+header{background:var(--field)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--teal);text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button,input,textarea{font:inherit}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:8px 16px;font-size:15px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 16px 34px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:var(--mute);margin:0 0 10px}
+.lvl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lvl .big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(60px,12vw,96px);line-height:1;color:var(--teal);direction:ltr}
+.lvl .to{font-size:28px;color:var(--mute);direction:ltr}
+.lvl .goal{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(40px,8vw,64px);color:var(--accent);direction:ltr}
+.prog{background:#fff;border-radius:18px;padding:18px}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;background:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.learn{margin:0;padding-inline-start:20px}
+.cols li,.learn li{margin:6px 0}
+.week h3{margin-bottom:8px}
+.day{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:8px 0;text-decoration:none;color:var(--ink);min-height:56px}
+.day:hover{border-color:var(--teal)}
+.day .n{color:var(--mute);font-size:14px}
+.day .st{font-size:14px;color:var(--mute)}
+.day.done{background:var(--okbg);border-color:var(--okbg)}
+.day.done .st{color:var(--teal);font-weight:600}
+.day.next{border:2px solid var(--teal)}
+.later{color:var(--mute)}
+.later li{margin:4px 0}
+.sec{margin:28px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{margin:0}
+.min{color:var(--mute);font-size:14px}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.words{grid-template-columns:minmax(0,1fr)}}
+.word{background:var(--soft);border-radius:14px;padding:14px}
+.word b{display:block;font-size:18px}
+.word .m{color:var(--mute);font-size:15px}
+.word .ex{font-style:italic;margin-top:6px;font-size:15px}
+.word .tr{font-size:15px;margin-top:4px}
+.q{font-weight:500;margin:0 0 10px;font-size:18px}
+.item{padding:16px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--okbg);border-color:var(--teal);font-weight:600}
+.opt.no{background:var(--nobg);border-color:var(--accent)}
+.fb{margin-top:8px;font-size:15px}
+.fb.ok{color:var(--teal)}.fb.no{color:#b63a4d}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink);background:#fff}
+.wrong{font-family:Inter,sans-serif;background:var(--nobg);border-radius:10px;padding:8px 12px;margin:0 0 10px;color:#7a2a37}
+textarea{width:100%;min-height:200px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.own{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+.count{color:var(--mute);font-size:15px;margin:6px 0 10px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 40px}
+.crumb{display:inline-flex;min-height:44px;align-items:center}
+.score{font-weight:600;color:var(--teal)}
+.note{font-size:13px;color:var(--mute)}
+#fallback{min-height:140px;margin-top:10px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="brand" href="../#study" id="toPlanner">Kerima Planner</a><a class="brand" href="#" id="brand" style="color:var(--ink)">My English program</a></span><div class="langs" id="langs" role="group" aria-label="Language"></div></div><div id="headx"></div></header>
+<div class="wrap" style="padding-top:0;padding-bottom:0"><p class="note" id="sync" style="margin:8px 0 0"></p></div>
+<main class="wrap" id="app"><p>Loading...</p></main>
+<script>
+// Kerima's English program: lesson data. Grammar notes in en/ar/fr; exercises in English.
+window.LESSONS = [
+{d:1,w:1,
+title:{en:'Present simple or present continuous',ar:'المضارع البسيط أو المستمر',fr:'Present simple ou present continuous'},
+learn:{
+en:['Present simple is for habits and facts: I work every day. She lives in Nouakchott.','Present continuous is for now or around now: Look! It is raining. I am studying English this month.','Signal words: always, usually, every day go with the simple. Now, look!, listen! and at the moment go with the continuous.','Some verbs are almost never continuous: know, like, want, understand, believe.'],
+ar:['المضارع البسيط للعادات والحقائق: I work every day. She lives in Nouakchott.','المضارع المستمر لما يحدث الآن أو في هذه الفترة: Look! It is raining. I am studying English this month.','كلمات دالة: always وusually وevery day تأتي مع البسيط. وnow وlook! وlisten! وat the moment تأتي مع المستمر.','بعض الأفعال لا تأتي تقريبًا بصيغة المستمر: know وlike وwant وunderstand وbelieve.'],
+fr:['Le present simple sert aux habitudes et aux faits : I work every day. She lives in Nouakchott.','Le present continuous sert à ce qui se passe maintenant ou en ce moment : Look! It is raining. I am studying English this month.','Mots repères : always, usually, every day vont avec le simple. Now, look!, listen! et at the moment vont avec le continuous.','Certains verbes ne sont presque jamais au continuous : know, like, want, understand, believe.']},
+words:[['take a photo','use a camera to make a picture','التقط صورة','prendre une photo','Can I take a photo of your shop?'],['take a break','stop working for a short time','أخذ استراحة','faire une pause','Let\'s take a break for ten minutes.'],['make a mistake','do something wrong','ارتكب خطأ','faire une erreur','Everyone makes mistakes when they learn.'],['make a decision','choose after thinking','اتخذ قرارًا','prendre une décision','I made a decision: I will study every day.'],['do homework','finish work for school at home','أنجز الواجب','faire ses devoirs','My brother does his homework after dinner.'],['do your best','try as hard as you can','بذل قصارى جهده','faire de son mieux','Just do your best in the exam.']],
+quiz:[['Listen! Someone ___ at the door.',['knocks','is knocking','knock'],1,'"Listen!" means it is happening now.'],['I ___ coffee every morning.',['am drinking','drink','drinks'],1,'"Every morning" is a habit, and the subject is I.'],['She ___ the answer.',['is knowing','knows','know'],1,'"Know" is not used in the continuous.'],['They ___ a new house this year.',['build','are building','builds'],1,'"This year" means around now, not finished.']],
+fill:[['Water ___ (boil) at 100 degrees.',['boils'],'A fact, he/she/it adds -s.'],['Be quiet, the baby ___ (sleep).',['is sleeping','\'s sleeping'],'Happening now.'],['My brother ___ (not like) fish.',['doesn\'t like','does not like'],'Negative with he: doesn\'t + verb.']],
+spell:[['i am 23 years old and i love apps.','I am 23 years old and I love apps.'],['im learning english.','I\'m learning English.'],['i dont know why.','I don\'t know why.']],
+write:{en:'Write 5 sentences about your normal day (present simple) and 2 about what you are doing this week (present continuous). Start every sentence with a capital letter.',ar:'اكتبي 5 جمل عن يومك العادي (المضارع البسيط) وجملتين عما تفعلينه هذا الأسبوع (المستمر). ابدئي كل جملة بحرف كبير.',fr:'Écrivez 5 phrases sur votre journée habituelle (present simple) et 2 sur ce que vous faites cette semaine (present continuous). Commencez chaque phrase par une majuscule.'}},
+
+{d:2,w:1,
+title:{en:'-ing or to + verb',ar:'صيغة ing أو to مع الفعل',fr:'-ing ou to + verbe'},
+learn:{
+en:['After some verbs we use -ing: enjoy, avoid, suggest, finish, mind, keep. She suggested taking a taxi.','After other verbs we use to + verb: want, decide, plan, hope, need, learn. I want to learn JavaScript.','After a preposition we always use -ing: I\'m good at drawing. I\'m used to getting up early. I look forward to meeting you.','Learn each verb with its pattern, like one word: enjoy doing, decide to do.'],
+ar:['بعد بعض الأفعال نستعمل ing: enjoy وavoid وsuggest وfinish وmind وkeep. She suggested taking a taxi.','وبعد أفعال أخرى نستعمل to مع الفعل: want وdecide وplan وhope وneed وlearn. I want to learn JavaScript.','بعد حرف الجر نستعمل ing دائمًا: I\'m good at drawing. I\'m used to getting up early. I look forward to meeting you.','احفظي كل فعل مع نمطه كأنه كلمة واحدة: enjoy doing وdecide to do.'],
+fr:['Après certains verbes, on utilise -ing : enjoy, avoid, suggest, finish, mind, keep. She suggested taking a taxi.','Après d\'autres verbes, on utilise to + verbe : want, decide, plan, hope, need, learn. I want to learn JavaScript.','Après une préposition, toujours -ing : I\'m good at drawing. I\'m used to getting up early. I look forward to meeting you.','Apprenez chaque verbe avec sa structure, comme un seul mot : enjoy doing, decide to do.']},
+words:[['put off','move to a later time','أجّل','reporter','We put off the meeting until Monday.'],['fill in','write the answers on a form','ملأ استمارة','remplir','Please fill in this form.'],['find out','discover information','اكتشف، عرف','découvrir','I want to find out my real level.'],['give up','stop trying','استسلم، توقف عن','abandonner','Don\'t give up, you are improving.'],['look forward to','feel happy about something coming','تطلّع إلى','avoir hâte de','I look forward to seeing you.'],['carry on','continue','واصل','continuer','Carry on with the next exercise.']],
+quiz:[['I enjoy ___ apps.',['to build','building','build'],1,'enjoy + -ing'],['She decided ___ French.',['studying','to study','study'],1,'decide + to'],['I\'m looking forward to ___ you.',['see','seeing','to see'],1,'"to" here is a preposition, so -ing.'],['He avoided ___ the question.',['answering','to answer','answer'],0,'avoid + -ing']],
+fill:[['I hope ___ (finish) my app this month.',['to finish'],'hope + to'],['Do you mind ___ (open) the window?',['opening'],'mind + -ing'],['We need ___ (talk) about the plan.',['to talk'],'need + to']],
+spell:[['I want to lern english fast.','I want to learn English fast.'],['I undrestand the ruls.','I understand the rules.'],['my writing is not tha good, ecpesely the spelling.','My writing is not that good, especially the spelling.']],
+write:{en:'Write 5 sentences about your plans. Use want to, plan to, enjoy, avoid and look forward to.',ar:'اكتبي 5 جمل عن خططك. استعملي want to وplan to وenjoy وavoid وlook forward to.',fr:'Écrivez 5 phrases sur vos projets. Utilisez want to, plan to, enjoy, avoid et look forward to.'}},
+
+{d:3,w:1,
+title:{en:'Linking words and full stops',ar:'أدوات الربط وعلامات الترقيم',fr:'Connecteurs et ponctuation'},
+learn:{
+en:['Although and even though come before a full sentence: Although it was raining, we went out.','Despite and in spite of come before a noun or -ing: Despite the rain, we went out. Despite being tired, she finished.','However starts a new sentence and has a comma after it: It was raining. However, we went out.','Every sentence starts with a capital letter and ends with a full stop. Put a comma after a linking word at the start.'],
+ar:['although وeven though تأتيان قبل جملة كاملة: Although it was raining, we went out.','despite وin spite of تأتيان قبل اسم أو فعل بـ ing: Despite the rain, we went out. Despite being tired, she finished.','however تبدأ جملة جديدة وبعدها فاصلة: It was raining. However, we went out.','كل جملة تبدأ بحرف كبير وتنتهي بنقطة. ضعي فاصلة بعد أداة الربط في أول الجملة.'],
+fr:['Although et even though se placent devant une phrase complète : Although it was raining, we went out.','Despite et in spite of se placent devant un nom ou un -ing : Despite the rain, we went out. Despite being tired, she finished.','However commence une nouvelle phrase et prend une virgule : It was raining. However, we went out.','Chaque phrase commence par une majuscule et finit par un point. Mettez une virgule après un connecteur en début de phrase.']},
+words:[['reluctant','not wanting to do something','متردد، غير راغب','réticent','She was reluctant to speak in public.'],['eager','wanting something very much','متحمس، متلهف','impatient, enthousiaste','I\'m eager to start my new app.'],['aware','knowing about something','مدرك، على علم','conscient','Are you aware of the problem?'],['confident','sure of yourself','واثق','confiant','She is confident in English now.'],['efficient','working well without wasting time','فعّال','efficace','This method is very efficient.'],['reliable','that you can trust','يمكن الاعتماد عليه','fiable','My laptop is old but reliable.']],
+quiz:[['___ he was tired, he kept working.',['Despite','Although','However'],1,'A full sentence follows: he was tired.'],['___ the noise, I slept well.',['Although','Even though','Despite'],2,'A noun follows: the noise.'],['The app is ready. ___, it needs more tests.',['Although','However','Despite'],1,'New sentence + comma.'],['She passed the exam ___ she didn\'t study much.',['even though','despite','however'],0,'A full sentence follows.']],
+fill:[['In spite ___ the traffic, we arrived on time.',['of'],'in spite of'],['Despite ___ (be) busy, she called me.',['being'],'despite + -ing']],
+spell:[['i have tons of ideas some of them are apps','I have tons of ideas. Some of them are apps.'],['my arabic is good however my french is weak','My Arabic is good. However, my French is weak.'],['although i know the rules i dont use them','Although I know the rules, I don\'t use them.']],
+write:{en:'Write 4 sentences about learning languages. Use although, despite, however and even though once each.',ar:'اكتبي 4 جمل عن تعلم اللغات. استعملي although وdespite وhowever وeven though مرة واحدة لكل منها.',fr:'Écrivez 4 phrases sur l\'apprentissage des langues. Utilisez although, despite, however et even though une fois chacun.'}},
+
+{d:4,w:1,
+title:{en:'If: first and second conditional',ar:'الشرط: الحالة الأولى والثانية',fr:'If : premier et deuxième conditionnel'},
+learn:{
+en:['First conditional, a real future: If it rains, we will stay at home. (if + present, will + verb)','Second conditional, imagined now: If I had more time, I would learn Chinese. (if + past, would + verb)','With be we often use were: If I were you, I would start today.','Never put will or would right after if: "If I will have time" is wrong. Say "If I have time".'],
+ar:['الحالة الأولى، مستقبل ممكن: If it rains, we will stay at home. (if + المضارع، will + الفعل)','الحالة الثانية، تخيّل في الحاضر: If I had more time, I would learn Chinese. (if + الماضي، would + الفعل)','مع be نستعمل غالبًا were: If I were you, I would start today.','لا تضعي will أو would بعد if مباشرة: «If I will have time» خطأ، والصحيح «If I have time».'],
+fr:['Premier conditionnel, un futur réel : If it rains, we will stay at home. (if + présent, will + verbe)','Deuxième conditionnel, une situation imaginée : If I had more time, I would learn Chinese. (if + passé, would + verbe)','Avec be, on utilise souvent were : If I were you, I would start today.','Jamais will ou would juste après if : « If I will have time » est faux. On dit « If I have time ».']},
+words:[['strike a balance','find the right middle between two things','وازن بين أمرين','trouver un équilibre','I try to strike a balance between work and rest.'],['have an impact on','change something in an important way','أثّر في','avoir un impact sur','Sleep has a big impact on memory.'],['take a risk','do something that may fail','خاطر','prendre un risque','Starting a business means taking a risk.'],['pay attention','look or listen carefully','انتبه','faire attention','Pay attention to the spelling.'],['make progress','get better over time','أحرز تقدمًا','faire des progrès','You are making progress every day.'],['keep in touch','stay in contact','بقي على تواصل','rester en contact','Let\'s keep in touch after the course.']],
+quiz:[['If you study every day, you ___ fast.',['would improve','will improve','improved'],1,'Real future: will.'],['If I ___ rich, I would travel.',['am','were','will be'],1,'Second conditional: were.'],['What would you do if you ___ a million?',['won','win','will win'],0,'would + past after if.'],['If she calls, I ___ her.',['would tell','will tell','told'],1,'Real future: will.']],
+fill:[['If I ___ (have) a car, I would drive to Atar.',['had'],'Second conditional: past.'],['If it ___ (rain) tomorrow, we will stay home.',['rains'],'First conditional: present.'],['I ___ (help) you if I knew the answer.',['would help'],'Second conditional: would + verb.']],
+spell:[['I am planing a new app.','I am planning a new app.'],['We stoped working at 5.','We stopped working at 5.'],['She is writting a letter.','She is writing a letter.']],
+write:{en:'Write 3 sentences with the first conditional about your app plans, and 3 with the second conditional: If I had..., I would...',ar:'اكتبي 3 جمل بالحالة الأولى عن خطط تطبيقاتك، و3 بالحالة الثانية: If I had..., I would...',fr:'Écrivez 3 phrases au premier conditionnel sur vos projets d\'applis, et 3 au deuxième : If I had..., I would...'}},
+
+{d:5,w:1,review:1,
+title:{en:'Week 1 review and rewriting',ar:'مراجعة الأسبوع الأول وإعادة الكتابة',fr:'Révision de la semaine 1 et réécriture'},
+learn:{
+en:['Habit: present simple. Now: present continuous.','enjoy, avoid, suggest + -ing. want, decide, plan + to.','although + a sentence. despite + a noun or -ing. However, + a new sentence.','If + present, will. If + past, would.'],
+ar:['العادة: المضارع البسيط. الآن: المستمر.','enjoy وavoid وsuggest + ing. وwant وdecide وplan + to.','although + جملة. despite + اسم أو ing. However, + جملة جديدة.','If + المضارع ← will. وIf + الماضي ← would.'],
+fr:['Habitude : present simple. Maintenant : present continuous.','enjoy, avoid, suggest + -ing. want, decide, plan + to.','although + phrase. despite + nom ou -ing. However, + nouvelle phrase.','If + présent, will. If + passé, would.']},
+words:[['especially','more than others','خصوصًا','surtout','I love apps, especially planners.'],['understand','know the meaning','فهم','comprendre','I understand English well.'],['correctly','in the right way','بشكل صحيح','correctement','Write the words correctly.'],['rules','what you must follow','قواعد','règles','I know the rules.'],['years','plural of year','سنوات','années','I am 23 years old.'],['idea','a thought or plan','فكرة','idée','I have a new idea.']],
+quiz:[['She ___ English every evening.',['studies','is studying','study'],0,'Habit, she: studies.'],['I suggest ___ early.',['to leave','leaving','leave'],1,'suggest + -ing'],['___ being tired, I finished the lesson.',['Although','Despite','However'],1,'despite + -ing'],['If I ___ you, I would ask him.',['am','was being','were'],2,'If I were you'],['We are looking forward ___ you.',['to see','to seeing','seeing'],1,'look forward to + -ing'],['If you ___ now, you will catch the bus.',['leave','will leave','left'],0,'First conditional: present after if.']],
+fill:[['Right now I ___ (write) this sentence.',['am writing','\'m writing'],'Happening now.'],['He ___ (give up) smoking last year.',['gave up'],'Past simple of give up.']],
+spell:[['hi my name is kerima am 23 yers old','Hi, my name is Kerima. I\'m 23 years old.'],['i always forget how to write the words corectly','I always forget how to write the words correctly.'],['i think tha i lern it fast','I think that I learn it fast.']],
+showOwn:1,
+write:{en:'Rewrite your paragraph from the test with no mistakes: capital letters, full stops, I\'m and don\'t, and correct spelling. Your first version is shown above the box.',ar:'أعيدي كتابة فقرتك من الاختبار دون أخطاء: حروف كبيرة، نقاط، I\'m وdon\'t، وإملاء صحيح. نسختك الأولى فوق المربع.',fr:'Réécrivez votre paragraphe du test sans fautes : majuscules, points, I\'m et don\'t, orthographe correcte. Votre première version est au-dessus de la zone.'}},
+
+{d:6,w:2,
+title:{en:'If: the past that did not happen',ar:'الشرط في الماضي: ما لم يحدث',fr:'If : le passé qui n\'a pas eu lieu'},
+learn:{
+en:['Third conditional, a past that did not happen: If I had known, I would have come. (if + had + done, would have + done)','Had I known means If I had known. It is more formal.','should have + done: it was a good idea, but you did not do it. You should have told me.','could have + done: it was possible. I could have helped you.'],
+ar:['الحالة الثالثة، ماضٍ لم يحدث: If I had known, I would have come. (if + had + التصريف الثالث، would have + التصريف الثالث)','Had I known تعني If I had known، وهي أكثر رسمية.','should have + التصريف الثالث: كان ذلك أفضل لكنك لم تفعليه. You should have told me.','could have + التصريف الثالث: كان ممكنًا. I could have helped you.'],
+fr:['Troisième conditionnel, un passé qui n\'a pas eu lieu : If I had known, I would have come. (if + had + participe, would have + participe)','Had I known veut dire If I had known. C\'est plus formel.','should have + participe : c\'était une bonne idée, mais vous ne l\'avez pas fait. You should have told me.','could have + participe : c\'était possible. I could have helped you.']},
+words:[['soar','go up very fast','ارتفع بسرعة','monter en flèche','Prices soared last month.'],['plummet','fall very fast','هبط بسرعة','chuter','Sales plummeted after the scandal.'],['decline','go down slowly','تراجع','baisser','The number of visitors declined.'],['boost','make bigger or better','عزّز','stimuler','A good ad can boost sales.'],['remain','stay the same','بقي','rester','The price remained the same.'],['recover','get back to normal','تعافى، استعاد','se rétablir','The shop recovered after a bad year.']],
+quiz:[['If I had left earlier, I ___ the bus.',['would catch','would have caught','caught'],1,'would have + done'],['Had she studied, she ___ passed.',['would have','will have','would'],0,'would have passed'],['If they ___ the map, they wouldn\'t have got lost.',['had checked','checked','have checked'],0,'if + had + done'],['You ___ have called me. I was worried!',['should','would','must'],0,'should have: a good idea you did not do.']],
+fill:[['If I ___ (know) about the party, I would have come.',['had known'],'if + had + done'],['I would have helped if you ___ (ask) me.',['had asked'],'if + had + done'],['We ___ (could / win) if we had played better.',['could have won'],'could have + done']],
+spell:[['I would of come.','I would have come.'],['It was realy dificult.','It was really difficult.'],['I recieved your mesage.','I received your message.']],
+write:{en:'Write 4 sentences about your past: If I had..., I would have... Then 2 sentences with should have.',ar:'اكتبي 4 جمل عن ماضيك: If I had..., I would have... ثم جملتين بـ should have.',fr:'Écrivez 4 phrases sur votre passé : If I had..., I would have... Puis 2 phrases avec should have.'}},
+
+{d:7,w:2,
+title:{en:'Wishes, I\'d rather and It\'s high time',ar:'التمني وI\'d rather وIt\'s high time',fr:'Souhaits, I\'d rather et It\'s high time'},
+learn:{
+en:['wish + past is a wish about now: I wish I had more time. (but I don\'t)','wish + had done is a regret about the past: I wish I hadn\'t said that.','I\'d rather you + past means I prefer that you...: I\'d rather you didn\'t smoke here.','It\'s high time + past means it should happen now: It\'s high time we made a decision.'],
+ar:['wish + الماضي تمنٍّ عن الحاضر: I wish I had more time. (لكن ليس لدي)','wish + had + التصريف الثالث ندم على الماضي: I wish I hadn\'t said that.','I\'d rather you + الماضي تعني أفضّل أن...: I\'d rather you didn\'t smoke here.','It\'s high time + الماضي تعني حان الوقت الآن: It\'s high time we made a decision.'],
+fr:['wish + passé exprime un souhait sur le présent : I wish I had more time. (mais je n\'en ai pas)','wish + had + participe exprime un regret sur le passé : I wish I hadn\'t said that.','I\'d rather you + passé veut dire je préfère que vous... : I\'d rather you didn\'t smoke here.','It\'s high time + passé veut dire il est grand temps : It\'s high time we made a decision.']},
+words:[['watertight','with no weak point','محكم بلا ثغرات','irréfutable','Her argument was watertight.'],['encyclopaedic','very complete, knowing everything','موسوعي','encyclopédique','He has an encyclopaedic memory.'],['compelling','very convincing','مقنع جدًا','convaincant','She gave a compelling reason.'],['vague','not clear','غامض','vague','His answer was vague.'],['thorough','careful and complete','دقيق وشامل','minutieux','Do a thorough check of the app.'],['subtle','small and not easy to notice','خفيّ، دقيق','subtil','There is a subtle difference.']],
+quiz:[['I wish I ___ French better.',['speak','spoke','will speak'],1,'A wish about now: past.'],['I wish I ___ to the party last night.',['went','had gone','go'],1,'A regret about the past: had done.'],['I\'d rather you ___ tomorrow.',['come','came','will come'],1,'I\'d rather you + past'],['It\'s high time you ___ to bed.',['go','went','gone'],1,'It\'s high time + past']],
+fill:[['I wish I ___ (can) drive.',['could'],'Past of can: could.'],['I wish we ___ (not / miss) the train yesterday.',['hadn\'t missed','had not missed'],'Regret: had not + done.'],['It\'s high time we ___ (start) the project.',['started'],'It\'s high time + past']],
+spell:[['I wish I new the answer.','I wish I knew the answer.'],['Its high time we left.','It\'s high time we left.'],['I\'d rather you where here.','I\'d rather you were here.']],
+write:{en:'Write 3 wishes about now, 2 regrets about the past, and 1 sentence with It\'s high time.',ar:'اكتبي 3 أمنيات عن الحاضر، وندمين عن الماضي، وجملة واحدة بـ It\'s high time.',fr:'Écrivez 3 souhaits sur le présent, 2 regrets sur le passé et 1 phrase avec It\'s high time.'}},
+
+{d:8,w:2,
+title:{en:'The passive voice',ar:'المبني للمجهول',fr:'La voix passive'},
+learn:{
+en:['Passive = be + past participle: The bridge was built in 1990.','Use it when the action matters more than who did it: The app is used by 200 people.','Tenses: is made, was made, has been made, will be made, is being made.','For reports: She is said to be rich (now). She is said to have left (in the past).'],
+ar:['المبني للمجهول = be + التصريف الثالث: The bridge was built in 1990.','نستعمله عندما يهمّ الفعل أكثر من الفاعل: The app is used by 200 people.','الأزمنة: is made وwas made وhas been made وwill be made وis being made.','للنقل عن الناس: She is said to be rich (الآن). She is said to have left (في الماضي).'],
+fr:['Passif = be + participe passé : The bridge was built in 1990.','On l\'utilise quand l\'action compte plus que l\'auteur : The app is used by 200 people.','Les temps : is made, was made, has been made, will be made, is being made.','Pour rapporter : She is said to be rich (maintenant). She is said to have left (dans le passé).']},
+words:[['take with a pinch of salt','not fully believe','لا يصدّقه كليًا','prendre avec des pincettes','Take online reviews with a pinch of salt.'],['a piece of cake','very easy','سهل جدًا','un jeu d\'enfant','The first test was a piece of cake.'],['break the ice','start talking in a new group','كسر الجمود','briser la glace','A joke can break the ice.'],['on the same page','agreeing, understanding the same thing','على نفس الرأي','sur la même longueur d\'onde','Let\'s make sure we are on the same page.'],['hit the nail on the head','say exactly the right thing','أصاب كبد الحقيقة','mettre le doigt dessus','You hit the nail on the head.'],['once in a blue moon','very rarely','نادرًا جدًا','tous les trente-six du mois','I eat fast food once in a blue moon.']],
+quiz:[['The report ___ yesterday.',['was finished','finished','has finish'],0,'Past passive: was + done.'],['English ___ all over the world.',['speaks','is spoken','is speaking'],1,'Present passive: is + done.'],['The meeting has ___ until Friday.',['put off','been put off','be put off'],1,'has been + done'],['He is believed ___ the money last year.',['to steal','to have stolen','stealing'],1,'Past action: to have + done.']],
+fill:[['This house ___ (build) in 2010.',['was built'],'Past passive'],['The results ___ (will / send) tomorrow.',['will be sent'],'Future passive: will be + done.'],['The app ___ (use) by many students now.',['is used'],'Present passive']],
+spell:[['The app was build by me.','The app was built by me.'],['The leter was writen in French.','The letter was written in French.'],['Arabic is spoke in Mauritania.','Arabic is spoken in Mauritania.']],
+write:{en:'Write 5 sentences about Mauritania or your town using the passive: is made, was built, is known for...',ar:'اكتبي 5 جمل عن موريتانيا أو مدينتك بالمبني للمجهول: is made وwas built وis known for...',fr:'Écrivez 5 phrases sur la Mauritanie ou votre ville au passif : is made, was built, is known for...'}},
+
+{d:9,w:2,
+title:{en:'Formal inversion',ar:'التقديم في الأسلوب الرسمي',fr:'L\'inversion formelle'},
+learn:{
+en:['In formal English, some negative words at the start take question order: Never have I seen this.','Not only ... but also: Not only was he late, but he also forgot the tickets.','Under no circumstances should you leave the door unlocked.','Had I known = If I had known. Rarely do we see this. Only then did I understand.'],
+ar:['في الإنجليزية الرسمية، بعض الكلمات المنفية في أول الجملة تأخذ ترتيب السؤال: Never have I seen this.','Not only ... but also: Not only was he late, but he also forgot the tickets.','Under no circumstances should you leave the door unlocked.','Had I known = If I had known. Rarely do we see this. Only then did I understand.'],
+fr:['En anglais formel, certains mots négatifs en début de phrase prennent l\'ordre de la question : Never have I seen this.','Not only ... but also : Not only was he late, but he also forgot the tickets.','Under no circumstances should you leave the door unlocked.','Had I known = If I had known. Rarely do we see this. Only then did I understand.']},
+words:[['caution','warn','حذّر','mettre en garde','Doctors caution against too much sugar.'],['assume','think it is true without proof','افترض','supposer','Don\'t assume the app works, test it.'],['suggest','show that something may be true','أشار إلى','suggérer','The results suggest that sleep helps.'],['claim','say something is true','ادّعى','affirmer','He claims he finished the work.'],['reveal','show something hidden','كشف','révéler','The test revealed my weak points.'],['imply','say something indirectly','ألمح إلى','sous-entendre','What does the text imply?']],
+quiz:[['Never ___ such a beautiful place.',['I have seen','have I seen','I saw'],1,'Never + have I'],['Not only ___ the exam, but she also got the top mark.',['she passed','did she pass','passed she'],1,'Not only + did she'],['Rarely ___ late.',['he is','is he','he was being'],1,'Rarely + is he'],['Only after the call ___ the problem.',['I understood','did I understand','understood I'],1,'Only after ... + did I']],
+fill:[['Under no circumstances ___ (you / should) share your password.',['should you'],'Question order: should you'],['___ (I / have / know), I would have helped.',['Had I known'],'Had I known = If I had known']],
+spell:[['Never I have seen this.','Never have I seen this.'],['Not only he was late but he also forgot.','Not only was he late, but he also forgot.']],
+write:{en:'Write 4 formal sentences about your apps, starting with Not only, Never, Rarely and Under no circumstances.',ar:'اكتبي 4 جمل رسمية عن تطبيقاتك، تبدأ بـ Not only وNever وRarely وUnder no circumstances.',fr:'Écrivez 4 phrases formelles sur vos applis, commençant par Not only, Never, Rarely et Under no circumstances.'}},
+
+{d:10,w:2,review:1,
+title:{en:'Week 2 review and a formal email',ar:'مراجعة الأسبوع الثاني ورسالة رسمية',fr:'Révision de la semaine 2 et un e-mail formel'},
+learn:{
+en:['Past that did not happen: If I had..., I would have...','wish + past (now), wish + had done (regret). It\'s high time + past.','Passive: be + past participle. is said to have done for the past.','Formal inversion: Not only was..., Never have I..., Had I known...'],
+ar:['ماضٍ لم يحدث: If I had..., I would have...','wish + الماضي (الآن)، wish + had done (ندم). It\'s high time + الماضي.','المبني للمجهول: be + التصريف الثالث. وis said to have done للماضي.','التقديم الرسمي: Not only was... وNever have I... وHad I known...'],
+fr:['Passé qui n\'a pas eu lieu : If I had..., I would have...','wish + passé (maintenant), wish + had done (regret). It\'s high time + passé.','Passif : be + participe passé. is said to have done pour le passé.','Inversion formelle : Not only was..., Never have I..., Had I known...']},
+words:[['I am writing to','formal start of an email','أكتب إليكم لـ','Je vous écris pour','I am writing to present my new app.'],['I would like to','a polite way to say I want','أودّ أن','Je voudrais','I would like to ask a question.'],['Please find attached','I am sending a file with this email','تجدون مرفقًا','Veuillez trouver ci-joint','Please find attached my CV.'],['I look forward to hearing from you','a formal ending: I hope you reply','في انتظار ردكم','Dans l\'attente de votre réponse','I look forward to hearing from you.'],['Thank you for your time','polite thanks','شكرًا على وقتكم','Merci pour votre temps','Thank you for your time and help.'],['Kind regards','a polite closing before your name','مع خالص التحية','Cordialement','Kind regards, Kerima']],
+quiz:[['If I had seen you, I ___ hello.',['would say','would have said','said'],1,'would have + done'],['I wish I ___ more time now.',['have','had','had had'],1,'A wish about now: past.'],['The results ___ next week.',['will announce','will be announced','announce'],1,'Future passive'],['Not only ___ late, she also lost her keys.',['she was','was she','she is'],1,'Not only + was she'],['It\'s high time you ___ a job.',['find','found','will find'],1,'It\'s high time + past'],['You ___ have told me earlier!',['should','will','must'],0,'should have: a good idea you did not do.']],
+fill:[['The pyramids ___ (build) thousands of years ago.',['were built'],'Past passive, plural'],['I\'d rather you ___ (not / tell) anyone.',['didn\'t tell','did not tell'],'I\'d rather you + past']],
+spell:[['I would of told you.','I would have told you.'],['The app is used by alot of students.','The app is used by a lot of students.']],
+write:{en:'Write an email of 80 to 120 words to a company to present one of your apps. Use one passive, one conditional and one linking word. Start with Dear... and end with Kind regards.',ar:'اكتبي رسالة من 80 إلى 120 كلمة لشركة تعرّفين فيها أحد تطبيقاتك. استعملي جملة بالمبني للمجهول، وجملة شرطية، وأداة ربط. ابدئي بـ Dear... واختمي بـ Kind regards.',fr:'Écrivez un e-mail de 80 à 120 mots à une entreprise pour présenter une de vos applis. Utilisez un passif, un conditionnel et un connecteur. Commencez par Dear... et finissez par Kind regards.'}}
+];
+window.LATER = [
+{w:3,t:{en:['Reported speech','Relative clauses (who, which, whose, where)','Reading between the lines','More phrasal verbs','Review and a short opinion text'],ar:['الكلام المنقول','الأسماء الموصولة (who وwhich وwhose وwhere)','فهم المعنى الضمني','أفعال مركبة أخرى','مراجعة ونص رأي قصير'],fr:['Le discours indirect','Les relatives (who, which, whose, where)','Lire entre les lignes','D\'autres verbes à particule','Révision et un court texte d\'opinion']}},
+{w:4,t:{en:['Must have, can\'t have (guessing the past)','Articles and much, many, few','Word partners for work and study','Formal or informal writing','Final review and the test again'],ar:['must have وcan\'t have (استنتاج الماضي)','أدوات التعريف وmuch وmany وfew','كلمات متلازمة للعمل والدراسة','الكتابة الرسمية وغير الرسمية','مراجعة نهائية وإعادة الاختبار'],fr:['Must have, can\'t have (deviner le passé)','Les articles et much, many, few','Collocations pour le travail et les études','Écrit formel ou informel','Révision finale et nouveau test']}}
+];
+
+</script>
+<script>
+{
+const T={
+ar:{syncOk:'محفوظ في حسابك، ويظهر على الهاتف والحاسوب.',syncLocal:'محفوظ على هذا الجهاز فقط. سجّلي الدخول في المخطط ليتزامن.',syncWait:'جارٍ الاتصال بحسابك...',syncErr:'لم يتم الحفظ في الحساب ({e}). محفوظ على هذا الجهاز.',sendR:'انسخي نتيجتي لـ Claude',sendAll:'انسخي كل نتائجي لـ Claude',sendHint:'الصقيها في المحادثة لأعرف أخطاءك وأكيّف الدروس.',dir:'rtl',title:'برنامجي في الإنجليزية',sub:'30 دقيقة يوميًا، 5 أيام في الأسبوع. الهدف الانتقال من B1 إلى B2.',done:'{n} من {t} دروس منجزة',startNext:'ابدئي الدرس التالي',fromTest:'من اختبارك',strong:'نقاط قوتك',work:'نعمل عليها',fromWriting:'من كتابتك',week:'الأسبوع {n}',day:'اليوم {n}',lessonDone:'منجز',open:'افتحي',later:'سأجهّز هذين الأسبوعين عندما تنهين الأسبوع الثاني.',learn:'افهمي',words:'كلمات وعبارات',practice:'تمارين',spell:'الإملاء والترقيم',write:'اكتبي',mins:'{n} دقائق',check:'تحقّقي',spellHint:'صحّحي الحروف الكبيرة والإملاء والترقيم فقط، ثم اكتبي الجملة كاملة.',correct:'صحيح',notYet:'ليس بعد. الصحيح:',tryAgain:'حاولي مرة أخرى',wordsN:'{n} كلمة',copyW:'انسخي كتابتك لأصحّحها',copied:'تم النسخ، الصقيها في المحادثة',copyFail:'لم ينجح النسخ. حددي النص أدناه وانسخيه.',markDone:'أنهيتُ هذا الدرس',unmark:'إلغاء «منجز»',nextL:'الدرس التالي',back:'كل الدروس',yourFirst:'كتابتك في الاختبار:',practiceScore:'{c} من {t} صحيحة',enNote:'شرح التمارين بالإنجليزية البسيطة، للتعود عليها.',save:'التقدم محفوظ على هذا الجهاز فقط.'},
+en:{syncOk:'Saved in your account, on your phone and PC.',syncLocal:'Saved on this device only. Sign in to the planner to sync.',syncWait:'Connecting to your account...',syncErr:'Not saved to your account ({e}). Saved on this device.',sendR:'Copy my result for Claude',sendAll:'Copy all my results for Claude',sendHint:'Paste it in our chat so I see your mistakes and adjust the lessons.',dir:'ltr',title:'My English program',sub:'30 minutes a day, 5 days a week. The goal is to move from B1 to B2.',done:'{n} of {t} lessons done',startNext:'Start the next lesson',fromTest:'From your test',strong:'Strong points',work:'We work on',fromWriting:'From your writing',week:'Week {n}',day:'Day {n}',lessonDone:'Done',open:'Open',later:'I will make these two weeks when you finish week 2.',learn:'Understand',words:'Words and phrases',practice:'Practice',spell:'Spelling and punctuation',write:'Write',mins:'{n} min',check:'Check',spellHint:'Fix only the capital letters, spelling and punctuation, then type the whole sentence.',correct:'Correct',notYet:'Not yet. The answer is:',tryAgain:'Try again',wordsN:'{n} words',copyW:'Copy my writing for correction',copied:'Copied, paste it in our chat',copyFail:'Copying did not work. Select the text below and copy it.',markDone:'I finished this lesson',unmark:'Remove "done"',nextL:'Next lesson',back:'All lessons',yourFirst:'Your writing in the test:',practiceScore:'{c} of {t} correct',enNote:'The practice notes are in simple English, so you get used to it.',save:'Your progress is saved on this device only.'},
+fr:{syncOk:'Enregistré dans votre compte, sur téléphone et PC.',syncLocal:'Enregistré sur cet appareil seulement. Connectez-vous au planner pour synchroniser.',syncWait:'Connexion à votre compte...',syncErr:'Pas enregistré dans le compte ({e}). Enregistré sur cet appareil.',sendR:'Copier mon résultat pour Claude',sendAll:'Copier tous mes résultats pour Claude',sendHint:'Collez-le dans notre discussion pour que je voie vos erreurs et adapte les leçons.',dir:'ltr',title:'Mon programme d\'anglais',sub:'30 minutes par jour, 5 jours par semaine. L\'objectif est de passer de B1 à B2.',done:'{n} leçons sur {t} terminées',startNext:'Commencer la leçon suivante',fromTest:'D\'après votre test',strong:'Points forts',work:'À travailler',fromWriting:'D\'après votre texte',week:'Semaine {n}',day:'Jour {n}',lessonDone:'Terminé',open:'Ouvrir',later:'Je préparerai ces deux semaines quand vous aurez fini la semaine 2.',learn:'Comprendre',words:'Mots et expressions',practice:'Exercices',spell:'Orthographe et ponctuation',write:'Écrire',mins:'{n} min',check:'Vérifier',spellHint:'Corrigez seulement les majuscules, l\'orthographe et la ponctuation, puis tapez toute la phrase.',correct:'Correct',notYet:'Pas encore. La réponse est :',tryAgain:'Réessayer',wordsN:'{n} mots',copyW:'Copier mon texte pour correction',copied:'Copié, collez-le dans notre discussion',copyFail:'La copie n\'a pas marché. Sélectionnez le texte ci-dessous et copiez-le.',markDone:'J\'ai fini cette leçon',unmark:'Retirer « terminé »',nextL:'Leçon suivante',back:'Toutes les leçons',yourFirst:'Votre texte du test :',practiceScore:'{c} sur {t} justes',enNote:'Les notes des exercices sont en anglais simple, pour vous habituer.',save:'Votre progression est enregistrée sur cet appareil seulement.'}
+};
+const STRONG={en:['Basics and past tenses','Modal verbs (must, should)','Perfect tenses (have done)','Reading for details','Listening (you understand almost everything)'],ar:['الأساسيات والأزمنة الماضية','الأفعال الناقصة (must, should)','الأزمنة التامة (have done)','فهم التفاصيل في النصوص','الاستماع (تفهمين تقريبًا كل شيء)'],fr:['Les bases et le passé','Les modaux (must, should)','Les temps composés (have done)','Repérer les détails','L\'écoute (vous comprenez presque tout)']};
+const WORK={en:['B2 and C1 grammar: wishes, if, passive, inversion','-ing or to, linking words','Word meaning and word partners','Phrasal verbs and idioms'],ar:['قواعد B2 وC1: التمني، الشرط، المبني للمجهول، التقديم','صيغة ing أو to، وأدوات الربط','معاني الكلمات والكلمات المتلازمة','الأفعال المركبة والتعابير'],fr:['Grammaire B2 et C1 : souhaits, if, passif, inversion','-ing ou to, connecteurs','Sens des mots et collocations','Verbes à particule et expressions']};
+const WRITING={en:['Capital letters: I, Kerima, English, Arabic, and the start of each sentence.','Full stops between sentences. Your paragraph was one long sentence.','Short forms: I\'m, don\'t, I can\'t.','Spelling: years, that, especially, understand, learn, rules, correctly.'],ar:['الحروف الكبيرة: I وKerima وEnglish وArabic وأول كل جملة.','النقطة بين الجمل. كانت فقرتك جملة واحدة طويلة.','الاختصارات: I\'m وdon\'t وI can\'t.','الإملاء: years وthat وespecially وunderstand وlearn وrules وcorrectly.'],fr:['Majuscules : I, Kerima, English, Arabic, et le début de chaque phrase.','Des points entre les phrases. Votre paragraphe était une seule longue phrase.','Formes courtes : I\'m, don\'t, I can\'t.','Orthographe : years, that, especially, understand, learn, rules, correctly.']};
+const OWN='hi my name is kerima am 23 yers old and I have a license in programming and i have tons of idea some of them are apps I want to improve my english because I dont have any perfect language my arabic is not tha good ecpesely the writing and french as well I can only undrestand but english I can undrestand it and answer with it as well so I think tha I lern it fast but my writing in it is not good as well i always forget how to write the words corectly and the ruls as well I know a lot of them but I dont use them I dont know why';
+const LS=window.LESSONS||[], LATER=window.LATER||[];
+const KEY='kp-learn-english';
+const app=document.getElementById('app'), headx=document.getElementById('headx');
+let S;
+const fresh=()=>({lang:'ar',done:{},a:{},w:{},upd:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>T[S.lang];
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let dirty=false;const save=()=>{dirty=true;S.upd=Math.max(Date.now(),(S.upd||0)+1);store();FBpush()};
+const norm=s=>String(s).replace(/[\u2018\u2019\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim();
+const wc=s=>(String(s).trim().match(/\S+/g)||[]).length;
+const tr=l=>S.lang==='en'?'':(S.lang==='ar'?l[2]:l[3]);
+const nextDay=()=>{const n=LS.find(x=>!S.done[x.d]);return n?n.d:null};
+const route=()=>{const m=location.hash.match(/^#day-(\d+)$/);return m?+m[1]:0};
+
+function langs(){document.getElementById('langs').innerHTML=[['ar','العربية'],['en','English'],['fr','Français']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}
+
+function home(){
+  const t=L(), nd=nextDay(), n=Object.keys(S.done).filter(k=>S.done[k]).length, tot=LS.length+LATER.reduce((a,w)=>a+w.t.en.length,0);
+  headx.innerHTML=`<div class="wrap hero"><div><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><div class="lvl"><span class="big">B1</span><span class="to">&rarr;</span><span class="goal">B2</span></div></div><div class="prog"><b>${esc(fmt(t.done,{n,t:tot}))}</b><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>${nd?`<a class="btn" href="#day-${nd}">${esc(t.startNext)}: ${esc(fmt(t.day,{n:nd}))}</a>`:''}<ul class="chips"><li>${esc(t.learn)} 8</li><li>${esc(t.words)} 7</li><li>${esc(t.practice)} 10</li><li>${esc(t.write)} 5</li></ul></div></div>`;
+  const wk=[1,2].map(w=>`<div class="card week"><h3>${esc(fmt(t.week,{n:w}))}</h3>${LS.filter(x=>x.w===w).map(x=>`<a class="day${S.done[x.d]?' done':''}${x.d===nd?' next':''}" href="#day-${x.d}"><span class="n">${esc(fmt(t.day,{n:x.d}))}</span><span>${esc(x.title[S.lang])}</span><span class="st">${S.done[x.d]?esc(t.lessonDone):esc(t.open)}</span></a>`).join('')}</div>`).join('');
+  const later=LATER.map(w=>`<div class="card week later"><h3>${esc(fmt(t.week,{n:w.w}))}</h3><ul>${w.t[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  app.innerHTML=`<div class="card"><div class="cols"><div><h3>${esc(t.strong)}</h3><ul>${STRONG[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t.work)}</h3><ul>${WORK[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t.fromWriting)}</h3><ul>${WRITING[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>${wk}<p class="later">${esc(t.later)}</p>${later}<div class="card"><p class="min" style="margin:0 0 10px">${esc(t.sendHint)}</p><button class="btn" id="copy">${esc(t.sendAll)}</button><div id="cmsg"></div></div>`;
+}
+
+function lesson(d){
+  const t=L(), x=LS.find(l=>l.d===d); if(!x){location.hash='';return}
+  const A=S.a[d]||(S.a[d]={});
+  headx.innerHTML=`<div class="wrap" style="padding-top:20px;padding-bottom:26px"><a class="crumb" href="#">${esc(t.back)}</a><p class="min" style="margin:6px 0 4px">${esc(fmt(t.week,{n:x.w}))} · ${esc(fmt(t.day,{n:x.d}))}</p><h1>${esc(x.title[S.lang])}</h1></div>`;
+  let qc=0, qt=x.quiz.length+x.fill.length;
+  const quiz=x.quiz.map((q,i)=>{const k='q'+i, v=A[k]; if(v===q[2])qc++;
+    return `<div class="item"><p class="q en" dir="ltr" lang="en">${esc(q[0])}</p><div class="opts" dir="ltr">${q[1].map((o,j)=>`<button class="opt en${v===j?(j===q[2]?' ok':' no'):''}" data-q="${k}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${v!==undefined?`<div class="fb ${v===q[2]?'ok':'no'} en" dir="ltr">${v===q[2]?esc(t.correct)+'. ':''}${esc(q[3])}</div>`:''}</div>`}).join('');
+  const fill=x.fill.map((f,i)=>{const k='f'+i, v=A[k], ok=v!==undefined&&f[1].some(a=>norm(a).toLowerCase()===norm(v).toLowerCase()); if(ok)qc++;
+    return `<div class="item"><p class="q en" dir="ltr" lang="en">${esc(f[0])}</p><div class="inrow" dir="ltr"><input id="in-${d}-${k}" data-in="${k}" value="${esc(A['t'+k]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer"><button class="btn small" data-chk="${k}">${esc(t.check)}</button></div>${v!==undefined?`<div class="fb ${ok?'ok':'no'} en" dir="ltr">${ok?esc(t.correct)+'. '+esc(f[2]):esc(t.notYet)+' '+esc(f[1][0])+'. '+esc(f[2])}</div>`:''}</div>`}).join('');
+  const spell=x.spell.map((s,i)=>{const k='s'+i, v=A[k], ok=v!==undefined&&norm(v)===norm(s[1]);
+    return `<div class="item"><p class="wrong" dir="ltr">${esc(s[0])}</p><div class="inrow" dir="ltr"><input id="in-${d}-${k}" data-in="${k}" value="${esc(A['t'+k]||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="sentence"><button class="btn small" data-chk="${k}">${esc(t.check)}</button></div>${v!==undefined?`<div class="fb ${ok?'ok':'no'} en" dir="ltr">${ok?esc(t.correct):esc(t.notYet)+' '+esc(s[1])}</div>`:''}</div>`}).join('');
+  const W=S.w[d]||'';
+  const next=LS.find(l=>l.d===d+1);
+  app.innerHTML=`<div class="sec"><h2>${esc(t.learn)}</h2><span class="min">${esc(fmt(t.mins,{n:8}))}</span></div><div class="card"><ul class="learn">${x.learn[S.lang].map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+<div class="sec"><h2>${esc(t.words)}</h2><span class="min">${esc(fmt(t.mins,{n:7}))}</span></div><div class="words">${x.words.map(w=>`<div class="word" dir="ltr"><b class="en">${esc(w[0])}</b><div class="m en">${esc(w[1])}</div>${tr(w)?`<div class="tr" dir="${S.lang==='ar'?'rtl':'ltr'}">${esc(tr(w))}</div>`:''}<div class="ex en">${esc(w[4])}</div></div>`).join('')}</div>
+<div class="sec"><h2>${esc(t.practice)}</h2><span class="min">${esc(fmt(t.mins,{n:10}))} · <span class="score">${esc(fmt(t.practiceScore,{c:qc,t:qt}))}</span></span></div><div class="card">${quiz}${fill}<p class="note" style="margin:12px 0 0">${esc(t.enNote)}</p></div>
+<div class="sec"><h2>${esc(t.spell)}</h2></div><div class="card"><p class="min" style="margin:0 0 12px">${esc(t.spellHint)}</p>${spell}</div>
+<div class="sec"><h2>${esc(t.write)}</h2><span class="min">${esc(fmt(t.mins,{n:5}))}</span></div><div class="card"><p class="q">${esc(x.write[S.lang])}</p>${x.showOwn?`<div class="own"><b>${esc(t.yourFirst)}</b><div class="en" dir="ltr">${esc(OWN)}</div></div>`:''}<textarea id="w-${d}" data-w="${d}" dir="ltr" lang="en" spellcheck="false" autocomplete="off" autocorrect="off">${esc(W)}</textarea><div class="count" id="wc">${esc(fmt(t.wordsN,{n:wc(W)}))}</div></div><div class="card"><p class="min" style="margin:0 0 10px">${esc(t.sendHint)}</p><button class="btn" id="copy" data-d="${d}">${esc(t.sendR)}</button><div id="cmsg"></div></div>
+<div class="nav"><button class="btn${S.done[d]?' ghost':''}" data-done="${d}">${esc(S.done[d]?t.unmark:t.markDone)}</button>${next?`<a class="btn ghost" href="#day-${next.d}">${esc(t.nextL)}</a>`:`<a class="btn ghost" href="#">${esc(t.back)}</a>`}</div>`;
+}
+
+function report(d){
+  const x=LS.find(l=>l.d===d),A=S.a[d]||{},out=[`English program, day ${d}: ${x.title.en}${S.done[d]?' (done)':''}`];
+  let ok=0,tot=0;const mis=[];
+  x.quiz.forEach((q,i)=>{const f=A['1q'+i];if(f===undefined)return;tot++;if(f===q[2])ok++;else mis.push(`- ${q[0]} | first answer: ${q[1][f]} | correct: ${q[1][q[2]]}`)});
+  x.fill.forEach((f,i)=>{const v=A['1f'+i];if(v===undefined)return;tot++;if(f[1].some(a=>norm(a).toLowerCase()===norm(v).toLowerCase()))ok++;else mis.push(`- ${f[0]} | typed: ${v||'(empty)'} | correct: ${f[1][0]}`)});
+  const sp=[];x.spell.forEach((s,i)=>{const v=A['1s'+i];if(v===undefined)return;if(norm(v)!==norm(s[1]))sp.push(`- ${s[0]} | typed: ${v||'(empty)'} | correct: ${s[1]}`)});
+  out.push(`Practice, first try: ${ok}/${tot} (of ${x.quiz.length+x.fill.length} questions)`);
+  out.push(mis.length?'Practice mistakes:\n'+mis.join('\n'):'Practice mistakes: none');
+  out.push(sp.length?'Spelling mistakes:\n'+sp.join('\n'):'Spelling mistakes: none');
+  const W=(S.w[d]||'').trim();out.push(`Writing (${wc(W)} words):\n${W||'-'}`);
+  return out.join('\n');
+}
+/* Sync: same Firebase project as the planner, own place users/{uid}/learn/english, never touches the planner's data. */
+const FB_CONFIG={apiKey:"AIzaSyAh_kSPArphy4xFvKh98ZxEJcKVDqDUssc",authDomain:"kerima-planner.firebaseapp.com",projectId:"kerima-planner",storageBucket:"kerima-planner.firebasestorage.app",messagingSenderId:"215878617425",appId:"1:215878617425:web:202a27ee5c49d14684eb70"};
+const FBV='10.14.1';const FB={st:'local',err:'',user:null,F:null,db:null,ref:null,t:null};
+function syncLine(){const el=document.getElementById('sync');if(!el)return;const t=L();el.textContent=FB.st==='ok'?t.syncOk:FB.st==='wait'?t.syncWait:FB.st==='err'?fmt(t.syncErr,{e:FB.err}):t.syncLocal}
+const payload=()=>({done:S.done,a:S.a,w:S.w,upd:S.upd});
+function FBpush(){if(!FB.user||!FB.ref)return;clearTimeout(FB.t);FB.t=setTimeout(async()=>{try{await FB.F.setDoc(FB.ref,payload());FB.st='ok';dirty=false}catch(e){FB.st='err';FB.err=e.code||'error'}syncLine()},1200)}
+function applyRemote(r){if(!r||!(r.upd>(S.upd||0)))return false;S.done=r.done||{};S.a=r.a||{};S.w=r.w||{};S.upd=r.upd;store();return true}
+async function FBstart(){
+  if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname)){syncLine();return}
+  FB.st='wait';syncLine();
+  try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';
+    const [AP,A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+    const app=AP.getApps().length?AP.getApp():AP.initializeApp(FB_CONFIG);FB.F=F;FB.db=F.getFirestore(app);
+    A.onAuthStateChanged(A.getAuth(app),async u=>{FB.user=u||null;
+      if(!u){FB.st='local';syncLine();return}
+      FB.ref=F.doc(FB.db,'users',u.uid,'learn','english');
+      try{const snap=await F.getDoc(FB.ref);const r=snap.exists()?snap.data():null;
+        if(applyRemote(r))render();else if(S.upd)await F.setDoc(FB.ref,payload());
+        FB.st='ok';syncLine();
+        F.onSnapshot(FB.ref,sn=>{const r=sn.data();const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;if(applyRemote(r)){const y=scrollY;render();scrollTo(0,y)}});
+      }catch(e){FB.st='err';FB.err=e.code||'error';syncLine()}
+    });
+  }catch(e){FB.st='err';FB.err='offline';syncLine()}
+}
+function render(){
+  const t=L();
+  document.documentElement.lang=S.lang; document.documentElement.dir=t.dir;
+  document.title=t.title; document.getElementById('brand').textContent=t.title;
+  langs();
+  const d=route(); d?lesson(d):home();
+  store(); syncLine();
+}
+const keep=f=>{save();const y=scrollY;f();scrollTo(0,y)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const d=route();
+  if(b.dataset.lang){S.lang=b.dataset.lang; keep(render); return}
+  if(b.dataset.q){const A=S.a[d],k=b.dataset.q;if(A['1'+k]===undefined)A['1'+k]=+b.dataset.j;A[k]=+b.dataset.j; keep(render); return}
+  if(b.dataset.chk){const A=S.a[d],k=b.dataset.chk;A[k]=A['t'+k]||'';if(A['1'+k]===undefined)A['1'+k]=A[k]; keep(render); return}
+  if(b.dataset.done){const n=+b.dataset.done; S.done[n]=!S.done[n]; if(S.done[n]){save();location.hash='#';} else keep(render); return}
+  if(b.id==='copy'){
+    const txt=d?report(d):LS.filter(l=>S.done[l.d]||S.a[l.d]).map(l=>report(l.d)).join('\n\n----\n\n')||'No lessons started yet.', m=document.getElementById('cmsg');
+    const fail=()=>{m.innerHTML=`<p class="min" style="margin-top:12px">${esc(L().copyFail)}</p><textarea id="fallback" dir="ltr" readonly></textarea>`;const f=document.getElementById('fallback');f.value=txt;f.focus();f.select()};
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent=L().copied;m.innerHTML=''},fail)}catch(err){fail()}
+  }
+});
+document.addEventListener('input',e=>{
+  const el=e.target, d=route();
+  if(el.dataset.in){S.a[d]['t'+el.dataset.in]=el.value; save()}
+  if(el.dataset.w){S.w[d]=el.value; document.getElementById('wc').textContent=fmt(L().wordsN,{n:wc(el.value)}); save()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in){const b=e.target.parentElement.querySelector('[data-chk]');b&&b.click()}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+function start(h){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  S=Object.assign(fresh(),saved||{},h&&h.done?h:{});
+  ['done','a','w'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+  render(); FBstart();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
