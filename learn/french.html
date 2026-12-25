@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon programme de français · Kerima Planner</title>
+<meta name="claude:search" content="A personal French learning program for a learner who reads at B1 but hardly speaks yet, with daily 30-minute lessons. Each lesson has a short grammar explanation, six expressions with Arabic and English meanings, self-checking practice, a speaking part with model answers to hear and say aloud, and a short writing task with a Copy button. Light soft blue look with explanations in Arabic, English or French. Also called a French course, study plan or curriculum.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--field:#dfe9f6;--soft:#eef4fb;--ink:#152a45;--mute:#4f6178;--line:#cbd9ea;--teal:#2f68a8;--accent:#e4566b;--okbg:#e4eefa;--nobg:#fdecef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.15;margin:0 0 12px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"Noto Naskh Arabic",serif;line-height:1.45}
+h1{font-size:clamp(30px,5.5vw,46px)}
+h2{font-size:24px}h3{font-size:19px}
+.en{font-family:Inter,system-ui,sans-serif;font-size:16px}
+a{color:var(--teal)}
+header{background:var(--field)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--teal);text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button,input,textarea{font:inherit}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:8px 16px;font-size:15px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 16px 34px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:var(--mute);margin:0 0 10px}
+.lvl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lvl .big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(60px,12vw,96px);line-height:1;color:var(--teal);direction:ltr}
+.lvl .to{font-size:28px;color:var(--mute);direction:ltr}
+.lvl .goal{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(40px,8vw,64px);color:var(--accent);direction:ltr}
+.prog{background:#fff;border-radius:18px;padding:18px}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;background:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.learn{margin:0;padding-inline-start:20px}
+.cols li,.learn li{margin:6px 0}
+.week h3{margin-bottom:8px}
+.day{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:8px 0;text-decoration:none;color:var(--ink);min-height:56px}
+.day:hover{border-color:var(--teal)}
+.day .n{color:var(--mute);font-size:14px}
+.day .st{font-size:14px;color:var(--mute)}
+.day.done{background:var(--okbg);border-color:var(--okbg)}
+.day.done .st{color:var(--teal);font-weight:600}
+.day.next{border:2px solid var(--teal)}
+.later{color:var(--mute)}
+.later li{margin:4px 0}
+.sec{margin:28px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{margin:0}
+.min{color:var(--mute);font-size:14px}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.words{grid-template-columns:minmax(0,1fr)}}
+.word{background:var(--soft);border-radius:14px;padding:14px}
+.word b{display:block;font-size:18px}
+.word .m{color:var(--mute);font-size:15px}
+.word .ex{font-style:italic;margin-top:6px;font-size:15px}
+.word .tr{font-size:15px;margin-top:4px}
+.q{font-weight:500;margin:0 0 10px;font-size:18px}
+.item{padding:16px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--okbg);border-color:var(--teal);font-weight:600}
+.opt.no{background:var(--nobg);border-color:var(--accent)}
+.fb{margin-top:8px;font-size:15px}
+.fb.ok{color:var(--teal)}.fb.no{color:#b63a4d}
+.inrow{display:flex;gap:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink);background:#fff}
+.wrong{font-family:Inter,sans-serif;background:var(--nobg);border-radius:10px;padding:8px 12px;margin:0 0 10px;color:#7a2a37}
+textarea{width:100%;min-height:200px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.own{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+.count{color:var(--mute);font-size:15px;margin:6px 0 10px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 40px}
+.crumb{display:inline-flex;min-height:44px;align-items:center}
+.score{font-weight:600;color:var(--teal)}
+.note{font-size:13px;color:var(--mute)}
+#fallback{min-height:140px;margin-top:10px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.say{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0 0}
+.say .model{font-family:Inter,sans-serif;margin:0 0 10px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--teal)}
+.hint2{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.fixnote{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="brand" href="../#study" id="toPlanner">Kerima Planner</a><a class="brand" href="#" id="brand" style="color:var(--ink)">Mon programme de français</a></span><div class="langs" id="langs" role="group" aria-label="Language"></div></div><div id="headx"></div></header>
+<div class="wrap" style="padding-top:0;padding-bottom:0"><p class="note" id="sync" style="margin:8px 0 0"></p></div>
+<main class="wrap" id="app"><p>Loading...</p></main>
+<script>
+// Kerima's French program: lesson data. Notes in en/ar/fr; exercises in French.
+// quiz: [question, options, correct, [note en, note ar]]; fill: [sentence, answers, [en, ar]]
+// words: [french, arabic, english, example]; speak: [prompt, [hint en, hint ar], model answer]
+window.LESSONS = [
+{d:1,w:1,
+title:{en:'Everyday verbs: faire, aller, prendre, vouloir, pouvoir',ar:'أفعال الحياة اليومية: faire وaller وprendre وvouloir وpouvoir',fr:'Les verbes du quotidien : faire, aller, prendre, vouloir, pouvoir'},
+learn:{
+en:['To speak, you need a few verbs that come back all the time. Learn their present by heart.','faire: je fais, tu fais, il fait, nous faisons, vous faites, ils font. aller: je vais, tu vas, il va, nous allons, vous allez, ils vont.','prendre: je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. vouloir: je veux, il veut, nous voulons, ils veulent. pouvoir: je peux, il peut, nous pouvons, ils peuvent.','French says faire des études (to study at university), not prendre des études. It says prendre le bus, prendre une décision, prendre un café.','After vouloir and pouvoir, the next verb stays in the infinitive: Je veux parler français. Je peux venir demain.'],
+ar:['لكي تتكلمي تحتاجين أفعالًا قليلة تتكرر دائمًا. احفظي تصريفها في المضارع.','faire: je fais وtu fais وil fait وnous faisons وvous faites وils font. وaller: je vais وtu vas وil va وnous allons وvous allez وils vont.','prendre: je prends وil prend وnous prenons وils prennent. وvouloir: je veux وil veut وnous voulons وils veulent. وpouvoir: je peux وil peut وnous pouvons وils peuvent.','نقول بالفرنسية faire des études (يدرس في الجامعة)، وليس prendre des études. ونقول prendre le bus وprendre une décision وprendre un café.','بعد vouloir وpouvoir يبقى الفعل الثاني في المصدر: Je veux parler français. Je peux venir demain.'],
+fr:['Pour parler, il faut quelques verbes qui reviennent tout le temps. Apprenez leur présent par cœur.','faire : je fais, tu fais, il fait, nous faisons, vous faites, ils font. aller : je vais, tu vas, il va, nous allons, vous allez, ils vont.','prendre : je prends, il prend, nous prenons, ils prennent. vouloir : je veux, il veut, nous voulons, ils veulent. pouvoir : je peux, il peut, nous pouvons, ils peuvent.','On dit faire des études, pas prendre des études. On dit prendre le bus, prendre une décision, prendre un café.','Après vouloir et pouvoir, le deuxième verbe reste à l\'infinitif : Je veux parler français. Je peux venir demain.']},
+words:[['faire des études','يدرس (في الجامعة)','to study at university','Je fais des études d\'informatique.'],['faire la cuisine','يطبخ','to cook','Ma mère fait la cuisine le soir.'],['prendre une décision','يتخذ قرارًا','to make a decision','J\'ai pris une décision : je parle français chaque jour.'],['avoir besoin de','يحتاج إلى','to need','J\'ai besoin de pratiquer.'],['avoir envie de','يرغب في','to feel like, to want','J\'ai envie de boire un thé.'],['être en train de','يكون بصدد (يفعل الآن)','to be doing right now','Je suis en train d\'apprendre.']],
+quiz:[['Nous ___ nos devoirs le soir.',['faisons','faites','font'],0,['nous + faisons.','مع nous نقول faisons.']],['Ils ___ au travail en bus.',['va','vont','allez'],1,['ils + vont.','مع ils نقول vont.']],['Je ___ parler avec toi.',['veux','veut','voulons'],0,['je + veux.','مع je نقول veux.']],['Vous ___ un café ?',['prends','prenez','prennent'],1,['vous + prenez.','مع vous نقول prenez.']],['Mon frère ___ des études à l\'université.',['prend','fait','va'],1,['faire des études is a fixed phrase.','faire des études عبارة ثابتة.']]],
+fill:[['Je ___ (pouvoir) venir demain.',['peux'],['je peux.','je peux.']],['Elles ___ (faire) la cuisine ensemble.',['font'],['ils/elles font.','ils/elles font.']],['Tu ___ (aller) où ?',['vas'],['tu vas.','tu vas.']]],
+speak:[['Présentez-vous : votre nom, votre âge, votre ville.',['Say your name, age and city.','قولي اسمك وعمرك ومدينتك.'],'Je m\'appelle Kerima. J\'ai 23 ans. J\'habite à Nouakchott.'],['Qu\'est-ce que vous faites dans la vie ?',['Say what you study or do.','قولي ماذا تدرسين أو تعملين.'],'Je fais des études d\'informatique de gestion. Je fais aussi des applications.'],['Qu\'est-ce que vous voulez faire cette année ?',['Say two plans with je veux.','قولي خطتين بـ je veux.'],'Cette année, je veux parler français et je veux finir mon application.']],
+write:{en:'Write 5 short sentences about you, using faire, aller, prendre, vouloir and pouvoir once each.',ar:'اكتبي 5 جمل قصيرة عن نفسك، واستعملي faire وaller وprendre وvouloir وpouvoir مرة لكل فعل.',fr:'Écrivez 5 phrases courtes sur vous, avec faire, aller, prendre, vouloir et pouvoir une fois chacun.'}},
+
+{d:2,w:1,
+title:{en:'Passé composé: what happened',ar:'الماضي التام (passé composé): ما حدث',fr:'Le passé composé : ce qui s\'est passé'},
+learn:{
+en:['For a finished action in the past (hier, la semaine dernière, en 2020), use the passé composé: helper verb + past participle.','Most verbs use avoir: j\'ai mangé, tu as fini, nous avons pris, ils ont fait.','About 15 movement verbs and all reflexive verbs use être: aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner. Nous sommes allés. Je me suis levée.','With être, the participle agrees like an adjective: elle est partie, nous sommes allés, elles sont venues.','In the test you chose « Hier, nous allons ». After hier you need the past: Hier, nous sommes allés au marché.'],
+ar:['للحدث المنتهي في الماضي (hier وla semaine dernière وen 2020) نستعمل passé composé: فعل مساعد + اسم المفعول.','أغلب الأفعال تأخذ avoir: j\'ai mangé وtu as fini وnous avons pris وils ont fait.','حوالي 15 فعل حركة وكل الأفعال الانعكاسية تأخذ être: aller وvenir وpartir وarriver وentrer وsortir وmonter وdescendre وnaître وmourir وrester وtomber وretourner. Nous sommes allés. Je me suis levée.','مع être يطابق اسم المفعول الفاعل كالصفة: elle est partie وnous sommes allés وelles sont venues.','في الاختبار اخترتِ « Hier, nous allons ». بعد hier نحتاج الماضي: Hier, nous sommes allés au marché.'],
+fr:['Pour une action finie dans le passé (hier, la semaine dernière, en 2020), on utilise le passé composé : auxiliaire + participe passé.','La plupart des verbes prennent avoir : j\'ai mangé, tu as fini, nous avons pris, ils ont fait.','Une quinzaine de verbes de mouvement et tous les verbes pronominaux prennent être : aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner.','Avec être, le participe s\'accorde comme un adjectif : elle est partie, nous sommes allés, elles sont venues.','Au test, vous avez choisi « Hier, nous allons ». Après hier, il faut le passé : Hier, nous sommes allés au marché.']},
+words:[['hier','أمس','yesterday','Hier, j\'ai travaillé toute la journée.'],['la semaine dernière','الأسبوع الماضي','last week','La semaine dernière, je suis allée à Atar.'],['il y a deux jours','قبل يومين','two days ago','Je l\'ai vu il y a deux jours.'],['d\'abord','أولًا','first','D\'abord, j\'ai pris mon petit-déjeuner.'],['ensuite','بعد ذلك','then','Ensuite, je suis partie au travail.'],['enfin','أخيرًا','finally','Enfin, je suis rentrée à la maison.']],
+quiz:[['Hier, je ___ un bon film.',['regarde','ai regardé','suis regardé'],1,['regarder uses avoir.','regarder يأخذ avoir.']],['Elle ___ à 8 heures.',['est partie','a parti','est parti'],0,['partir uses être, and elle adds -e.','partir يأخذ être، ومع elle نضيف e.']],['Nous ___ le bus ce matin.',['avons pris','sommes pris','avons prendu'],0,['prendre: pris, with avoir.','prendre اسم مفعوله pris مع avoir.']],['Ils ___ à la maison.',['sont restés','ont resté','sont resté'],0,['rester uses être, plural -s.','rester يأخذ être، وفي الجمع s.']],['Je me ___ tôt.',['ai levée','suis levée','suis levé'],1,['Reflexive verbs use être; you are a woman, so -e.','الأفعال الانعكاسية تأخذ être، وأنتِ أنثى فنضيف e.']]],
+fill:[['Tu ___ (finir) ton travail ?',['as fini'],['avoir + fini.','avoir + fini.']],['Elles ___ (venir) hier soir.',['sont venues'],['être + venu, feminine plural.','être + venu، مؤنث جمع.']],['J\'___ (faire) mes courses.',['ai fait'],['faire: fait.','faire اسم مفعوله fait.']]],
+speak:[['Qu\'est-ce que vous avez fait hier ?',['Say 3 things, with d\'abord, ensuite, enfin.','قولي 3 أشياء مع d\'abord وensuite وenfin.'],'D\'abord, j\'ai pris mon petit-déjeuner. Ensuite, je suis allée à l\'université. Enfin, j\'ai travaillé sur mon application.'],['Où êtes-vous allée la semaine dernière ?',['Use je suis allée.','استعملي je suis allée.'],'La semaine dernière, je suis allée chez ma tante.'],['Qu\'est-ce que vous avez mangé ce matin ?',['Use j\'ai mangé or j\'ai bu.','استعملي j\'ai mangé أو j\'ai bu.'],'Ce matin, j\'ai mangé du pain et j\'ai bu du thé.']],
+write:{en:'Write 5 sentences about yesterday. Use d\'abord, ensuite and enfin, and at least two verbs with être.',ar:'اكتبي 5 جمل عن يوم أمس. استعملي d\'abord وensuite وenfin، وفعلين على الأقل مع être.',fr:'Écrivez 5 phrases sur hier. Utilisez d\'abord, ensuite et enfin, et au moins deux verbes avec être.'}},
+
+{d:3,w:1,
+title:{en:'Passé composé or imparfait',ar:'passé composé أو imparfait',fr:'Passé composé ou imparfait'},
+learn:{
+en:['Imparfait is for the background, habits and descriptions in the past: Quand j\'étais petite, j\'allais souvent chez ma grand-mère.','Passé composé is for one finished event: Un jour, je suis allée à Dakar.','Form of the imparfait: take nous in the present, remove -ons, add -ais, -ais, -ait, -ions, -iez, -aient. nous allons → j\'allais. Only être is different: j\'étais.','Together: background + event. Je dormais quand le téléphone a sonné.','Signal words: souvent, tous les jours, d\'habitude, quand j\'étais petite → imparfait. Un jour, soudain, hier, une fois → passé composé.'],
+ar:['imparfait للخلفية والعادات والوصف في الماضي: Quand j\'étais petite, j\'allais souvent chez ma grand-mère.','passé composé لحدث واحد انتهى: Un jour, je suis allée à Dakar.','تكوين imparfait: نأخذ nous في المضارع، نحذف ons، ونضيف ais وais وait وions وiez وaient. nous allons ← j\'allais. وêtre وحده مختلف: j\'étais.','معًا: خلفية + حدث. Je dormais quand le téléphone a sonné.','كلمات دالة: souvent وtous les jours وd\'habitude وquand j\'étais petite ← imparfait. وun jour وsoudain وhier وune fois ← passé composé.'],
+fr:['L\'imparfait sert au décor, aux habitudes et aux descriptions passées : Quand j\'étais petite, j\'allais souvent chez ma grand-mère.','Le passé composé sert à un événement fini : Un jour, je suis allée à Dakar.','Formation : nous au présent, on enlève -ons, on ajoute -ais, -ais, -ait, -ions, -iez, -aient. nous allons → j\'allais. Seul être change : j\'étais.','Ensemble : décor + événement. Je dormais quand le téléphone a sonné.','Mots repères : souvent, tous les jours, d\'habitude → imparfait. Un jour, soudain, hier, une fois → passé composé.']},
+words:[['d\'habitude','عادةً','usually','D\'habitude, je me levais à 7 heures.'],['autrefois','في الماضي، قديمًا','in the past','Autrefois, il n\'y avait pas d\'internet.'],['soudain','فجأة','suddenly','Soudain, la lumière s\'est éteinte.'],['un jour','في يوم من الأيام','one day','Un jour, j\'ai rencontré une amie d\'enfance.'],['pendant que','بينما','while','Pendant que je cuisinais, il pleuvait.'],['se souvenir de','يتذكر','to remember','Je me souviens de mon école.']],
+quiz:[['Quand j\'étais petite, je ___ beaucoup.',['ai lu','lisais','lirai'],1,['A habit in the past: imparfait.','عادة في الماضي: imparfait.']],['Il ___ quand je suis arrivée.',['dormait','a dormi','dort'],0,['Background action: imparfait.','حدث في الخلفية: imparfait.']],['Un jour, nous ___ à la plage.',['allions','sommes allés','allons'],1,['One event: passé composé.','حدث واحد: passé composé.']],['Il ___ beau, alors nous sommes sortis.',['faisait','a fait','fait'],0,['Weather as a description: imparfait.','وصف الطقس: imparfait.']],['Soudain, mon frère ___.',['criait','a crié','crie'],1,['soudain = one sudden event.','soudain حدث مفاجئ واحد.']]],
+fill:[['Avant, j\'___ (habiter) à Kiffa.',['habitais'],['Habit or state in the past: habitais.','حالة في الماضي: habitais.']],['Nous ___ (être) très contents.',['étions'],['être in the imparfait: étions.','être في imparfait: étions.']],['Elle lisait quand je l\'___ (appeler).',['ai appelée','ai appelé'],['The event: passé composé.','الحدث: passé composé.']]],
+speak:[['Comment était votre enfance ?',['Say 3 habits with the imparfait.','قولي 3 عادات بصيغة imparfait.'],'Quand j\'étais petite, j\'habitais à Nouakchott. J\'allais à l\'école à pied. Le soir, je regardais des dessins animés.'],['Racontez un souvenir : un jour, ...',['One event, with un jour and the passé composé.','حدث واحد مع un jour والـ passé composé.'],'Un jour, je suis allée à la mer avec ma famille et nous avons mangé du poisson.'],['Qu\'est-ce que vous faisiez quand vous aviez 10 ans ?',['Use je + imparfait.','استعملي je + imparfait.'],'Quand j\'avais 10 ans, je jouais beaucoup avec mes cousins.']],
+write:{en:'Write a short memory from your childhood (5 sentences): 3 in the imparfait for the background and 2 in the passé composé for what happened.',ar:'اكتبي ذكرى قصيرة من طفولتك (5 جمل): 3 بصيغة imparfait للخلفية و2 بالـ passé composé لما حدث.',fr:'Écrivez un court souvenir d\'enfance (5 phrases) : 3 à l\'imparfait pour le décor et 2 au passé composé pour ce qui s\'est passé.'}},
+
+{d:4,w:1,
+title:{en:'Pronouns: le, la, lui, leur, en, y',ar:'الضمائر: le وla وlui وleur وen وy',fr:'Les pronoms : le, la, lui, leur, en, y'},
+learn:{
+en:['le, la, les replace a thing or person with no « à »: Tu connais Ahmed ? Oui, je le connais.','lui (one person), leur (several) replace « à + person »: Tu as parlé à ta mère ? Oui, je lui ai parlé.','en replaces « du, de la, des, de + thing » or a number: Tu veux du thé ? Oui, j\'en veux. J\'en ai deux.','y replaces « à + place or thing »: Tu vas à Atar ? Oui, j\'y vais.','The pronoun goes before the verb: je le vois, je lui parle, j\'en veux. In the passé composé, before avoir/être: je lui ai parlé.'],
+ar:['le وla وles تحل محل شيء أو شخص بلا « à »: Tu connais Ahmed ? Oui, je le connais.','lui (لشخص واحد) وleur (لعدة أشخاص) تحل محل « à + شخص »: Tu as parlé à ta mère ? Oui, je lui ai parlé.','en تحل محل « du وde la وdes وde + شيء » أو عدد: Tu veux du thé ? Oui, j\'en veux. J\'en ai deux.','y تحل محل « à + مكان أو شيء »: Tu vas à Atar ? Oui, j\'y vais.','الضمير يأتي قبل الفعل: je le vois وje lui parle وj\'en veux. وفي passé composé قبل avoir أو être: je lui ai parlé.'],
+fr:['le, la, les remplacent une chose ou une personne sans « à » : Tu connais Ahmed ? Oui, je le connais.','lui (une personne), leur (plusieurs) remplacent « à + personne » : Oui, je lui ai parlé.','en remplace « du, de la, des, de + chose » ou une quantité : Oui, j\'en veux. J\'en ai deux.','y remplace « à + lieu ou chose » : Tu vas à Atar ? Oui, j\'y vais.','Le pronom se place avant le verbe : je le vois, je lui parle. Au passé composé, avant l\'auxiliaire : je lui ai parlé.']},
+words:[['téléphoner à','يتصل بـ','to call (someone)','Je téléphone à ma sœur. Je lui téléphone.'],['répondre à','يرد على','to answer','Je réponds à mes clients. Je leur réponds.'],['penser à','يفكر في','to think about','Je pense à mon projet. J\'y pense.'],['avoir besoin de','يحتاج إلى','to need','J\'ai besoin d\'aide. J\'en ai besoin.'],['offrir','يهدي','to give as a gift','J\'offre un cadeau à ma mère. Je lui offre un cadeau.'],['ne ... plus','لم يعد','no longer','Je n\'en veux plus, merci.']],
+quiz:[['Tu vois Fatima ? Oui, je ___ vois.',['la','lui','en'],0,['voir quelqu\'un: no à, so la.','voir quelqu\'un بلا à، إذن la.']],['Tu as écrit à tes amis ? Oui, je ___ ai écrit.',['les','leur','y'],1,['écrire à + several people: leur.','écrire à + عدة أشخاص: leur.']],['Tu as des frères ? Oui, j\'___ ai deux.',['en','y','les'],0,['A number: en.','مع العدد: en.']],['Tu vas au marché ? Oui, j\'___ vais.',['en','y','le'],1,['à + place: y.','à + مكان: y.']],['Tu parles à ton père ? Oui, je ___ parle.',['le','lui','y'],1,['parler à + person: lui.','parler à + شخص: lui.']]],
+fill:[['Tu veux de l\'eau ? Oui, j\'___ veux.',['en'],['de l\'eau: en.','de l\'eau: en.']],['Tu connais ses parents ? Oui, je ___ connais.',['les'],['connaître + people, no à: les.','connaître + أشخاص بلا à: les.']],['Tu as répondu au professeur ? Oui, je ___ ai répondu.',['lui'],['répondre à + one person: lui.','répondre à + شخص واحد: lui.']]],
+speak:[['Vous téléphonez souvent à votre mère ?',['Answer with lui.','أجيبي باستعمال lui.'],'Oui, je lui téléphone tous les jours.'],['Vous buvez du thé le matin ?',['Answer with en.','أجيبي باستعمال en.'],'Oui, j\'en bois chaque matin.'],['Vous allez souvent au marché ?',['Answer with y.','أجيبي باستعمال y.'],'Non, j\'y vais seulement le vendredi.']],
+write:{en:'Write 5 questions and answers about your family and your day. Each answer uses one pronoun: le, la, lui, leur, en or y.',ar:'اكتبي 5 أسئلة وأجوبتها عن عائلتك ويومك. كل جواب فيه ضمير واحد: le أو la أو lui أو leur أو en أو y.',fr:'Écrivez 5 questions-réponses sur votre famille et votre journée. Chaque réponse utilise un pronom : le, la, lui, leur, en ou y.'}},
+
+{d:5,w:1,
+title:{en:'Week 1 review and telling a story',ar:'مراجعة الأسبوع الأول وسرد قصة',fr:'Révision de la semaine 1 et raconter une histoire'},
+learn:{
+en:['Present of faire, aller, prendre, vouloir, pouvoir. Fixed phrases: faire des études, prendre une décision.','Passé composé with avoir (j\'ai fait) or être (je suis allée, elle est partie).','Imparfait for the background and habits, passé composé for the event.','le/la/les (no à), lui/leur (à + person), en (du, des, a number), y (à + place).','Today, speaking comes first: say each answer out loud twice before you read the model.'],
+ar:['مضارع faire وaller وprendre وvouloir وpouvoir، والعبارات الثابتة faire des études وprendre une décision.','passé composé مع avoir (j\'ai fait) أو être (je suis allée وelle est partie).','imparfait للخلفية والعادات، وpassé composé للحدث.','le/la/les (بلا à)، lui/leur (à + شخص)، en (du وdes والعدد)، y (à + مكان).','اليوم الكلام أولًا: قولي كل جواب بصوت عالٍ مرتين قبل أن تقرئي النموذج.'],
+fr:['Présent de faire, aller, prendre, vouloir, pouvoir. Expressions : faire des études, prendre une décision.','Passé composé avec avoir (j\'ai fait) ou être (je suis allée, elle est partie).','Imparfait pour le décor et les habitudes, passé composé pour l\'événement.','le/la/les (sans à), lui/leur (à + personne), en (du, des, quantité), y (à + lieu).','Aujourd\'hui, on parle d\'abord : dites chaque réponse à voix haute deux fois avant de lire le modèle.']},
+words:[['raconter','يحكي، يروي','to tell (a story)','Je vais vous raconter une histoire.'],['c\'était','كان (وصف)','it was','C\'était un jour très chaud.'],['tout à coup','فجأة','all of a sudden','Tout à coup, j\'ai entendu un bruit.'],['à la fin','في النهاية','in the end','À la fin, tout s\'est bien passé.'],['heureusement','لحسن الحظ','luckily','Heureusement, mon frère était là.'],['malheureusement','للأسف','unfortunately','Malheureusement, il a plu.']],
+quiz:[['Hier, nous ___ au restaurant.',['allons','sommes allés','allions'],1,['Finished event: passé composé.','حدث منتهٍ: passé composé.']],['Quand il était jeune, il ___ au football.',['jouait','a joué','joue'],0,['Habit: imparfait.','عادة: imparfait.']],['Tu as vu le film ? Oui, je l\'___ vu.',['ai','suis','a'],0,['voir uses avoir.','voir يأخذ avoir.']],['Tu veux des dattes ? Oui, j\'___ veux bien.',['en','y','les'],0,['des dattes: en.','des dattes: en.']],['Elle ___ une décision importante.',['a fait','a pris','est prise'],1,['prendre une décision.','prendre une décision عبارة ثابتة.']],['Il pleuvait quand nous ___.',['sortions','sommes sortis','sortons'],1,['The event: passé composé.','الحدث: passé composé.']]],
+fill:[['Mes sœurs ___ (arriver) hier.',['sont arrivées'],['arriver uses être, feminine plural.','arriver يأخذ être، مؤنث جمع.']],['Tu penses à ton examen ? Oui, j\'___ pense.',['y'],['penser à + thing: y.','penser à + شيء: y.']]],
+speak:[['Racontez votre meilleur jour de l\'année.',['4 sentences: c\'était..., d\'abord, ensuite, à la fin.','4 جمل: c\'était... وd\'abord وensuite وà la fin.'],'C\'était le jour de ma soutenance. D\'abord, j\'avais peur. Ensuite, j\'ai présenté mon projet. À la fin, tout le monde m\'a félicitée.'],['Racontez un problème que vous avez eu.',['Use tout à coup and heureusement.','استعملي tout à coup وheureusement.'],'Je travaillais sur mon ordinateur. Tout à coup, il s\'est éteint. Heureusement, j\'avais une sauvegarde.'],['Qu\'est-ce que vous faisiez le soir quand vous étiez étudiante en licence 1 ?',['Two habits with the imparfait.','عادتان بصيغة imparfait.'],'Le soir, je révisais mes cours et je regardais des vidéos sur la programmation.']],
+write:{en:'Write a short story of 60 to 80 words about a day you remember. Use the imparfait for the background, the passé composé for the events, and one pronoun.',ar:'اكتبي قصة قصيرة من 60 إلى 80 كلمة عن يوم تتذكرينه. استعملي imparfait للخلفية وpassé composé للأحداث، وضميرًا واحدًا.',fr:'Écrivez une courte histoire de 60 à 80 mots sur un jour dont vous vous souvenez. Imparfait pour le décor, passé composé pour les événements, et un pronom.'}},
+
+{d:6,w:2,
+title:{en:'Future and sentences with si',ar:'المستقبل والجمل الشرطية مع si',fr:'Le futur et les phrases avec si'},
+learn:{
+en:['Futur simple: infinitive + -ai, -as, -a, -ons, -ez, -ont. Je parlerai, tu finiras. Irregular stems: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, venir → viendr-.','Real condition: si + present → futur. Si j\'ai le temps, je te téléphonerai.','Imagined condition (now): si + imparfait → conditionnel. Si j\'avais plus d\'argent, j\'achèterais une voiture.','The conditionnel = future stem + imparfait endings: j\'achèterais, tu pourrais, il serait.','Never put the futur or the conditionnel right after si. In the test, you chose téléphonerais and achèterai: they were swapped.'],
+ar:['futur simple: المصدر + ai وas وa وons وez وont. Je parlerai وtu finiras. جذور شاذة: être ← ser- وavoir ← aur- وaller ← ir- وfaire ← fer- وpouvoir ← pourr- وvenir ← viendr-.','شرط ممكن: si + مضارع ← مستقبل. Si j\'ai le temps, je te téléphonerai.','شرط متخيَّل (الآن): si + imparfait ← conditionnel. Si j\'avais plus d\'argent, j\'achèterais une voiture.','conditionnel = جذر المستقبل + نهايات imparfait: j\'achèterais وtu pourrais وil serait.','لا نضع المستقبل ولا conditionnel بعد si مباشرة. في الاختبار اخترتِ téléphonerais وachèterai: كانتا معكوستين.'],
+fr:['Futur simple : infinitif + -ai, -as, -a, -ons, -ez, -ont. Radicaux irréguliers : être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, venir → viendr-.','Condition réelle : si + présent → futur. Si j\'ai le temps, je te téléphonerai.','Condition imaginée : si + imparfait → conditionnel. Si j\'avais plus d\'argent, j\'achèterais une voiture.','Conditionnel = radical du futur + terminaisons de l\'imparfait : j\'achèterais, tu pourrais.','Jamais de futur ni de conditionnel juste après si. Au test, téléphonerais et achèterai étaient inversés.']},
+words:[['bientôt','قريبًا','soon','Je finirai bientôt.'],['l\'année prochaine','السنة القادمة','next year','L\'année prochaine, je ferai un master.'],['à condition que','بشرط أن','on condition that','Je viens, à condition que tu sois là.'],['sinon','وإلا','otherwise','Pars maintenant, sinon tu seras en retard.'],['au cas où','في حال','in case','Prends ton parapluie, au cas où.'],['j\'aimerais','أودّ','I would like','J\'aimerais parler français couramment.']],
+quiz:[['Demain, nous ___ au bureau.',['irons','allerons','irions'],0,['aller → ir-: nous irons.','aller جذره ir-: nous irons.']],['Si tu viens, je ___ contente.',['serai','serais','suis été'],0,['si + present → futur.','si + مضارع ← مستقبل.']],['Si j\'étais riche, je ___ le monde.',['voyagerai','voyagerais','voyage'],1,['si + imparfait → conditionnel.','si + imparfait ← conditionnel.']],['Si elle ___ le temps, elle t\'aidera.',['a','aura','aurait'],0,['After si: present.','بعد si: المضارع.']],['Si nous habitions à Paris, nous ___ français tous les jours.',['parlerons','parlerions','parlons'],1,['Imagined: conditionnel.','متخيَّل: conditionnel.']]],
+fill:[['L\'année prochaine, je ___ (faire) un master.',['ferai'],['faire → fer-.','faire جذره fer-.']],['Si j\'___ (avoir) une voiture, j\'irais à Atar.',['avais'],['si + imparfait.','si + imparfait.']],['Tu ___ (pouvoir) m\'aider, s\'il te plaît ?',['pourrais'],['Polite request: conditionnel.','طلب مهذب: conditionnel.']]],
+speak:[['Qu\'est-ce que vous ferez l\'année prochaine ?',['Two plans in the futur.','خطتان بصيغة المستقبل.'],'L\'année prochaine, je finirai ma licence et je chercherai un travail.'],['Si vous aviez un million d\'ouguiyas, qu\'est-ce que vous feriez ?',['si + imparfait → conditionnel.','si + imparfait ← conditionnel.'],'Si j\'avais un million d\'ouguiyas, j\'ouvrirais une petite entreprise de création d\'applications.'],['Si vous avez du temps ce week-end, qu\'est-ce que vous ferez ?',['si + present → futur.','si + مضارع ← مستقبل.'],'Si j\'ai du temps ce week-end, je travaillerai sur mon application.']],
+write:{en:'Write 3 sentences with si + present → futur about real plans, and 3 with si + imparfait → conditionnel about dreams.',ar:'اكتبي 3 جمل بـ si + مضارع ← مستقبل عن خطط حقيقية، و3 بـ si + imparfait ← conditionnel عن أحلام.',fr:'Écrivez 3 phrases si + présent → futur sur des projets réels, et 3 si + imparfait → conditionnel sur des rêves.'}},
+
+{d:7,w:2,
+title:{en:'The subjunctive: que tu fasses',ar:'صيغة الشك والتمني (subjonctif): que tu fasses',fr:'Le subjonctif : que tu fasses'},
+learn:{
+en:['After some expressions + que, French uses the subjunctive: il faut que, je veux que, je suis contente que, bien que, pour que, avant que, quoi que.','Form: take ils in the present, remove -ent, add -e, -es, -e, -ions, -iez, -ent. ils parlent → que je parle; ils finissent → que je finisse.','Learn the irregular ones: être → que je sois, que vous soyez; avoir → que j\'aie; faire → que je fasse; aller → que j\'aille; pouvoir → que je puisse.','Il faut que tu fasses tes devoirs. Je suis contente que vous soyez venus. Bien qu\'il soit malade, il travaille. Quoi qu\'il arrive, je resterai calme.','Same subject? Use the infinitive, not que: Je veux partir (not je veux que je parte).'],
+ar:['بعد بعض العبارات + que نستعمل subjonctif: il faut que وje veux que وje suis contente que وbien que وpour que وavant que وquoi que.','التكوين: نأخذ ils في المضارع، نحذف ent، ونضيف e وes وe وions وiez وent. ils parlent ← que je parle وils finissent ← que je finisse.','احفظي الشاذة: être ← que je sois وque vous soyez، avoir ← que j\'aie، faire ← que je fasse، aller ← que j\'aille، pouvoir ← que je puisse.','Il faut que tu fasses tes devoirs. Je suis contente que vous soyez venus. Bien qu\'il soit malade, il travaille. Quoi qu\'il arrive, je resterai calme.','إذا كان الفاعل نفسه نستعمل المصدر بدل que: Je veux partir.'],
+fr:['Après certaines expressions + que, on utilise le subjonctif : il faut que, je veux que, je suis contente que, bien que, pour que, avant que, quoi que.','Formation : ils au présent, on enlève -ent, on ajoute -e, -es, -e, -ions, -iez, -ent. ils parlent → que je parle.','Irréguliers : être → que je sois ; avoir → que j\'aie ; faire → que je fasse ; aller → que j\'aille ; pouvoir → que je puisse.','Il faut que tu fasses tes devoirs. Je suis contente que vous soyez venus. Bien qu\'il soit malade, il travaille. Quoi qu\'il arrive, je resterai calme.','Même sujet ? Infinitif : Je veux partir (pas je veux que je parte).']},
+words:[['il faut que','يجب أن','it is necessary that','Il faut que je parte.'],['pour que','لكي','so that','Je parle lentement pour que tu comprennes.'],['avant que','قبل أن','before','Rentre avant qu\'il pleuve.'],['bien que','رغم أن','although','Bien qu\'elle soit fatiguée, elle travaille.'],['j\'ai peur que','أخاف أن','I am afraid that','J\'ai peur qu\'il soit en retard.'],['quoi qu\'il arrive','مهما حدث','whatever happens','Quoi qu\'il arrive, je continuerai.']],
+quiz:[['Il faut que vous ___ ce formulaire.',['remplissez','remplissiez','remplirez'],1,['il faut que + subjonctif.','il faut que + subjonctif.']],['Je suis contente que tu ___ là.',['es','sois','seras'],1,['être: que tu sois.','être: que tu sois.']],['Bien qu\'il ___ froid, nous sommes sortis.',['fasse','fait','faisait'],0,['bien que + subjonctif: fasse.','bien que + subjonctif: fasse.']],['Je veux ___ à 8 heures.',['que je parte','partir','que je pars'],1,['Same subject: infinitive.','الفاعل نفسه: المصدر.']],['Je travaille pour que mes parents ___ fiers.',['sont','soient','seront'],1,['pour que + subjonctif.','pour que + subjonctif.']]],
+fill:[['Il faut que j\'___ (aller) à la banque.',['aille'],['aller: que j\'aille.','aller: que j\'aille.']],['Avant que tu ___ (partir), mange quelque chose.',['partes'],['ils partent → que tu partes.','ils partent ← que tu partes.']],['Je doute qu\'il ___ (pouvoir) venir.',['puisse'],['pouvoir: qu\'il puisse.','pouvoir: qu\'il puisse.']]],
+speak:[['Qu\'est-ce qu\'il faut que vous fassiez cette semaine ?',['Two sentences with il faut que je...','جملتان بـ il faut que je...'],'Il faut que je finisse mon projet et que j\'aille à l\'université.'],['Qu\'est-ce que vous voulez que votre petit frère fasse ?',['Use je veux qu\'il...','استعملي je veux qu\'il...'],'Je veux qu\'il fasse ses devoirs et qu\'il soit sage.'],['Dites une chose difficile que vous faites quand même.',['Use bien que.','استعملي bien que.'],'Bien que ce soit difficile, je parle français un peu chaque jour.']],
+write:{en:'Write 5 sentences about this week: 2 with il faut que, 1 with bien que, 1 with pour que and 1 with je suis contente que.',ar:'اكتبي 5 جمل عن هذا الأسبوع: 2 بـ il faut que، و1 بـ bien que، و1 بـ pour que، و1 بـ je suis contente que.',fr:'Écrivez 5 phrases sur cette semaine : 2 avec il faut que, 1 avec bien que, 1 avec pour que et 1 avec je suis contente que.'}},
+
+{d:8,w:2,
+title:{en:'Relative words: qui, que, dont, où',ar:'الأسماء الموصولة: qui وque وdont وoù',fr:'Les relatifs : qui, que, dont, où'},
+learn:{
+en:['qui = the subject of the next verb: La femme qui habite ici est médecin.','que = the object (a subject follows): Le livre que je lis est intéressant.','dont replaces « de + noun »: parler de → C\'est le film dont je t\'ai parlé. avoir besoin de → C\'est l\'outil dont j\'ai besoin.','dont also means « whose »: Le directeur, dont j\'ai rencontré la sœur, est gentil.','où = a place or a time: La ville où je suis née. Le jour où je suis arrivée.'],
+ar:['qui = فاعل الفعل التالي: La femme qui habite ici est médecin.','que = مفعول به (يأتي بعده فاعل): Le livre que je lis est intéressant.','dont تحل محل « de + اسم »: parler de ← C\'est le film dont je t\'ai parlé. وavoir besoin de ← C\'est l\'outil dont j\'ai besoin.','dont تعني أيضًا « الذي له »: Le directeur, dont j\'ai rencontré la sœur, est gentil.','où = مكان أو زمن: La ville où je suis née. Le jour où je suis arrivée.'],
+fr:['qui = sujet du verbe suivant : La femme qui habite ici est médecin.','que = complément (un sujet suit) : Le livre que je lis est intéressant.','dont remplace « de + nom » : parler de → C\'est le film dont je t\'ai parlé. avoir besoin de → l\'outil dont j\'ai besoin.','dont exprime aussi l\'appartenance : Le directeur, dont j\'ai rencontré la sœur, est gentil.','où = un lieu ou un moment : La ville où je suis née. Le jour où je suis arrivée.']},
+words:[['parler de','يتحدث عن','to talk about','C\'est le projet dont je parle.'],['être fière de','يفخر بـ','to be proud of','C\'est l\'appli dont je suis fière.'],['s\'occuper de','يهتم بـ','to take care of','C\'est le client dont je m\'occupe.'],['avoir peur de','يخاف من','to be afraid of','C\'est la chose dont j\'ai peur.'],['le moment où','اللحظة التي','the moment when','Le moment où j\'ai compris était magique.'],['ce que','ما (الذي)','what','Je ne comprends pas ce que tu dis.']],
+quiz:[['L\'application ___ j\'ai créée marche bien.',['qui','que','dont'],1,['je is the subject: que.','je هو الفاعل: que.']],['La fille ___ parle est ma cousine.',['qui','que','où'],0,['She is the subject of parle: qui.','هي فاعل parle: qui.']],['C\'est le livre ___ j\'ai besoin.',['que','dont','où'],1,['avoir besoin de: dont.','avoir besoin de: dont.']],['La maison ___ j\'ai grandi est à Rosso.',['où','dont','que'],0,['A place: où.','مكان: où.']],['C\'est une amie ___ je suis fière.',['que','dont','qui'],1,['être fière de: dont.','être fière de: dont.']]],
+fill:[['Le jour ___ je suis née, il pleuvait.',['où'],['A time: où.','زمن: où.']],['Voici le projet ___ je t\'ai parlé.',['dont'],['parler de: dont.','parler de: dont.']],['Le cadeau ___ tu m\'as offert est beau.',['que'],['tu is the subject: que.','tu هو الفاعل: que.']]],
+speak:[['Parlez d\'une application que vous avez créée.',['Use que and dont.','استعملي que وdont.'],'C\'est une application que j\'ai créée pour mon père. C\'est le projet dont je suis la plus fière.'],['Parlez de la ville où vous êtes née.',['Use où and qui.','استعملي où وqui.'],'Nouakchott est la ville où je suis née. C\'est une ville qui grandit très vite.'],['Qu\'est-ce que vous aimez dans votre travail ?',['Start with Ce que j\'aime, c\'est...','ابدئي بـ Ce que j\'aime, c\'est...'],'Ce que j\'aime, c\'est créer des choses utiles pour les gens.']],
+write:{en:'Write 5 sentences about people and places in your life, using qui, que, dont, où and ce que once each.',ar:'اكتبي 5 جمل عن أشخاص وأماكن في حياتك، واستعملي qui وque وdont وoù وce que مرة لكل واحدة.',fr:'Écrivez 5 phrases sur des personnes et des lieux de votre vie, avec qui, que, dont, où et ce que une fois chacun.'}},
+
+{d:9,w:2,
+title:{en:'Participle agreement and the gerund (en faisant)',ar:'مطابقة اسم المفعول وصيغة en + ant',fr:'L\'accord du participe passé et le gérondif'},
+learn:{
+en:['With être, the participle agrees with the subject: elle est venue, ils sont partis.','With avoir, no agreement usually: elle a écrit deux lettres.','But with avoir, the participle agrees if the object comes before the verb (que, la, les): Les lettres que j\'ai écrites. Ta robe ? Je l\'ai mise.','Gerund: en + verb with -ant (from nous: nous faisons → en faisant). It means while or by doing: J\'apprends en lisant. C\'est en forgeant qu\'on devient forgeron (practice makes perfect).','Irregular: être → en étant, avoir → en ayant, savoir → en sachant.'],
+ar:['مع être يطابق اسم المفعول الفاعل: elle est venue وils sont partis.','مع avoir لا مطابقة عادةً: elle a écrit deux lettres.','لكن مع avoir يطابق إذا جاء المفعول قبل الفعل (que وla وles): Les lettres que j\'ai écrites. Ta robe ? Je l\'ai mise.','gérondif: en + الفعل بـ ant (من nous: nous faisons ← en faisant). يعني أثناء أو بواسطة: J\'apprends en lisant. C\'est en forgeant qu\'on devient forgeron (بالممارسة يتقن المرء).','الشاذة: être ← en étant وavoir ← en ayant وsavoir ← en sachant.'],
+fr:['Avec être, le participe s\'accorde avec le sujet : elle est venue, ils sont partis.','Avec avoir, en général pas d\'accord : elle a écrit deux lettres.','Mais avec avoir, accord si le complément est placé avant (que, la, les) : Les lettres que j\'ai écrites. Je l\'ai mise.','Gérondif : en + verbe en -ant (nous faisons → en faisant). Il signifie pendant ou par : J\'apprends en lisant. C\'est en forgeant qu\'on devient forgeron.','Irréguliers : être → en étant, avoir → en ayant, savoir → en sachant.']},
+words:[['en travaillant','بالعمل، أثناء العمل','by working','On progresse en travaillant.'],['en écoutant','بالاستماع','by listening','J\'apprends en écoutant des podcasts.'],['en rentrant','عند العودة','on the way home','En rentrant, j\'ai acheté du pain.'],['tout en','مع أنه، وفي الوقت نفسه','while still','Elle étudie tout en travaillant.'],['la pratique','الممارسة','practice','La pratique est la clé.'],['progresser','يتقدم، يتحسن','to improve','Je progresse chaque semaine.']],
+quiz:[['Les photos que j\'ai ___ sont belles.',['pris','prises','prise'],1,['que (les photos, fem. plural) before avoir.','que (les photos، مؤنث جمع) قبل avoir.']],['Elle a ___ trois romans.',['lu','lue','lus'],0,['Object after the verb: no agreement.','المفعول بعد الفعل: لا مطابقة.']],['Ta lettre ? Je l\'ai ___ hier.',['reçu','reçue','reçus'],1,['l\' = la lettre, before avoir.','l\' = la lettre قبل avoir.']],['On apprend une langue en la ___.',['parlant','parler','parlé'],0,['en + -ant.','en + ant.']],['Il s\'est blessé en ___ du vélo.',['faisant','faire','fait'],0,['nous faisons → en faisant.','nous faisons ← en faisant.']]],
+fill:[['Mes amies sont ___ (venir) me voir.',['venues'],['être, feminine plural.','être، مؤنث جمع.']],['J\'écoute de la musique en ___ (cuisiner).',['cuisinant'],['nous cuisinons → cuisinant.','nous cuisinons ← cuisinant.']],['Les applications que nous avons ___ (créer) marchent.',['créées'],['que = les applications (fem. plural).','que = les applications (مؤنث جمع).']]],
+speak:[['Comment est-ce que vous apprenez le mieux ?',['Use 2 gerunds.','استعملي صيغتي en + ant.'],'J\'apprends le mieux en pratiquant et en écoutant des vidéos.'],['Qu\'est-ce que vous faites en rentrant à la maison ?',['Use en rentrant.','استعملي en rentrant.'],'En rentrant à la maison, je bois un thé et je me repose.'],['Parlez des choses que vous avez faites cette semaine.',['Use les choses que j\'ai faites.','استعملي les choses que j\'ai faites.'],'Les choses que j\'ai faites cette semaine sont nombreuses : j\'ai fini un test et j\'ai commencé mes leçons.']],
+write:{en:'Write 5 sentences: 2 with the gerund (en + -ant) and 3 in the passé composé where the participle agrees (with être, or with que/la/les before avoir).',ar:'اكتبي 5 جمل: 2 بصيغة en + ant، و3 بالـ passé composé يطابق فيها اسم المفعول (مع être، أو مع que/la/les قبل avoir).',fr:'Écrivez 5 phrases : 2 avec le gérondif et 3 au passé composé avec un accord du participe (avec être, ou que/la/les avant avoir).'}},
+
+{d:10,w:2,
+title:{en:'Week 2 review, j\'aurais dû and everyday expressions',ar:'مراجعة الأسبوع الثاني وj\'aurais dû وتعابير يومية',fr:'Révision de la semaine 2, j\'aurais dû et expressions courantes'},
+learn:{
+en:['Regret or advice about the past: j\'aurais dû (I should have), tu aurais pu (you could have). Tu aurais dû me prévenir ! Je t\'aurais aidée.','Past imagined condition: si + plus-que-parfait → conditionnel passé. Si j\'avais su, je serais partie plus tôt.','Polite requests: je voudrais, pourriez-vous, j\'aimerais.','Expressions from your test: être à l\'aise (to feel comfortable), avoir du pain sur la planche (to have a lot of work), prendre avec des pincettes (to be careful with information), reporter (to postpone).','False friends: une librairie = a bookshop (to buy books), une bibliothèque = a library (to borrow).'],
+ar:['الندم أو النصيحة في الماضي: j\'aurais dû (كان عليّ أن) وtu aurais pu (كان بإمكانك). Tu aurais dû me prévenir ! Je t\'aurais aidée.','شرط متخيَّل في الماضي: si + plus-que-parfait ← conditionnel passé. Si j\'avais su, je serais partie plus tôt.','الطلب المهذب: je voudrais وpourriez-vous وj\'aimerais.','تعابير من اختبارك: être à l\'aise (يشعر بالراحة)، avoir du pain sur la planche (لديه عمل كثير)، prendre avec des pincettes (يتحفظ على المعلومة)، reporter (يؤجل).','كلمات مخادعة: une librairie = مكتبة لبيع الكتب، وune bibliothèque = مكتبة للإعارة.'],
+fr:['Regret ou conseil passé : j\'aurais dû, tu aurais pu. Tu aurais dû me prévenir ! Je t\'aurais aidée.','Condition passée imaginée : si + plus-que-parfait → conditionnel passé. Si j\'avais su, je serais partie plus tôt.','Demandes polies : je voudrais, pourriez-vous, j\'aimerais.','Expressions du test : être à l\'aise, avoir du pain sur la planche, prendre avec des pincettes, reporter.','Faux amis : une librairie (on achète des livres), une bibliothèque (on emprunte).']},
+words:[['être à l\'aise','يشعر بالراحة','to feel comfortable','Je suis à l\'aise avec l\'informatique.'],['avoir du pain sur la planche','لديه عمل كثير','to have a lot of work','Cette semaine, j\'ai du pain sur la planche.'],['reporter','يؤجل','to postpone','La réunion est reportée à lundi.'],['prendre avec des pincettes','يتحفظ، لا يصدق كليًا','to take with a pinch of salt','Il faut prendre cette rumeur avec des pincettes.'],['chuter','ينخفض بشدة','to drop sharply','Les ventes ont chuté.'],['mettre en garde','يحذّر','to warn','Le médecin m\'a mise en garde.']],
+quiz:[['Tu ___ me le dire ! Je serais venue.',['aurais dû','dois','devrais'],0,['Past regret: aurais dû.','ندم في الماضي: aurais dû.']],['Si j\'avais su, je ___ plus tôt.',['serais partie','partirais','étais partie'],0,['si + plus-que-parfait → conditionnel passé.','si + plus-que-parfait ← conditionnel passé.']],['___-vous m\'aider, s\'il vous plaît ?',['Pourriez','Pouvez','Pourrez'],0,['Most polite: pourriez.','الأكثر تهذيبًا: pourriez.']],['La réunion a été ___ à jeudi.',['reportée','rapportée','supportée'],0,['reporter = to postpone.','reporter = يؤجل.']],['Elle a beaucoup de travail : elle a du pain sur ___.',['la table','la planche','le feu'],1,['Fixed expression.','تعبير ثابت.']],['On achète des livres dans une ___.',['bibliothèque','librairie','boulangerie'],1,['librairie = bookshop.','librairie = مكتبة لبيع الكتب.']]],
+fill:[['J\'___ (devoir) réviser plus tôt.',['aurais dû'],['aurais dû = should have.','aurais dû = كان عليّ.']],['Si tu m\'avais appelée, je t\'___ (aider).',['aurais aidé','aurais aidée'],['Conditionnel passé: aurais + participle.','conditionnel passé: aurais + اسم المفعول.']]],
+speak:[['Dites une chose que vous auriez dû faire cette année.',['Use j\'aurais dû.','استعملي j\'aurais dû.'],'J\'aurais dû commencer le français plus tôt.'],['Demandez poliment à un collègue de vous envoyer un fichier.',['Use pourriez-vous.','استعملي pourriez-vous.'],'Pourriez-vous m\'envoyer le fichier du bulletin, s\'il vous plaît ?'],['Parlez de votre semaine avec avoir du pain sur la planche.',['Two sentences.','جملتان.'],'Cette semaine, j\'ai du pain sur la planche : j\'ai trois projets à finir. Mais je suis à l\'aise, je m\'organise bien.']],
+write:{en:'Write a polite message of 60 to 80 words to a colleague: ask to postpone a meeting (reporter), explain why, and use pourriez-vous and one subjunctive.',ar:'اكتبي رسالة مهذبة من 60 إلى 80 كلمة لزميل: اطلبي تأجيل اجتماع (reporter)، واشرحي السبب، واستعملي pourriez-vous وsubjonctif واحدًا.',fr:'Écrivez un message poli de 60 à 80 mots à un collègue : demandez de reporter une réunion, expliquez pourquoi, avec pourriez-vous et un subjonctif.'}}
+];
+window.LATER = [
+{w:3,t:{en:['Reported speech (il m\'a dit qu\'il viendrait)','Talking about work and your apps','Understanding spoken French: weather bulletins and news','More expressions and false friends','Review and a short talk about yourself'],ar:['الكلام المنقول (il m\'a dit qu\'il viendrait)','الحديث عن العمل وتطبيقاتك','فهم الفرنسية المنطوقة: النشرات الجوية والأخبار','تعابير أخرى وكلمات مخادعة','مراجعة وحديث قصير عن نفسك'],fr:['Le discours indirect (il m\'a dit qu\'il viendrait)','Parler du travail et de vos applis','Comprendre le français parlé : bulletins météo et infos','D\'autres expressions et faux amis','Révision et une courte présentation de vous']}},
+{w:4,t:{en:['Giving your opinion (je pense que, je ne crois pas que)','Formal emails and phone calls','Reading between the lines','Pronunciation: sounds Arabic speakers find hard (u, ou, on, an)','Final review and the test again'],ar:['إبداء الرأي (je pense que وje ne crois pas que)','الرسائل الرسمية والمكالمات','فهم المعنى الضمني','النطق: أصوات صعبة على متحدثي العربية (u وou وon وan)','مراجعة نهائية وإعادة الاختبار'],fr:['Donner son avis (je pense que, je ne crois pas que)','E-mails formels et appels','Lire entre les lignes','Prononciation : u, ou, on, an','Révision finale et nouveau test']}}
+];
+
+</script>
+<script>
+{
+const T={
+ar:{syncOk:'محفوظ في حسابك، ويظهر على الهاتف والحاسوب.',syncLocal:'محفوظ على هذا الجهاز فقط. سجّلي الدخول في المخطط ليتزامن.',syncWait:'جارٍ الاتصال بحسابك...',syncErr:'لم يتم الحفظ في الحساب ({e}). محفوظ على هذا الجهاز.',sendAll:'انسخي كل نتائجي لـ Claude',sendHint:'الصقيها في المحادثة لأعرف أخطاءك وأكيّف الدروس.',dir:'rtl',title:'برنامجي في الفرنسية',sub:'30 دقيقة يوميًا، 5 أيام في الأسبوع. تفهمين الفرنسية جيدًا، فالهدف أن تتكلمي: في كل درس جزء كلام بصوت عالٍ.',read:'الفهم',speakLv:'الكلام',speakNow:'نبدأ',done:'{n} من {t} دروس منجزة',startNext:'ابدئي الدرس التالي',strong:'نقاط قوتك',work:'نعمل عليها',about:'عنكِ',week:'الأسبوع {n}',day:'اليوم {n}',lessonDone:'منجز',open:'افتحي',later:'سأجهّز هذين الأسبوعين عندما تنهين الأسبوع الثاني.',learn:'افهمي',words:'عبارات',practice:'تمارين',speak:'تكلّمي',write:'اكتبي',mins:'{n} دقائق',check:'تحقّقي',correct:'صحيح',notYet:'ليس بعد. الصحيح:',accents:'صحيح، لكن انتبهي للعلامات (é, è, à...):',speakHint:'قولي جوابك بصوت عالٍ مرتين، ثم افتحي النموذج واستمعي إليه وكرريه.',showModel:'اعرضي النموذج',hideModel:'أخفي النموذج',listen:'استمعي',said:'قلتُه بصوت عالٍ',wordsN:'{n} كلمة',copyR:'انسخي نتيجة الدرس لأصحّحها',copied:'تم النسخ، الصقيها في المحادثة',copyFail:'لم ينجح النسخ. حددي النص أدناه وانسخيه.',markDone:'أنهيتُ هذا الدرس',unmark:'إلغاء «منجز»',nextL:'الدرس التالي',back:'كل الدروس',practiceScore:'{c} من {t} صحيحة',save:'التقدم محفوظ على هذا الجهاز فقط.',fixNote:'ملاحظة: سؤال «Nous ___ deux frères» في الاختبار كان له جوابان صحيحان، وجوابك sommes صحيح أيضًا. نتيجتك إذن 34 من 57.'},
+en:{syncOk:'Saved in your account, on your phone and PC.',syncLocal:'Saved on this device only. Sign in to the planner to sync.',syncWait:'Connecting to your account...',syncErr:'Not saved to your account ({e}). Saved on this device.',sendAll:'Copy all my results for Claude',sendHint:'Paste it in our chat so I see your mistakes and adjust the lessons.',dir:'ltr',title:'My French program',sub:'30 minutes a day, 5 days a week. You understand French well, so the goal is to speak: every lesson has a part you say out loud.',read:'Understanding',speakLv:'Speaking',speakNow:'starting',done:'{n} of {t} lessons done',startNext:'Start the next lesson',strong:'Strong points',work:'We work on',about:'About you',week:'Week {n}',day:'Day {n}',lessonDone:'Done',open:'Open',later:'I will make these two weeks when you finish week 2.',learn:'Understand',words:'Expressions',practice:'Practice',speak:'Speak',write:'Write',mins:'{n} min',check:'Check',correct:'Correct',notYet:'Not yet. The answer is:',accents:'Correct, but mind the accents (é, è, à...):',speakHint:'Say your answer out loud twice, then open the model, listen to it and repeat it.',showModel:'Show the model',hideModel:'Hide the model',listen:'Listen',said:'I said it out loud',wordsN:'{n} words',copyR:'Copy my lesson result for correction',copied:'Copied, paste it in our chat',copyFail:'Copying did not work. Select the text below and copy it.',markDone:'I finished this lesson',unmark:'Remove "done"',nextL:'Next lesson',back:'All lessons',practiceScore:'{c} of {t} correct',save:'Your progress is saved on this device only.',fixNote:'Note: the test question «Nous ___ deux frères» had two right answers, and your answer sommes was right too. So your score is 34 of 57.'},
+fr:{syncOk:'Enregistré dans votre compte, sur téléphone et PC.',syncLocal:'Enregistré sur cet appareil seulement. Connectez-vous au planner pour synchroniser.',syncWait:'Connexion à votre compte...',syncErr:'Pas enregistré dans le compte ({e}). Enregistré sur cet appareil.',sendAll:'Copier tous mes résultats pour Claude',sendHint:'Collez-le dans notre discussion pour que je voie vos erreurs et adapte les leçons.',dir:'ltr',title:'Mon programme de français',sub:'30 minutes par jour, 5 jours par semaine. Vous comprenez bien le français, l\'objectif est de parler : chaque leçon a une partie à dire à voix haute.',read:'Compréhension',speakLv:'Expression orale',speakNow:'on commence',done:'{n} leçons sur {t} terminées',startNext:'Commencer la leçon suivante',strong:'Points forts',work:'À travailler',about:'Vous',week:'Semaine {n}',day:'Jour {n}',lessonDone:'Terminé',open:'Ouvrir',later:'Je préparerai ces deux semaines quand vous aurez fini la semaine 2.',learn:'Comprendre',words:'Expressions',practice:'Exercices',speak:'Parler',write:'Écrire',mins:'{n} min',check:'Vérifier',correct:'Correct',notYet:'Pas encore. La réponse est :',accents:'Correct, mais attention aux accents (é, è, à...) :',speakHint:'Dites votre réponse à voix haute deux fois, puis ouvrez le modèle, écoutez-le et répétez-le.',showModel:'Voir le modèle',hideModel:'Cacher le modèle',listen:'Écouter',said:'Je l\'ai dit à voix haute',wordsN:'{n} mots',copyR:'Copier le résultat de la leçon pour correction',copied:'Copié, collez-le dans notre discussion',copyFail:'La copie n\'a pas marché. Sélectionnez le texte ci-dessous et copiez-le.',markDone:'J\'ai fini cette leçon',unmark:'Retirer « terminé »',nextL:'Leçon suivante',back:'Toutes les leçons',practiceScore:'{c} sur {t} justes',save:'Votre progression est enregistrée sur cet appareil seulement.',fixNote:'Note : la question « Nous ___ deux frères » du test avait deux bonnes réponses, et votre réponse sommes était juste aussi. Votre score est donc 34 sur 57.'}
+};
+const STRONG={en:['Reading for details (7 of 8)','Articles (le, du, des)','Prepositions (à, en, depuis)','Linking words (malgré, sans)'],ar:['فهم تفاصيل النصوص (7 من 8)','أدوات التعريف (le وdu وdes)','حروف الجر (à وen وdepuis)','أدوات الربط (malgré وsans)'],fr:['Repérer les détails (7 sur 8)','Les articles (le, du, des)','Les prépositions (à, en, depuis)','Les connecteurs (malgré, sans)']};
+const WORK={en:['Past tenses: passé composé and imparfait','Pronouns: lui, en, y','si sentences, the subjunctive','dont, participle agreement, en faisant','Expressions and false friends'],ar:['الأزمنة الماضية: passé composé وimparfait','الضمائر: lui وen وy','جمل si وصيغة subjonctif','dont ومطابقة اسم المفعول وen faisant','التعابير والكلمات المخادعة'],fr:['Le passé : passé composé et imparfait','Les pronoms : lui, en, y','Les phrases avec si, le subjonctif','dont, l\'accord du participe, le gérondif','Expressions et faux amis']};
+const ABOUT={en:['You understand some spoken French.','Speaking is almost new for you, so we start with short sentences said out loud.','30 minutes a day.'],ar:['تفهمين جزءًا من الفرنسية المنطوقة.','الكلام جديد تقريبًا عليك، لذلك نبدأ بجمل قصيرة تقولينها بصوت عالٍ.','30 دقيقة يوميًا.'],fr:['Vous comprenez une partie du français parlé.','Parler est presque nouveau pour vous : on commence par des phrases courtes dites à voix haute.','30 minutes par jour.']};
+const LS=window.LESSONS||[], LATER=window.LATER||[];
+const KEY='kp-learn-french';
+const app=document.getElementById('app'), headx=document.getElementById('headx');
+let S;
+const fresh=()=>({lang:'ar',done:{},a:{},w:{},upd:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>T[S.lang];
+const N=a=>S.lang==='ar'?a[1]:a[0];
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let dirty=false;const save=()=>{dirty=true;S.upd=Math.max(Date.now(),(S.upd||0)+1);store();FBpush()};
+const norm=s=>String(s).replace(/[\u2018\u2019\u02bc]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
+const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const wc=s=>(String(s).trim().match(/\S+/g)||[]).length;
+const nextDay=()=>{const n=LS.find(x=>!S.done[x.d]);return n?n.d:null};
+const route=()=>{const m=location.hash.match(/^#day-(\d+)$/);return m?+m[1]:0};
+const fillState=(f,v)=>{if(v===undefined)return null; if(f[1].some(a=>norm(a)===norm(v)))return 'ok'; if(f[1].some(a=>bare(a)===bare(v)))return 'acc'; return 'no'};
+let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^fr(-|_)FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const canSpeak=()=>{try{return 'speechSynthesis' in window&&!!voice}catch(e){return false}};
+function talk(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+function langs(){document.getElementById('langs').innerHTML=[['ar','العربية'],['en','English'],['fr','Français']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}
+
+function home(){
+  const t=L(), nd=nextDay(), n=Object.keys(S.done).filter(k=>S.done[k]).length, tot=LS.length+LATER.reduce((a,w)=>a+w.t.en.length,0);
+  headx.innerHTML=`<div class="wrap hero"><div><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><div class="lvl"><span class="big">B1</span><span class="to">&rarr;</span><span class="goal">B2</span></div><ul class="chips"><li>${esc(t.read)}: B1</li><li>${esc(t.speakLv)}: ${esc(t.speakNow)}</li></ul></div><div class="prog"><b>${esc(fmt(t.done,{n,t:tot}))}</b><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div>${nd?`<a class="btn" href="#day-${nd}">${esc(t.startNext)}: ${esc(fmt(t.day,{n:nd}))}</a>`:''}<ul class="chips"><li>${esc(t.learn)} 7</li><li>${esc(t.words)} 5</li><li>${esc(t.practice)} 8</li><li>${esc(t.speak)} 7</li><li>${esc(t.write)} 3</li></ul></div></div>`;
+  const wk=[1,2].map(w=>`<div class="card week"><h3>${esc(fmt(t.week,{n:w}))}</h3>${LS.filter(x=>x.w===w).map(x=>`<a class="day${S.done[x.d]?' done':''}${x.d===nd?' next':''}" href="#day-${x.d}"><span class="n">${esc(fmt(t.day,{n:x.d}))}</span><span>${esc(x.title[S.lang])}</span><span class="st">${S.done[x.d]?esc(t.lessonDone):esc(t.open)}</span></a>`).join('')}</div>`).join('');
+  const later=LATER.map(w=>`<div class="card week later"><h3>${esc(fmt(t.week,{n:w.w}))}</h3><ul>${w.t[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  app.innerHTML=`<div class="card"><div class="cols"><div><h3>${esc(t.strong)}</h3><ul>${STRONG[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t.work)}</h3><ul>${WORK[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t.about)}</h3><ul>${ABOUT[S.lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="fixnote">${esc(t.fixNote)}</p></div>${wk}<p class="later">${esc(t.later)}</p>${later}<div class="card"><p class="min" style="margin:0 0 10px">${esc(t.sendHint)}</p><button class="btn" id="copy">${esc(t.sendAll)}</button><div id="cmsg"></div></div>`;
+}
+
+function counts(x,A){
+  let c=0; const t=x.quiz.length+x.fill.length;
+  x.quiz.forEach((q,i)=>{if(A['q'+i]===q[2])c++});
+  x.fill.forEach((f,i)=>{const s=fillState(f,A['f'+i]); if(s==='ok'||s==='acc')c++});
+  return [c,t];
+}
+
+function lesson(d){
+  const t=L(), x=LS.find(l=>l.d===d); if(!x){location.hash='';return}
+  const A=S.a[d]||(S.a[d]={});
+  headx.innerHTML=`<div class="wrap" style="padding-top:20px;padding-bottom:26px"><a class="crumb" href="#">${esc(t.back)}</a><p class="min" style="margin:6px 0 4px">${esc(fmt(t.week,{n:x.w}))} · ${esc(fmt(t.day,{n:x.d}))}</p><h1>${esc(x.title[S.lang])}</h1></div>`;
+  const [qc,qt]=counts(x,A), sp=canSpeak();
+  const quiz=x.quiz.map((q,i)=>{const k='q'+i, v=A[k];
+    return `<div class="item"><p class="q en" dir="ltr" lang="fr">${esc(q[0])}</p><div class="opts" dir="ltr">${q[1].map((o,j)=>`<button class="opt en${v===j?(j===q[2]?' ok':' no'):''}" data-q="${k}" data-j="${j}" lang="fr">${esc(o)}</button>`).join('')}</div>${v!==undefined?`<div class="fb ${v===q[2]?'ok':'no'}">${v===q[2]?esc(t.correct)+'. ':''}${esc(N(q[3]))}</div>`:''}</div>`}).join('');
+  const fill=x.fill.map((f,i)=>{const k='f'+i, s=fillState(f,A[k]);
+    return `<div class="item"><p class="q en" dir="ltr" lang="fr">${esc(f[0])}</p><div class="inrow" dir="ltr"><input id="in-${d}-${k}" data-in="${k}" value="${esc(A['t'+k]||'')}" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer"><button class="btn small" data-chk="${k}">${esc(t.check)}</button></div>${s?`<div class="fb ${s==='no'?'no':'ok'}">${s==='ok'?esc(t.correct)+'. ':s==='acc'?esc(t.accents)+' <span dir="ltr" lang="fr">'+esc(f[1][0])+'</span>. ':esc(t.notYet)+' <span dir="ltr" lang="fr">'+esc(f[1][0])+'</span>. '}${esc(N(f[2]))}</div>`:''}</div>`}).join('');
+  const speak=x.speak.map((s,i)=>{const k='p'+i, open=A['o'+i];
+    return `<div class="item"><p class="q en" dir="ltr" lang="fr">${esc(s[0])}</p><p class="hint2">${esc(N(s[1]))}</p><div class="row2"><button class="btn small ghost" data-model="${i}">${esc(open?t.hideModel:t.showModel)}</button><label class="tick"><input type="checkbox" data-said="${k}" ${A[k]?'checked':''}> ${esc(t.said)}</label></div>${open?`<div class="say"><p class="model" dir="ltr" lang="fr">${esc(s[2])}</p>${sp?`<button class="btn small" data-talk="${i}">${esc(t.listen)}</button>`:''}</div>`:''}</div>`}).join('');
+  const W=S.w[d]||'', next=LS.find(l=>l.d===d+1);
+  app.innerHTML=`<div class="sec"><h2>${esc(t.learn)}</h2><span class="min">${esc(fmt(t.mins,{n:7}))}</span></div><div class="card"><ul class="learn">${x.learn[S.lang].map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+<div class="sec"><h2>${esc(t.words)}</h2><span class="min">${esc(fmt(t.mins,{n:5}))}</span></div><div class="words">${x.words.map((w,i)=>`<div class="word"><b class="en" dir="ltr" lang="fr">${esc(w[0])}</b><div class="tr" dir="rtl" lang="ar">${esc(w[1])}</div><div class="m en" dir="ltr">${esc(w[2])}</div><div class="ex en" dir="ltr" lang="fr">${esc(w[3])}</div>${sp?`<button class="btn small ghost" style="margin-top:8px" data-wtalk="${i}">${esc(t.listen)}</button>`:''}</div>`).join('')}</div>
+<div class="sec"><h2>${esc(t.practice)}</h2><span class="min">${esc(fmt(t.mins,{n:8}))} · <span class="score">${esc(fmt(t.practiceScore,{c:qc,t:qt}))}</span></span></div><div class="card">${quiz}${fill}</div>
+<div class="sec"><h2>${esc(t.speak)}</h2><span class="min">${esc(fmt(t.mins,{n:7}))}</span></div><div class="card"><p class="min" style="margin:0 0 12px">${esc(t.speakHint)}</p>${speak}</div>
+<div class="sec"><h2>${esc(t.write)}</h2><span class="min">${esc(fmt(t.mins,{n:3}))}</span></div><div class="card"><p class="q">${esc(x.write[S.lang])}</p><textarea id="w-${d}" data-w="${d}" dir="ltr" lang="fr" spellcheck="false" autocomplete="off" autocorrect="off">${esc(W)}</textarea><div class="count" id="wc">${esc(fmt(t.wordsN,{n:wc(W)}))}</div><button class="btn small" id="copy" data-d="${d}">${esc(t.copyR)}</button><div id="cmsg"></div></div>
+<div class="nav"><button class="btn${S.done[d]?' ghost':''}" data-done="${d}">${esc(S.done[d]?t.unmark:t.markDone)}</button>${next?`<a class="btn ghost" href="#day-${next.d}">${esc(t.nextL)}</a>`:`<a class="btn ghost" href="#">${esc(t.back)}</a>`}</div>`;
+}
+
+function resultText(d){
+  const x=LS.find(l=>l.d===d), A=S.a[d]||{}, [c,t]=counts(x,A), out=[`French program, day ${d}: ${x.title.en}${S.done[d]?' (done)':''}`,`Practice: ${c}/${t}`];
+  const wrong=[];
+  x.quiz.forEach((q,i)=>{const v=A['1q'+i]!==undefined?A['1q'+i]:A['q'+i]; if(v!==q[2]) wrong.push(`${q[0]} | chose: ${v===undefined?'-':q[1][v]} | correct: ${q[1][q[2]]}`)});
+  x.fill.forEach((f,i)=>{const v=A['1f'+i]!==undefined?A['1f'+i]:A['f'+i], s=fillState(f,v); if(s!=='ok') wrong.push(`${f[0]} | typed: ${v===undefined?'-':v} | correct: ${f[1][0]}`)});
+  if(wrong.length) out.push('Mistakes (first try):',...wrong);
+  out.push(`Said out loud: ${x.speak.filter((s,i)=>A['p'+i]).length}/${x.speak.length}`,'',`Writing task: ${x.write.en}`,(S.w[d]||'').trim()||'-');
+  return out.join('\n');
+}
+
+/* Sync: same Firebase project as the planner, own place users/{uid}/learn/french, never touches the planner's data. */
+const FB_CONFIG={apiKey:"AIzaSyAh_kSPArphy4xFvKh98ZxEJcKVDqDUssc",authDomain:"kerima-planner.firebaseapp.com",projectId:"kerima-planner",storageBucket:"kerima-planner.firebasestorage.app",messagingSenderId:"215878617425",appId:"1:215878617425:web:202a27ee5c49d14684eb70"};
+const FBV='10.14.1';const FB={st:'local',err:'',user:null,F:null,db:null,ref:null,t:null};
+function syncLine(){const el=document.getElementById('sync');if(!el)return;const t=L();el.textContent=FB.st==='ok'?t.syncOk:FB.st==='wait'?t.syncWait:FB.st==='err'?fmt(t.syncErr,{e:FB.err}):t.syncLocal}
+const payload=()=>({done:S.done,a:S.a,w:S.w,upd:S.upd});
+function FBpush(){if(!FB.user||!FB.ref)return;clearTimeout(FB.t);FB.t=setTimeout(async()=>{try{await FB.F.setDoc(FB.ref,payload());FB.st='ok';dirty=false}catch(e){FB.st='err';FB.err=e.code||'error'}syncLine()},1200)}
+function applyRemote(r){if(!r||!(r.upd>(S.upd||0)))return false;S.done=r.done||{};S.a=r.a||{};S.w=r.w||{};S.upd=r.upd;store();return true}
+async function FBstart(){
+  if(location.protocol!=='https:'||!/github\.io$/.test(location.hostname)){syncLine();return}
+  FB.st='wait';syncLine();
+  try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';
+    const [AP,A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+    const app=AP.getApps().length?AP.getApp():AP.initializeApp(FB_CONFIG);FB.F=F;FB.db=F.getFirestore(app);
+    A.onAuthStateChanged(A.getAuth(app),async u=>{FB.user=u||null;
+      if(!u){FB.st='local';syncLine();return}
+      FB.ref=F.doc(FB.db,'users',u.uid,'learn','french');
+      try{const snap=await F.getDoc(FB.ref);const r=snap.exists()?snap.data():null;
+        if(applyRemote(r))render();else if(S.upd)await F.setDoc(FB.ref,payload());
+        FB.st='ok';syncLine();
+        F.onSnapshot(FB.ref,sn=>{const r=sn.data();const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;if(applyRemote(r)){const y=scrollY;render();scrollTo(0,y)}});
+      }catch(e){FB.st='err';FB.err=e.code||'error';syncLine()}
+    });
+  }catch(e){FB.st='err';FB.err='offline';syncLine()}
+}
+function render(){
+  const t=L();
+  document.documentElement.lang=S.lang; document.documentElement.dir=t.dir;
+  document.title=t.title; document.getElementById('brand').textContent=t.title;
+  langs();
+  const d=route(); d?lesson(d):home();
+  store(); syncLine();
+}
+const keep=f=>{save();const y=scrollY;f();scrollTo(0,y)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const d=route(), x=LS.find(l=>l.d===d);
+  if(b.dataset.lang){S.lang=b.dataset.lang; keep(render); return}
+  if(b.dataset.q){const A=S.a[d],k=b.dataset.q;if(A['1'+k]===undefined)A['1'+k]=+b.dataset.j;A[k]=+b.dataset.j; keep(render); return}
+  if(b.dataset.chk){const A=S.a[d],k=b.dataset.chk;A[k]=A['t'+k]||'';if(A['1'+k]===undefined)A['1'+k]=A[k]; keep(render); return}
+  if(b.dataset.model!==undefined){const k='o'+b.dataset.model; S.a[d][k]=!S.a[d][k]; keep(render); return}
+  if(b.dataset.talk!==undefined){talk(x.speak[+b.dataset.talk][2]); return}
+  if(b.dataset.wtalk!==undefined){const w=x.words[+b.dataset.wtalk]; talk(w[0]+'. '+w[3]); return}
+  if(b.dataset.done){const n=+b.dataset.done; S.done[n]=!S.done[n]; if(S.done[n]){save();location.hash='#';} else keep(render); return}
+  if(b.id==='copy'){
+    const txt=d?resultText(d):LS.filter(l=>S.done[l.d]||S.a[l.d]).map(l=>resultText(l.d)).join('\n\n----\n\n')||'No lessons started yet.', m=document.getElementById('cmsg');
+    const fail=()=>{m.innerHTML=`<p class="min" style="margin-top:12px">${esc(L().copyFail)}</p><textarea id="fallback" dir="ltr" readonly></textarea>`;const f=document.getElementById('fallback');f.value=txt;f.focus();f.select()};
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent=L().copied;m.innerHTML=''},fail)}catch(err){fail()}
+  }
+});
+document.addEventListener('change',e=>{const el=e.target; if(el.dataset&&el.dataset.said){S.a[route()][el.dataset.said]=el.checked; save()}});
+document.addEventListener('input',e=>{
+  const el=e.target, d=route();
+  if(el.dataset.in){S.a[d]['t'+el.dataset.in]=el.value; save()}
+  if(el.dataset.w){S.w[d]=el.value; document.getElementById('wc').textContent=fmt(L().wordsN,{n:wc(el.value)}); save()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in){const b=e.target.parentElement.querySelector('[data-chk]');b&&b.click()}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+function start(h){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  S=Object.assign(fresh(),saved||{},h&&h.done?h:{});
+  ['done','a','w'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+  render(); FBstart();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
