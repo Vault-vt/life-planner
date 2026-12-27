@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading book · Kerima Planner</title>
+<meta name="claude:search" content="A reading book of everyday conversations shown in English and French side by side, with a button to hide one language and tap to reveal it, and listen buttons that read each line aloud. A second part lists the small everyday words (question words, pronouns, linking words, time, verbs) and a third the words the two languages share, patterns that turn a French word into an English one, and false friends. Light teal and blue look with labels in Arabic, English or French. Also called a bilingual reader or parallel text.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--field:#dcefeb;--soft:#eef7f5;--ink:#14302b;--mute:#4e6863;--line:#c9e0db;--teal:#2f8f80;--fr:#3d5a99;--frsoft:#eef2fa;--accent:#e4566b;--warn:#fdf1e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+html[lang=ar] body{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.2;margin:0 0 8px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .ui{font-family:"Noto Naskh Arabic",serif;line-height:1.5}
+h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}h3{font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header{background:var(--field)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--teal)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{padding:18px 16px 26px}
+.hero p{color:var(--mute);margin:0}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:18px 0 16px;flex-wrap:wrap}
+.tabs button{border:0;background:none;font:inherit;font-weight:600;padding:10px 6px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar .lbl{color:var(--mute);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);text-align:start}
+.chips button[aria-pressed=true]{background:var(--soft);border-color:var(--teal);color:var(--teal);font-weight:600}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.dhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.dhead .t{direction:ltr;text-align:left}
+.dhead .t .fr{color:var(--fr);font-weight:500}
+.topic{color:var(--mute);font-size:14px}
+.btn{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn.main{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.frb{color:var(--fr)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cols{direction:ltr;text-align:left}
+.colhead,.row{display:grid;grid-template-columns:76px 1fr 1fr;gap:12px}
+.colhead{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:0 0 6px}
+.row{padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.who{font-size:13px;font-weight:600;color:var(--mute);padding-top:3px}
+.cell{border-radius:10px;padding:6px 10px;cursor:pointer;position:relative}
+.cell.en{background:var(--soft)}
+.cell.fr{background:var(--frsoft);color:#1f2f55}
+.cell .say{display:block;margin-top:4px;font-size:13px;color:var(--mute);border:0;background:none;padding:0;cursor:pointer;font-family:Inter,sans-serif}
+.cell.hid .txt{filter:blur(6px);user-select:none}
+.cell.hid::after{content:attr(data-tap);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);font-weight:600}
+html[lang=ar] .cell.hid::after{font-family:"Noto Naskh Arabic",serif}
+@media(max-width:640px){
+ .colhead{display:none}
+ .row{grid-template-columns:1fr;gap:6px}
+}
+.box{background:#fafcfb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.box h3{margin-bottom:6px}
+.ph{direction:ltr;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.ph div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.ph .f{color:var(--fr)}
+.note{background:var(--warn);border-color:#f0d9c2}
+.note p{margin:0}
+.rule{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.rule .pat{direction:ltr;display:inline-flex;gap:10px;align-items:center;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700;font-size:20px;margin-bottom:4px}
+.rule .pat .f{color:var(--fr)}.rule .pat .e{color:var(--teal)}
+.rule p{margin:0 0 10px;color:var(--mute)}
+.wl{direction:ltr;text-align:left;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.w{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+.w .pair{line-height:1.3}.w .pair .f{color:var(--fr)}.w .pair .e{color:var(--teal);font-weight:600}
+.w .s{display:flex;gap:4px}
+.w .s button{min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font:12px Inter,sans-serif;cursor:pointer}
+.same{direction:ltr;display:flex;flex-wrap:wrap;gap:8px}
+.same button{min-height:38px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.ff{display:grid;gap:8px}
+.ff .it{border:1px solid #f0d9c2;background:var(--warn);border-radius:12px;padding:10px 12px}
+.ff .it .lat b{color:var(--fr);font-size:18px}
+.ff .mean{margin:2px 0}.ff .sm{color:var(--mute);font-size:14px}
+.ff .x{color:var(--accent);font-weight:600}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+[hidden]{display:none!important}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stats span{background:#fff;border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);border:1px solid var(--line)}
+.stats b{color:var(--teal)}
+.chips button{font-size:14px;min-height:38px;padding:5px 12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.search{width:100%;max-width:420px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;font-size:16px;margin-bottom:14px;direction:ltr}
+.search:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sw{direction:ltr;text-align:left;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.sw .it{border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.sw .e{color:var(--teal);font-weight:600}.sw .f{color:var(--fr);font-weight:600}
+.sw .ex{font-size:13px;color:var(--mute);margin-top:2px;line-height:1.4}.sw .ex i{font-style:normal;color:#4a5f8f}
+.sw .s{display:flex;gap:4px;flex:none}
+.sw .s button,.w .s button{min-height:34px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font:12px Inter,sans-serif;cursor:pointer}
+.grp{margin:0 0 22px}
+.grp h2{margin-bottom:4px}
+.empty{color:var(--mute)}
+
+.cols,.dhead .t,.dhead .t h2,.chips button,.ph,.wl,.same,.ff .lat,.rule .pat,.sw{font-family:Inter,system-ui,sans-serif!important;direction:ltr}
+.dhead .t h2{font-family:"Plus Jakarta Sans",Inter,sans-serif!important}
+.chips button{unicode-bidi:isolate}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="brand" href="../#study" id="toPlanner" style="text-decoration:none">Kerima Planner</a><span class="brand ui" data-t="brand" style="color:var(--ink)"></span></span>
+  <div class="pills" id="langs"></div>
+ </div>
+ <div class="wrap hero">
+  <h1 class="ui" data-t="title"></h1>
+  <p class="ui" data-t="sub"></p>
+  <div class="stats ui" id="stats"></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="tabs" role="tablist">
+  <button role="tab" data-tab="talk" aria-selected="true" class="ui" data-t="tabTalk"></button>
+  <button role="tab" data-tab="small" aria-selected="false" class="ui" data-t="tabSmall"></button>
+  <button role="tab" data-tab="words" aria-selected="false" class="ui" data-t="tabWords"></button>
+ </div>
+
+ <section id="talk">
+  <div class="chips" id="dlist"></div>
+  <div class="bar">
+   <span class="lbl ui" data-t="show"></span>
+   <div class="pills" id="view"></div>
+  </div>
+  <p class="hint ui" id="viewhint"></p>
+  <div id="dialogue"></div>
+ </section>
+
+ <section id="small" hidden>
+  <p class="hint ui" data-t="smallIntro"></p>
+  <input class="search" id="q-small" type="search" autocomplete="off">
+  <div class="chips" id="glist"></div>
+  <div id="groups"></div>
+ </section>
+
+ <section id="words" hidden>
+  <p class="hint ui" data-t="wordsIntro"></p>
+  <input class="search" id="q-words" type="search" autocomplete="off">
+  <div class="card">
+   <h2 class="ui" data-t="sameTitle"></h2>
+   <p class="hint ui" data-t="sameSay"></p>
+   <div class="same" id="same"></div>
+  </div>
+  <h2 class="ui" data-t="rulesTitle" style="margin:22px 0 12px"></h2>
+  <div class="chips" id="rlist"></div>
+  <div id="rules"></div>
+  <div class="card">
+   <h2 class="ui" data-t="ffTitle"></h2>
+   <p class="hint ui" data-t="ffSay"></p>
+   <div class="ff" id="ff"></div>
+  </div>
+ </section>
+</main>
+<script>
+const DIALOGUES = [
+{
+ id:"neighbour",
+ title:{en:"Meeting a new neighbour",fr:"Rencontrer une nouvelle voisine"},
+ topic:{en:"Greetings and small talk",fr:"Salutations et petite conversation",ar:"التحية والكلام الخفيف"},
+ who:{A:"Sara",B:"Lina"},
+ lines:[
+ ["A","Hi! You must be the new neighbour. I'm Sara, I live next door.","Salut ! Tu dois être la nouvelle voisine. Moi, c'est Sara, j'habite juste à côté."],
+ ["B","Oh, hi! Nice to meet you. I'm Lina. We moved in on Saturday.","Ah, salut ! Enchantée. Moi, c'est Lina. On a emménagé samedi."],
+ ["A","Welcome to the building! Are you settling in OK?","Bienvenue dans l'immeuble ! Alors, tu t'installes bien ?"],
+ ["B","Slowly. There are still boxes everywhere, but we're getting there.","Petit à petit. Il y a encore des cartons partout, mais ça avance."],
+ ["A","If you need anything, just knock on my door.","Si tu as besoin de quoi que ce soit, tu n'as qu'à frapper chez moi."],
+ ["B","That's really kind of you. Oh, by the way, do you know a good bakery around here?","C'est vraiment gentil. Ah, au fait, tu connais une bonne boulangerie dans le coin ?"],
+ ["A","Yes, there's one at the end of the street. Their bread is amazing, but go early, it sells out fast.","Oui, il y en a une au bout de la rue. Leur pain est super bon, mais vas-y tôt, il part vite."],
+ ["B","Great, thanks for the tip! See you around.","Super, merci pour le conseil ! À bientôt."],
+ ["A","See you!","À plus !"]
+ ],
+ phrases:[
+ ["You must be…","Tu dois être…"],
+ ["I live next door.","J'habite juste à côté."],
+ ["We're getting there.","Ça avance."],
+ ["By the way, …","Au fait, …"],
+ ["It sells out fast.","Ça part vite."],
+ ["See you around.","À bientôt."]
+ ],
+ note:{
+  en:"\"Moi, c'est Sara\" is how French speakers really introduce themselves in daily life. \"Je m'appelle Sara\" is correct but sounds more formal. In speech, \"on\" (on a emménagé) is used much more than \"nous\".",
+  fr:"« Moi, c'est Sara » est la façon la plus courante de se présenter à l'oral. « Je m'appelle Sara » est correct mais plus formel. À l'oral, on dit « on » (on a emménagé) bien plus que « nous ».",
+  ar:"«Moi, c'est Sara» هي الطريقة اليومية للتعريف بالنفس، و«Je m'appelle» أكثر رسمية. وفي الكلام يقولون «on» بدل «nous» غالبا."
+ }
+},
+{
+ id:"market",
+ title:{en:"At the market",fr:"Au marché"},
+ topic:{en:"Shopping and prices",fr:"Faire les courses et les prix",ar:"التسوق والأسعار"},
+ who:{A:{en:"Customer",fr:"Cliente",ar:"الزبونة"},B:{en:"Seller",fr:"Vendeur",ar:"البائع"}},
+ lines:[
+ ["A","Good morning! How much are the tomatoes?","Bonjour ! Elles sont à combien, les tomates ?"],
+ ["B","Fifty ouguiyas a kilo. They're really fresh, they came in this morning.","Cinquante ouguiyas le kilo. Elles sont bien fraîches, elles sont arrivées ce matin."],
+ ["A","OK, I'll take two kilos, please. And do you have any mint?","D'accord, je vais en prendre deux kilos, s'il vous plaît. Et vous avez de la menthe ?"],
+ ["B","Of course. How many bunches would you like?","Bien sûr. Vous en voulez combien de bottes ?"],
+ ["A","Three, please. Could I have a bag as well?","Trois, s'il vous plaît. Je pourrais avoir un sac aussi ?"],
+ ["B","Here you go. That comes to a hundred and thirty.","Voilà. Ça fait cent trente en tout."],
+ ["A","Could you do a hundred and twenty? I come here every week.","Vous pouvez me le faire à cent vingt ? Je viens ici toutes les semaines."],
+ ["B","All right, just for you. Have a nice day!","Bon, d'accord, c'est bien parce que c'est vous. Bonne journée !"],
+ ["A","Thanks, you too!","Merci, vous aussi !"]
+ ],
+ phrases:[
+ ["How much are…?","Ils sont à combien, les… ?"],
+ ["I'll take two kilos.","Je vais en prendre deux kilos."],
+ ["Could I have a bag?","Je pourrais avoir un sac ?"],
+ ["That comes to…","Ça fait… en tout."],
+ ["Could you do… ?","Vous pouvez me le faire à… ?"],
+ ["Have a nice day!","Bonne journée !"]
+ ],
+ note:{
+  en:"With a seller you don't know, French uses \"vous\", not \"tu\". \"En\" replaces the thing already named: \"je vais en prendre deux kilos\" = I'll take two kilos (of them). English has no word for \"en\", so it is easy to forget.",
+  fr:"Avec un vendeur qu'on ne connaît pas, on dit « vous », pas « tu ». « En » remplace la chose déjà nommée : « je vais en prendre deux kilos ». L'anglais n'a pas de mot pour « en ».",
+  ar:"مع بائع لا تعرفينه يقال «vous» وليس «tu». وكلمة «en» تعوض الشيء المذكور: «je vais en prendre deux kilos»، والإنجليزية ليس فيها مقابل لها."
+ }
+},
+{
+ id:"plans",
+ title:{en:"Making plans on the phone",fr:"Faire des projets au téléphone"},
+ topic:{en:"Phone calls and plans",fr:"Appels et projets",ar:"المكالمات والمواعيد"},
+ who:{A:"Sara",B:"Lina"},
+ lines:[
+ ["A","Hey, it's me. Am I disturbing you?","Allô, c'est moi. Je ne te dérange pas ?"],
+ ["B","No, not at all. What's up?","Non, pas du tout. Qu'est-ce qu'il y a ?"],
+ ["A","I was wondering if you're free on Thursday evening.","Je me demandais si tu étais libre jeudi soir."],
+ ["B","Thursday… I think so. Why?","Jeudi… je crois que oui. Pourquoi ?"],
+ ["A","There's a new café near the beach. Do you feel like going?","Il y a un nouveau café près de la plage. Ça te dit d'y aller ?"],
+ ["B","Sounds good! What time?","Bonne idée ! À quelle heure ?"],
+ ["A","How about seven? We can watch the sunset.","Vers sept heures, ça te va ? On pourra regarder le coucher du soleil."],
+ ["B","Perfect. Can you pick me up? My car's at the garage.","Parfait. Tu peux passer me prendre ? Ma voiture est au garage."],
+ ["A","No problem. I'll text you when I'm outside.","Pas de souci. Je t'envoie un message quand je suis devant chez toi."],
+ ["B","Great. See you Thursday!","Super. À jeudi !"]
+ ],
+ phrases:[
+ ["Am I disturbing you?","Je ne te dérange pas ?"],
+ ["What's up?","Qu'est-ce qu'il y a ?"],
+ ["Do you feel like going?","Ça te dit d'y aller ?"],
+ ["How about seven?","Vers sept heures, ça te va ?"],
+ ["Can you pick me up?","Tu peux passer me prendre ?"],
+ ["See you Thursday!","À jeudi !"]
+ ],
+ note:{
+  en:"\"Ça te dit ?\" is the everyday way to say \"do you feel like it?\". In English, \"I was wondering if…\" makes a question softer and more polite; French does the same with \"Je me demandais si…\". After it, French moves the verb into the past (tu étais), while English can keep the present.",
+  fr:"« Ça te dit ? » est la façon courante de proposer quelque chose. « Je me demandais si… » rend la question plus polie, comme « I was wondering if… » en anglais. En français, le verbe passe ensuite à l'imparfait (tu étais) ; l'anglais peut garder le présent.",
+  ar:"«Ça te dit ?» هي الطريقة اليومية لاقتراح شيء. و«Je me demandais si…» مثل «I was wondering if…» تجعل السؤال ألطف، وبعدها يأتي الفعل الفرنسي في الماضي (tu étais) بينما تبقي الإنجليزية الحاضر."
+ }
+}
+];
+
+</script>
+<script>
+function D(id,t,tp,who,lines,phrases,note){DIALOGUES.push({id,title:{en:t[0],fr:t[1]},topic:{en:tp[0],fr:tp[1],ar:tp[2]},who,lines,phrases,note:note?{en:note[0],fr:note[1],ar:note[2]}:null});}
+const ME={en:"Me",fr:"Moi",ar:"أنا"};
+function R(en,fr,ar){return{en,fr,ar}}
+
+D("cafe",["Ordering at a café","Commander au café"],["Café","Au café","في المقهى"],
+{A:R("Waiter","Serveur","النادل"),B:ME},[
+["A","Hello! What can I get you?","Bonjour ! Qu'est-ce que je vous sers ?"],
+["B","Hi. I'd like a mint tea, please.","Bonjour. Je voudrais un thé à la menthe, s'il vous plaît."],
+["A","Sure. Would you like anything to eat with that?","Bien sûr. Vous voulez quelque chose à manger avec ?"],
+["B","What do you have?","Qu'est-ce que vous avez ?"],
+["A","We have croissants, cakes and sandwiches.","On a des croissants, des gâteaux et des sandwichs."],
+["B","I'll have a croissant, then. Is the Wi-Fi free?","Alors je vais prendre un croissant. Le wifi est gratuit ?"],
+["A","Yes, the password is on the receipt.","Oui, le mot de passe est sur le ticket."],
+["B","Perfect. Can I pay by card?","Parfait. Je peux payer par carte ?"],
+["A","Of course. That's three euros fifty.","Bien sûr. Ça fait trois euros cinquante."],
+["B","Here you are. Thank you!","Tenez. Merci !"]
+],[["What can I get you?","Qu'est-ce que je vous sers ?"],["I'd like…","Je voudrais…"],["I'll have…","Je vais prendre…"],["Can I pay by card?","Je peux payer par carte ?"],["Here you are.","Tenez. / Voilà."]],
+["\"I'd like\" (I would like) is the polite way to order. In French, \"je voudrais\" does the same job. \"Je veux\" (I want) sounds rude in a shop.","« Je voudrais » est la façon polie de commander. « Je veux » paraît impoli dans un magasin.","«Je voudrais» و«I'd like» للطلب بأدب. أما «Je veux» فتبدو غير مهذبة في المحل."]);
+
+D("restaurant",["Dinner at a restaurant","Dîner au restaurant"],["Restaurant","Au restaurant","في المطعم"],
+{A:R("Waitress","Serveuse","النادلة"),B:ME},[
+["A","Good evening. Do you have a reservation?","Bonsoir. Vous avez réservé ?"],
+["B","Yes, a table for two under the name Kerima.","Oui, une table pour deux au nom de Kerima."],
+["A","This way, please. Here's the menu.","Par ici, s'il vous plaît. Voici la carte."],
+["B","Thank you. What do you recommend?","Merci. Qu'est-ce que vous nous conseillez ?"],
+["A","The grilled fish is very good today.","Le poisson grillé est très bon aujourd'hui."],
+["B","Is it spicy?","C'est épicé ?"],
+["A","No, not at all. It comes with rice and salad.","Non, pas du tout. Il est servi avec du riz et de la salade."],
+["B","Great, two grilled fish, please, and a bottle of water.","Super, deux poissons grillés, s'il vous plaît, et une bouteille d'eau."],
+["A","Anything else?","Ce sera tout ?"],
+["B","That's all for now, thanks.","Ce sera tout pour l'instant, merci."],
+["B","Excuse me, could we have the bill, please?","Excusez-moi, on pourrait avoir l'addition, s'il vous plaît ?"]
+],[["Do you have a reservation?","Vous avez réservé ?"],["A table for two.","Une table pour deux."],["What do you recommend?","Qu'est-ce que vous conseillez ?"],["Is it spicy?","C'est épicé ?"],["That's all for now.","Ce sera tout pour l'instant."],["The bill, please.","L'addition, s'il vous plaît."]],
+["In a French restaurant, \"la carte\" is the menu. \"Le menu\" usually means a fixed meal at one price. In British English the bill is \"the bill\"; Americans say \"the check\".","Au restaurant, « la carte » est la liste des plats ; « le menu » est souvent un repas à prix fixe.","في المطعم «la carte» هي قائمة الأطباق، و«le menu» غالبا وجبة بسعر ثابت."]);
+
+D("doctor",["At the doctor's","Chez le médecin"],["Health","La santé","الصحة"],
+{A:R("Doctor","Médecin","الطبيبة"),B:ME},[
+["A","Hello, come in and sit down. What's the problem?","Bonjour, entrez et asseyez-vous. Qu'est-ce qui ne va pas ?"],
+["B","I've had a headache and a sore throat since yesterday.","J'ai mal à la tête et à la gorge depuis hier."],
+["A","Do you have a fever?","Vous avez de la fièvre ?"],
+["B","I think so. I felt very hot last night.","Je crois. J'avais très chaud cette nuit."],
+["A","Let me check. Open your mouth, please… It's a little red.","Je vais regarder. Ouvrez la bouche, s'il vous plaît… C'est un peu rouge."],
+["B","Is it serious?","C'est grave ?"],
+["A","No, don't worry. It's just a cold. Drink a lot of water and rest.","Non, ne vous inquiétez pas. C'est juste un rhume. Buvez beaucoup d'eau et reposez-vous."],
+["A","I'll give you something for the pain. Take one tablet three times a day.","Je vous donne quelque chose contre la douleur. Prenez un comprimé trois fois par jour."],
+["B","Before or after meals?","Avant ou après les repas ?"],
+["A","After meals. If you're not better in three days, come back.","Après les repas. Si ça ne va pas mieux dans trois jours, revenez me voir."]
+],[["What's the problem?","Qu'est-ce qui ne va pas ?"],["I have a headache.","J'ai mal à la tête."],["Since yesterday.","Depuis hier."],["Is it serious?","C'est grave ?"],["Don't worry.","Ne vous inquiétez pas."],["Three times a day.","Trois fois par jour."]],
+["English says \"I have a headache\". French says \"j'ai mal à…\" + the body part: j'ai mal au ventre (stomach), j'ai mal au dos (back). \"Since\" + a moment = depuis: depuis hier, depuis lundi.","Pour la douleur, on dit « j'ai mal à » + la partie du corps : au ventre, au dos, à la tête.","للألم يقال «j'ai mal à» ثم مكان الألم: au ventre (البطن)، au dos (الظهر)."]);
+
+D("pharmacy",["At the pharmacy","À la pharmacie"],["Health","La santé","الصحة"],
+{A:R("Pharmacist","Pharmacien","الصيدلي"),B:ME},[
+["A","Hello, how can I help you?","Bonjour, je peux vous aider ?"],
+["B","Hello. Do you have something for a cough?","Bonjour. Vous avez quelque chose contre la toux ?"],
+["A","Is it a dry cough?","C'est une toux sèche ?"],
+["B","Yes, and it's worse at night.","Oui, et c'est pire la nuit."],
+["A","This syrup works well. Two spoons in the evening.","Ce sirop marche bien. Deux cuillères le soir."],
+["B","Does it make you sleepy?","Est-ce que ça fait dormir ?"],
+["A","A little, so don't drive after you take it.","Un peu, donc ne conduisez pas après l'avoir pris."],
+["B","OK. And I need this prescription too.","D'accord. Et j'ai aussi besoin de cette ordonnance."],
+["A","No problem, I'll get it for you. One moment.","Pas de problème, je vous la prépare. Un instant."]
+],[["How can I help you?","Je peux vous aider ?"],["Something for a cough","Quelque chose contre la toux"],["It's worse at night.","C'est pire la nuit."],["It works well.","Ça marche bien."],["One moment.","Un instant."]],
+["\"For\" a pain or illness is \"contre\" in French (against): quelque chose contre la fièvre. \"Ça marche\" (it works) is used for medicine, machines and plans.","Pour un médicament, on dit « contre » : quelque chose contre la fièvre. « Ça marche » veut dire « ça fonctionne ».","مع الدواء يقال «contre» (ضد): contre la fièvre. و«ça marche» تعني ينفع أو يعمل."]);
+
+D("taxi",["Taking a taxi","Prendre un taxi"],["Getting around","Se déplacer","التنقل"],
+{A:ME,B:R("Driver","Chauffeur","السائق")},[
+["A","Hi. Are you free?","Bonjour. Vous êtes libre ?"],
+["B","Yes. Where are you going?","Oui. Vous allez où ?"],
+["A","To the central hospital, please. How much will it be?","À l'hôpital central, s'il vous plaît. Ça va coûter combien ?"],
+["B","About two hundred. There's a lot of traffic at this time.","Environ deux cents. Il y a beaucoup de circulation à cette heure-ci."],
+["A","OK. I'm a bit late, can we take the fastest way?","D'accord. Je suis un peu en retard, on peut prendre le chemin le plus rapide ?"],
+["B","Sure, I'll go by the coast road.","Bien sûr, je vais passer par la route de la plage."],
+["A","Could you turn on the air conditioning, please?","Vous pouvez mettre la climatisation, s'il vous plaît ?"],
+["B","Of course… Here we are.","Bien sûr… Voilà, on est arrivés."],
+["A","Can you stop here, just in front of the entrance?","Vous pouvez vous arrêter ici, juste devant l'entrée ?"],
+["A","Here you go. Keep the change.","Tenez. Gardez la monnaie."]
+],[["Where are you going?","Vous allez où ?"],["How much will it be?","Ça va coûter combien ?"],["I'm a bit late.","Je suis un peu en retard."],["Here we are.","On est arrivés."],["Keep the change.","Gardez la monnaie."]],
+["In spoken French, the question word often goes at the end: \"Vous allez où ?\" instead of \"Où allez-vous ?\". Both are correct; the first is what you hear every day.","À l'oral, le mot interrogatif va souvent à la fin : « Vous allez où ? ».","في الكلام اليومي تأتي أداة السؤال غالبا في آخر الجملة: «Vous allez où ?»."]);
+
+D("directions",["Asking for directions","Demander son chemin"],["Getting around","Se déplacer","التنقل"],
+{A:ME,B:R("Man","Un monsieur","رجل")},[
+["A","Excuse me, sorry to bother you. Is there a post office near here?","Excusez-moi, désolée de vous déranger. Il y a une poste près d'ici ?"],
+["B","Yes, it's not far. Go straight on and take the second street on the left.","Oui, ce n'est pas loin. Allez tout droit et prenez la deuxième rue à gauche."],
+["A","The second on the left. And then?","La deuxième à gauche. Et après ?"],
+["B","Then walk past the mosque. The post office is opposite the bank.","Ensuite, passez devant la mosquée. La poste est en face de la banque."],
+["A","Is it far on foot?","C'est loin à pied ?"],
+["B","No, about five minutes.","Non, à peu près cinq minutes."],
+["A","Thank you very much!","Merci beaucoup !"],
+["B","You're welcome. Have a nice day!","De rien. Bonne journée !"]
+],[["Sorry to bother you.","Désolée de vous déranger."],["Is there… near here?","Il y a… près d'ici ?"],["Go straight on.","Allez tout droit."],["On the left / on the right","À gauche / à droite"],["Opposite","En face de"],["On foot","À pied"]],
+["\"Il y a\" means both \"there is\" and \"there are\". In speech people often say \"y a\": \"Y a une poste ici ?\".","« Il y a » sert pour le singulier et le pluriel. À l'oral on entend souvent « y a ».","«Il y a» تعني «يوجد» للمفرد والجمع، وفي الكلام يقولون «y a»."]);
+
+D("morning",["A morning at home","Un matin à la maison"],["Home","À la maison","في البيت"],
+{A:R("Mom","Maman","أمي"),B:ME},[
+["A","Wake up, it's already half past seven!","Réveille-toi, il est déjà sept heures et demie !"],
+["B","Five more minutes, please…","Encore cinq minutes, s'il te plaît…"],
+["A","No, you'll be late again. Breakfast is ready.","Non, tu vas encore être en retard. Le petit-déjeuner est prêt."],
+["B","OK, I'm getting up. Have you seen my phone charger?","D'accord, je me lève. Tu as vu mon chargeur ?"],
+["A","It's on the kitchen table, where you left it.","Il est sur la table de la cuisine, là où tu l'as laissé."],
+["B","Thanks. Is there any hot water left for tea?","Merci. Il reste de l'eau chaude pour le thé ?"],
+["A","Yes, I've just made some. Don't forget your keys.","Oui, je viens d'en faire. N'oublie pas tes clés."],
+["B","I won't. I'll be back around six.","Promis. Je rentre vers six heures."],
+["A","Take care, and call me if you're late.","Fais attention à toi, et appelle-moi si tu es en retard."]
+],[["Wake up!","Réveille-toi !"],["Five more minutes.","Encore cinq minutes."],["I'm getting up.","Je me lève."],["I've just made some.","Je viens d'en faire."],["Don't forget…","N'oublie pas…"],["Take care.","Fais attention à toi."]],
+["\"I have just done\" = \"je viens de faire\" (venir de + verb). It is very common: je viens d'arriver = I've just arrived.","« Venir de » + verbe = une action qui vient de se passer : je viens d'arriver.","«venir de» + فعل = شيء حدث للتو: je viens d'arriver (وصلت للتو)."]);
+
+D("cooking",["Cooking together","Cuisiner ensemble"],["Home","À la maison","في البيت"],
+{A:"Lina",B:"Sara"},[
+["A","What are we making tonight?","Qu'est-ce qu'on fait ce soir ?"],
+["B","Couscous with vegetables. Can you help me cut the onions?","Un couscous aux légumes. Tu peux m'aider à couper les oignons ?"],
+["A","Sure. How do you want them, big or small?","Bien sûr. Tu les veux comment, gros ou petits ?"],
+["B","Small, please. Then put them in the pot with a little oil.","Petits, s'il te plaît. Ensuite mets-les dans la marmite avec un peu d'huile."],
+["A","My eyes are crying already!","J'ai déjà les yeux qui pleurent !"],
+["B","Ha, that always happens. Can you pass me the salt?","Ha, ça arrive toujours. Tu peux me passer le sel ?"],
+["A","Here. Does it need more spices?","Tiens. Il faut plus d'épices ?"],
+["B","Taste it and tell me.","Goûte et dis-moi."],
+["A","Mmm, it's delicious. Maybe a little more pepper.","Mmm, c'est délicieux. Peut-être un peu plus de poivre."],
+["B","OK. It'll be ready in twenty minutes.","D'accord. Ce sera prêt dans vingt minutes."]
+],[["What are we making?","Qu'est-ce qu'on fait ?"],["Can you help me…?","Tu peux m'aider à… ?"],["Can you pass me the salt?","Tu peux me passer le sel ?"],["Taste it.","Goûte."],["A little more","Un peu plus de"],["In twenty minutes","Dans vingt minutes"]],
+["\"Dans\" + time = in (the future): dans vingt minutes = twenty minutes from now. \"En\" + time = how long it takes: en vingt minutes.","« Dans vingt minutes » = à partir de maintenant ; « en vingt minutes » = la durée.","«dans vingt minutes» بعد عشرين دقيقة، و«en vingt minutes» خلال عشرين دقيقة."]);
+
+D("family",["Visiting family","Rendre visite à la famille"],["Family","La famille","العائلة"],
+{A:R("Aunt","Tante","الخالة"),B:ME},[
+["A","Come in, come in! It's been so long!","Entre, entre ! Ça fait tellement longtemps !"],
+["B","I know, I'm sorry. I've been really busy with my studies.","Je sais, désolée. J'ai été très occupée avec mes études."],
+["A","How is everyone at home?","Comment va tout le monde à la maison ?"],
+["B","Everyone is fine, thank God. My mother says hello.","Tout le monde va bien, Dieu merci. Ma mère te passe le bonjour."],
+["A","And your little brother? He must be big now.","Et ton petit frère ? Il doit être grand maintenant."],
+["B","Yes, he's taller than me now!","Oui, il est plus grand que moi maintenant !"],
+["A","Time goes so fast. Sit down, I'll make tea.","Le temps passe si vite. Assieds-toi, je vais faire du thé."],
+["B","Don't go to any trouble.","Ne te dérange pas."],
+["A","It's no trouble at all. You're staying for lunch, aren't you?","Ça ne me dérange pas du tout. Tu restes déjeuner, n'est-ce pas ?"],
+["B","With pleasure.","Avec plaisir."]
+],[["It's been so long!","Ça fait tellement longtemps !"],["How is everyone?","Comment va tout le monde ?"],["My mother says hello.","Ma mère te passe le bonjour."],["Time goes so fast.","Le temps passe si vite."],["With pleasure.","Avec plaisir."]],
+["Comparisons: taller than me = plus grand que moi; less expensive than = moins cher que; as big as = aussi grand que.","Comparer : plus… que, moins… que, aussi… que.","المقارنة: plus… que (أكثر من)، moins… que (أقل من)، aussi… que (مثل)."]);
+
+D("class",["Before class at university","Avant le cours à l'université"],["Study","Les études","الدراسة"],
+{A:"Sara",B:"Lina"},[
+["A","Did you finish the homework for today?","Tu as fini les devoirs pour aujourd'hui ?"],
+["B","Almost. I didn't understand the last exercise.","Presque. Je n'ai pas compris le dernier exercice."],
+["A","Me neither. It was really hard.","Moi non plus. Il était vraiment difficile."],
+["B","Let's ask the teacher after class.","On demandera au prof après le cours."],
+["A","Good idea. Do you know when the exam is?","Bonne idée. Tu sais quand est l'examen ?"],
+["B","Next Monday, I think. We should study together.","Lundi prochain, je crois. On devrait réviser ensemble."],
+["A","Yes! At the library, on Saturday morning?","Oui ! À la bibliothèque, samedi matin ?"],
+["B","Perfect. Can you lend me your notes from last week?","Parfait. Tu peux me prêter tes notes de la semaine dernière ?"],
+["A","Of course, I'll send you a photo.","Bien sûr, je t'envoie une photo."],
+["B","You're the best!","T'es la meilleure !"]
+],[["Did you finish…?","Tu as fini… ?"],["I didn't understand.","Je n'ai pas compris."],["Me neither.","Moi non plus."],["We should study together.","On devrait réviser ensemble."],["Can you lend me…?","Tu peux me prêter… ?"]],
+["\"Me too\" = \"moi aussi\", but \"me neither\" (after a negative) = \"moi non plus\". \"Réviser\" means to study for an exam, not to revise a text.","« Moi aussi » après une phrase positive, « moi non plus » après une phrase négative.","«moi aussi» بعد جملة مثبتة، و«moi non plus» بعد جملة منفية."]);
+
+D("interview",["A job interview","Un entretien d'embauche"],["Work","Le travail","العمل"],
+{A:R("Manager","Responsable","المسؤولة"),B:ME},[
+["A","Thank you for coming. Can you tell me a little about yourself?","Merci d'être venue. Vous pouvez me parler un peu de vous ?"],
+["B","Of course. I studied computer science and I'm in my final year.","Bien sûr. J'ai étudié l'informatique et je suis en dernière année."],
+["A","Why do you want to work with us?","Pourquoi voulez-vous travailler avec nous ?"],
+["B","I like your projects, and I want to learn from a strong team.","J'aime vos projets, et je veux apprendre avec une équipe solide."],
+["A","What are your strengths?","Quels sont vos points forts ?"],
+["B","I'm organised, I learn fast and I like solving problems.","Je suis organisée, j'apprends vite et j'aime résoudre des problèmes."],
+["A","And a weakness?","Et un point faible ?"],
+["B","Sometimes I spend too long on small details, but I'm working on it.","Parfois je passe trop de temps sur les petits détails, mais j'y travaille."],
+["A","Do you have any questions for us?","Vous avez des questions ?"],
+["B","Yes, when could I start?","Oui, quand est-ce que je pourrais commencer ?"]
+],[["Tell me about yourself.","Parlez-moi de vous."],["I'm in my final year.","Je suis en dernière année."],["My strengths","Mes points forts"],["I learn fast.","J'apprends vite."],["I'm working on it.","J'y travaille."],["When could I start?","Quand est-ce que je pourrais commencer ?"]],
+["In an interview, French always uses \"vous\". \"Est-ce que\" turns any sentence into a question: est-ce que je pourrais… = could I…","En entretien, on utilise toujours « vous ». « Est-ce que » transforme une phrase en question.","في المقابلة يستعمل «vous» دائما، و«est-ce que» تحول الجملة إلى سؤال."]);
+
+D("work",["A colleague at work","Avec une collègue au travail"],["Work","Le travail","العمل"],
+{A:"Sara",B:"Lina"},[
+["A","Good morning! Did you have a good weekend?","Bonjour ! Tu as passé un bon week-end ?"],
+["B","Yes, quiet. And you?","Oui, tranquille. Et toi ?"],
+["A","Busy, as usual. Do you have a minute?","Chargé, comme d'habitude. Tu as une minute ?"],
+["B","Sure, what's up?","Bien sûr, qu'est-ce qu'il y a ?"],
+["A","The meeting has been moved to two o'clock.","La réunion a été déplacée à quatorze heures."],
+["B","Oh no, I have a call at two.","Oh non, j'ai un appel à quatorze heures."],
+["A","Can you move it, or should I tell the boss you can't come?","Tu peux le déplacer, ou je dis au chef que tu ne peux pas venir ?"],
+["B","I'll try to move it. I'll let you know.","Je vais essayer de le décaler. Je te tiens au courant."],
+["A","Thanks. And don't forget to send the report today.","Merci. Et n'oublie pas d'envoyer le rapport aujourd'hui."],
+["B","It's almost done, I'll send it before lunch.","Il est presque fini, je l'envoie avant le déjeuner."]
+],[["Do you have a minute?","Tu as une minute ?"],["As usual","Comme d'habitude"],["It has been moved.","Ça a été déplacé."],["I'll let you know.","Je te tiens au courant."],["It's almost done.","C'est presque fini."]],
+["French often uses the 24-hour clock for times: quatorze heures = 2 pm. In casual speech people also say \"deux heures de l'après-midi\".","On utilise souvent l'heure sur 24 heures : quatorze heures = 14 h.","الفرنسية تستعمل غالبا ساعة 24: quatorze heures = الثانية ظهرا."]);
+
+D("hotel",["Checking in at a hotel","L'arrivée à l'hôtel"],["Travel","Les voyages","السفر"],
+{A:R("Receptionist","Réceptionniste","موظف الاستقبال"),B:ME},[
+["A","Good afternoon, welcome. How can I help?","Bonjour, bienvenue. Je peux vous aider ?"],
+["B","Hello, I have a reservation for three nights.","Bonjour, j'ai une réservation pour trois nuits."],
+["A","May I see your passport, please?","Je peux voir votre passeport, s'il vous plaît ?"],
+["B","Here it is.","Le voici."],
+["A","Thank you. You're in room 214, on the second floor.","Merci. Vous êtes dans la chambre 214, au deuxième étage."],
+["B","Is breakfast included?","Le petit-déjeuner est compris ?"],
+["A","Yes, it's served from seven to ten in the restaurant.","Oui, il est servi de sept heures à dix heures au restaurant."],
+["B","And what time is check-out?","Et il faut libérer la chambre à quelle heure ?"],
+["A","At noon. Here is your key. The lift is on your right.","À midi. Voici votre clé. L'ascenseur est à votre droite."],
+["B","Thank you. Could I have a wake-up call at six?","Merci. Vous pourriez me réveiller à six heures ?"]
+],[["I have a reservation.","J'ai une réservation."],["Here it is.","Le voici."],["Is breakfast included?","Le petit-déjeuner est compris ?"],["On the second floor","Au deuxième étage"],["The lift / elevator","L'ascenseur"]],
+["Careful with floors: the British \"first floor\" and the French \"premier étage\" are one floor above the ground. Americans call the ground floor the \"first floor\".","« Le rez-de-chaussée » est le niveau de la rue ; le premier étage est au-dessus.","«le rez-de-chaussée» هو الطابق الأرضي، و«premier étage» فوقه."]);
+
+D("airport",["At the airport","À l'aéroport"],["Travel","Les voyages","السفر"],
+{A:R("Agent","Agente","الموظفة"),B:ME},[
+["A","Good morning. Where are you flying to today?","Bonjour. Vous partez où aujourd'hui ?"],
+["B","To Paris. Here's my passport and my ticket.","À Paris. Voici mon passeport et mon billet."],
+["A","Do you have any bags to check in?","Vous avez des bagages à enregistrer ?"],
+["B","Just one suitcase. Is it too heavy?","Juste une valise. Elle est trop lourde ?"],
+["A","It's twenty-two kilos, that's fine. Window or aisle?","Elle fait vingt-deux kilos, ça va. Hublot ou couloir ?"],
+["B","Window, please.","Hublot, s'il vous plaît."],
+["A","Here's your boarding pass. Boarding starts at nine forty, gate twelve.","Voici votre carte d'embarquement. L'embarquement commence à neuf heures quarante, porte douze."],
+["B","Is the flight on time?","Le vol est à l'heure ?"],
+["A","Yes, for now. Have a good flight!","Oui, pour l'instant. Bon vol !"]
+],[["Where are you flying to?","Vous partez où ?"],["Bags to check in","Des bagages à enregistrer"],["Window or aisle?","Hublot ou couloir ?"],["Boarding pass","Carte d'embarquement"],["Is it on time?","Il est à l'heure ?"],["Have a good flight!","Bon vol !"]],
+["\"Bon\" + noun is a quick way to wish someone well: bon vol, bon voyage, bon appétit, bonne journée, bonne chance (good luck).","« Bon » + nom pour souhaiter quelque chose : bon voyage, bonne chance.","«bon» + اسم للتمني: bon voyage، bonne chance (حظا موفقا)."]);
+
+D("clothes",["Buying clothes","Acheter des vêtements"],["Shopping","Les courses","التسوق"],
+{A:R("Shop assistant","Vendeuse","البائعة"),B:ME},[
+["A","Hello! Are you looking for something special?","Bonjour ! Vous cherchez quelque chose en particulier ?"],
+["B","Yes, I'm looking for a dress for a wedding.","Oui, je cherche une robe pour un mariage."],
+["A","What colour do you like?","Quelle couleur vous aimez ?"],
+["B","Something light, maybe pink or blue.","Quelque chose de clair, peut-être rose ou bleu."],
+["A","What size are you?","Vous faites quelle taille ?"],
+["B","Medium, usually.","Du M, en général."],
+["A","Try this one. The fitting room is over there.","Essayez celle-ci. La cabine d'essayage est là-bas."],
+["B","It's beautiful, but it's a bit too big. Do you have a smaller size?","Elle est belle, mais elle est un peu trop grande. Vous avez la taille en dessous ?"],
+["A","Yes, here you are. It suits you perfectly!","Oui, tenez. Elle vous va parfaitement !"],
+["B","I'll take it. Can I exchange it if there's a problem?","Je la prends. Je peux l'échanger s'il y a un problème ?"]
+],[["I'm looking for…","Je cherche…"],["What size are you?","Vous faites quelle taille ?"],["The fitting room","La cabine d'essayage"],["A bit too big","Un peu trop grand(e)"],["It suits you.","Ça vous va."],["I'll take it.","Je le / la prends."]],
+["\"It suits you\" = \"ça vous va\" (or \"ça te va\" to a friend). In French a dress is feminine (une robe), so \"elle\" means \"it\" here.","« Ça vous va » = c'est joli sur vous. Une robe est féminine : « elle ».","«ça te va» تعني يليق بك. والفستان مؤنث بالفرنسية لذلك يقال «elle»."]);
+
+D("weekend",["Talking about the weekend","Parler du week-end"],["Small talk","Petite conversation","كلام خفيف"],
+{A:"Sara",B:"Lina"},[
+["A","So, what did you do this weekend?","Alors, tu as fait quoi ce week-end ?"],
+["B","Not much. On Saturday I stayed at home and watched a series.","Pas grand-chose. Samedi je suis restée à la maison et j'ai regardé une série."],
+["A","Which one?","Laquelle ?"],
+["B","A Korean one. I couldn't stop!","Une coréenne. Je n'arrivais pas à m'arrêter !"],
+["A","I know that feeling. And on Sunday?","Je connais ça. Et dimanche ?"],
+["B","I went to the beach with my cousins. The weather was perfect.","Je suis allée à la plage avec mes cousines. Il faisait un temps parfait."],
+["A","Lucky you! I had to work all weekend.","T'as de la chance ! J'ai dû travailler tout le week-end."],
+["B","Oh no. Next time, come with us.","Oh non. La prochaine fois, viens avec nous."],
+["A","I'd love to.","Avec plaisir."]
+],[["What did you do?","Tu as fait quoi ?"],["Not much.","Pas grand-chose."],["I couldn't stop.","Je n'arrivais pas à m'arrêter."],["Lucky you!","T'as de la chance !"],["I had to work.","J'ai dû travailler."],["Next time","La prochaine fois"]],
+["For the past, French uses \"je suis allée\" for movement verbs (aller, venir, rester, partir) and \"j'ai\" for most others: j'ai regardé, j'ai travaillé.","Au passé : être avec aller, venir, rester, partir ; avoir avec la plupart des verbes.","في الماضي: être مع أفعال الحركة مثل aller و rester، و avoir مع أغلب الأفعال."]);
+
+D("feelings",["A bad day","Une mauvaise journée"],["Feelings","Les sentiments","المشاعر"],
+{A:"Lina",B:"Sara"},[
+["A","You look tired. Are you OK?","T'as l'air fatiguée. Ça va ?"],
+["B","Not really. Today was a terrible day.","Pas vraiment. Aujourd'hui c'était une journée horrible."],
+["A","What happened?","Qu'est-ce qui s'est passé ?"],
+["B","I lost my bag on the bus, and I failed a test.","J'ai perdu mon sac dans le bus, et j'ai raté un contrôle."],
+["A","Oh, I'm so sorry. That's really bad luck.","Oh, je suis vraiment désolée. C'est vraiment pas de chance."],
+["B","I'm so annoyed with myself.","Je m'en veux tellement."],
+["A","Don't be so hard on yourself. Everybody has days like that.","Ne sois pas si dure avec toi-même. Tout le monde a des jours comme ça."],
+["B","You're right. I just need to sleep.","T'as raison. J'ai juste besoin de dormir."],
+["A","Do you want me to call the bus company with you tomorrow?","Tu veux que j'appelle la compagnie de bus avec toi demain ?"],
+["B","That would be great. Thank you, really.","Ce serait super. Merci, vraiment."]
+],[["You look tired.","T'as l'air fatiguée."],["What happened?","Qu'est-ce qui s'est passé ?"],["That's bad luck.","C'est pas de chance."],["Don't be so hard on yourself.","Ne sois pas si dure avec toi-même."],["You're right.","T'as raison."],["That would be great.","Ce serait super."]],
+["In speech, French often drops \"ne\": \"c'est pas de chance\" instead of \"ce n'est pas\". \"Tu as\" becomes \"t'as\". Write the full form, but expect the short one when people talk.","À l'oral on enlève souvent le « ne » et on dit « t'as » pour « tu as ».","في الكلام يحذفون «ne» ويقولون «t'as» بدل «tu as». اكتبي الشكل الكامل لكن توقعي المختصر في الكلام."]);
+
+D("invitation",["A birthday invitation","Une invitation d'anniversaire"],["Occasions","Les occasions","المناسبات"],
+{A:"Sara",B:"Lina"},[
+["A","It's my sister's birthday on Friday. Would you like to come?","C'est l'anniversaire de ma sœur vendredi. Tu veux venir ?"],
+["B","I'd love to! What time does it start?","Avec plaisir ! Ça commence à quelle heure ?"],
+["A","At eight, at our place.","À vingt heures, chez nous."],
+["B","Should I bring something?","Je peux apporter quelque chose ?"],
+["A","No need, just bring yourself!","Pas besoin, viens juste comme tu es !"],
+["B","What does she like? I want to buy her a small present.","Qu'est-ce qu'elle aime ? Je veux lui acheter un petit cadeau."],
+["A","She loves perfume and books.","Elle adore le parfum et les livres."],
+["B","Great, I'll find something. How old is she?","Super, je vais trouver quelque chose. Elle a quel âge ?"],
+["A","Twenty-five. Don't tell anyone, it's a surprise party!","Vingt-cinq ans. Ne dis rien à personne, c'est une fête surprise !"],
+["B","My lips are sealed.","Motus et bouche cousue."]
+],[["Would you like to come?","Tu veux venir ?"],["What time does it start?","Ça commence à quelle heure ?"],["At our place","Chez nous"],["Should I bring something?","Je peux apporter quelque chose ?"],["How old is she?","Elle a quel âge ?"],["Happy birthday!","Joyeux anniversaire !"]],
+["Age uses \"avoir\" in French: elle a vingt-cinq ans (she HAS 25 years). Never \"elle est vingt-cinq\". \"Chez\" + person = at someone's home: chez moi, chez Sara.","L'âge se dit avec « avoir » : j'ai vingt-trois ans. « Chez » = à la maison de.","العمر بالفرنسية مع «avoir»: j'ai vingt-trois ans. و«chez» تعني في بيت فلان."]);
+
+D("wedding",["Congratulations on a wedding","Féliciter pour un mariage"],["Occasions","Les occasions","المناسبات"],
+{A:ME,B:R("Friend","Amie","الصديقة")},[
+["A","Congratulations! I heard you're getting married!","Félicitations ! J'ai appris que tu te maries !"],
+["B","Thank you! Yes, next month, inshallah.","Merci ! Oui, le mois prochain, inchallah."],
+["A","I'm so happy for you. How did you meet?","Je suis tellement contente pour toi. Vous vous êtes rencontrés comment ?"],
+["B","Through my cousin. Our families know each other.","Grâce à ma cousine. Nos familles se connaissent."],
+["A","That's lovely. Is everything ready?","C'est beau. Tout est prêt ?"],
+["B","Not yet! There's still so much to do: the dress, the hall, the cakes…","Pas encore ! Il reste tellement de choses à faire : la robe, la salle, les gâteaux…"],
+["A","If you need help, tell me. I can design the invitations.","Si tu as besoin d'aide, dis-le-moi. Je peux faire les cartes d'invitation."],
+["B","Really? That would help me a lot!","C'est vrai ? Ça m'aiderait beaucoup !"],
+["A","With pleasure. I wish you both a lot of happiness.","Avec plaisir. Je vous souhaite beaucoup de bonheur."]
+],[["Congratulations!","Félicitations !"],["I'm so happy for you.","Je suis tellement contente pour toi."],["How did you meet?","Vous vous êtes rencontrés comment ?"],["There's still so much to do.","Il reste tellement de choses à faire."],["I wish you…","Je vous souhaite…"]],
+["\"Se marier\" = to get married; \"se connaître\" = to know each other. Many French verbs take \"se\" when people do something to themselves or to each other.","Beaucoup de verbes prennent « se » : se marier, se connaître, se rencontrer.","كثير من الأفعال الفرنسية تأخذ «se»: se marier (يتزوج)، se connaître (يتعارفون)."]);
+
+D("internet",["Calling about the internet","Appeler pour Internet"],["Phone calls","Au téléphone","المكالمات"],
+{A:R("Agent","Conseiller","الموظف"),B:ME},[
+["A","Hello, customer service, how can I help you?","Bonjour, service client, que puis-je faire pour vous ?"],
+["B","Hello, my internet hasn't been working since this morning.","Bonjour, mon Internet ne marche plus depuis ce matin."],
+["A","I'm sorry about that. Can you give me your customer number?","Je suis désolé. Vous pouvez me donner votre numéro client ?"],
+["B","Yes, just a moment… I can't find it. Can I give you my phone number?","Oui, un instant… Je ne le trouve pas. Je peux vous donner mon numéro de téléphone ?"],
+["A","Yes, that works too. Have you tried restarting the router?","Oui, ça marche aussi. Vous avez essayé de redémarrer la box ?"],
+["B","Yes, twice. The light is still red.","Oui, deux fois. Le voyant est toujours rouge."],
+["A","There's a problem in your area. Our team is working on it.","Il y a un problème dans votre quartier. Notre équipe s'en occupe."],
+["B","Do you know when it will be fixed?","Vous savez quand ce sera réparé ?"],
+["A","It should be back by this evening.","Ça devrait revenir d'ici ce soir."],
+["B","OK, thank you for your help.","D'accord, merci pour votre aide."]
+],[["It hasn't been working since…","Ça ne marche plus depuis…"],["Just a moment.","Un instant."],["Have you tried…?","Vous avez essayé de… ?"],["It's still red.","C'est toujours rouge."],["When will it be fixed?","Quand ce sera réparé ?"],["By this evening","D'ici ce soir"]],
+["\"Ne… plus\" = no longer, not any more: ça ne marche plus = it doesn't work any more. \"Toujours\" means both \"always\" and \"still\".","« Ne… plus » = ce n'est plus le cas. « Toujours » = always ou still.","«ne… plus» تعني لم يعد، و«toujours» تعني دائما أو ما زال."]);
+
+D("weather",["Talking about the weather","Parler du temps"],["Small talk","Petite conversation","كلام خفيف"],
+{A:"Sara",B:"Lina"},[
+["A","It's so hot today!","Il fait tellement chaud aujourd'hui !"],
+["B","I know. They said it will be forty degrees.","Je sais. Ils ont dit qu'il fera quarante degrés."],
+["A","And there's so much wind and sand.","Et il y a beaucoup de vent et de sable."],
+["B","I hate this weather. I prefer winter.","Je déteste ce temps. Je préfère l'hiver."],
+["A","Me too. In winter, the evenings are cool and nice.","Moi aussi. En hiver, les soirées sont fraîches et agréables."],
+["B","Did you hear? It might rain next week.","Tu as entendu ? Il va peut-être pleuvoir la semaine prochaine."],
+["A","Really? It hasn't rained for months.","C'est vrai ? Il n'a pas plu depuis des mois."],
+["B","Let's hope so!","Espérons !"]
+],[["It's hot / cold.","Il fait chaud / froid."],["It's windy.","Il y a du vent."],["It might rain.","Il va peut-être pleuvoir."],["It hasn't rained for months.","Il n'a pas plu depuis des mois."],["Let's hope so!","Espérons !"]],
+["Weather in French uses \"il fait\": il fait chaud, il fait froid, il fait beau. English uses \"it's\". For rain: il pleut = it's raining.","Pour la météo : il fait chaud, il fait beau, il pleut.","للطقس يقال «il fait»: il fait chaud (حار)، il fait beau (جميل)، il pleut (تمطر)."]);
+
+D("late",["Sorry I'm late","Désolée, je suis en retard"],["Small talk","Petite conversation","كلام خفيف"],
+{A:"Lina",B:"Sara"},[
+["A","I'm so sorry I'm late! Have you been waiting long?","Je suis vraiment désolée d'être en retard ! Tu attends depuis longtemps ?"],
+["B","About twenty minutes. What happened?","Environ vingt minutes. Qu'est-ce qui s'est passé ?"],
+["A","There was a huge traffic jam, and my phone battery died.","Il y avait un énorme embouteillage, et mon téléphone n'avait plus de batterie."],
+["B","Ah, that's why you didn't answer.","Ah, c'est pour ça que tu ne répondais pas."],
+["A","Exactly. I'm really sorry.","Exactement. Je suis vraiment désolée."],
+["B","Don't worry, it's fine. It happens.","T'inquiète, c'est pas grave. Ça arrive."],
+["A","Let me buy you a coffee to say sorry.","Laisse-moi t'offrir un café pour me faire pardonner."],
+["B","Deal!","Marché conclu !"]
+],[["Sorry I'm late.","Désolée d'être en retard."],["Have you been waiting long?","Tu attends depuis longtemps ?"],["That's why…","C'est pour ça que…"],["It doesn't matter.","Ce n'est pas grave."],["It happens.","Ça arrive."],["Deal!","Marché conclu !"]],
+["\"Have you been waiting long?\" uses the present in French: \"tu attends depuis longtemps ?\". For something that started in the past and is still going, French uses present + depuis.","Pour une action qui continue : présent + depuis. Tu attends depuis longtemps ?","لشيء بدأ ولم ينته: المضارع + depuis. Tu attends depuis longtemps ?"]);
+
+D("bank",["At the bank","À la banque"],["Money","L'argent","المال"],
+{A:R("Bank clerk","Employé","الموظف"),B:ME},[
+["A","Good morning. What can I do for you?","Bonjour. Qu'est-ce que je peux faire pour vous ?"],
+["B","Good morning. I'd like to open an account.","Bonjour. Je voudrais ouvrir un compte."],
+["A","Of course. Do you have your ID card and a proof of address?","Bien sûr. Vous avez votre carte d'identité et un justificatif de domicile ?"],
+["B","I have my ID card. What counts as proof of address?","J'ai ma carte d'identité. Qu'est-ce qui compte comme justificatif de domicile ?"],
+["A","An electricity or water bill with your name on it.","Une facture d'électricité ou d'eau à votre nom."],
+["B","I don't have one with me. Can I bring it tomorrow?","Je n'en ai pas sur moi. Je peux l'apporter demain ?"],
+["A","Yes, no problem.","Oui, pas de problème."],
+["B","Are there any fees?","Est-ce qu'il y a des frais ?"],
+["A","The account is free, but the card costs a little each year.","Le compte est gratuit, mais la carte coûte un peu chaque année."],
+["B","OK. I'll come back tomorrow morning, then.","D'accord. Je reviens demain matin, alors."]
+],[["I'd like to open an account.","Je voudrais ouvrir un compte."],["ID card","Carte d'identité"],["A bill in your name","Une facture à votre nom"],["I don't have one with me.","Je n'en ai pas sur moi."],["Are there any fees?","Il y a des frais ?"]],
+["\"Sur moi\" = with me (on my body): je n'ai pas d'argent sur moi = I have no money on me. \"Gratuit\" = free (no cost); \"libre\" = free (not busy, not taken).","« Gratuit » = sans payer ; « libre » = disponible.","«gratuit» مجاني، و«libre» متاح أو غير مشغول."]);
+
+D("help",["Asking someone to repeat","Demander de répéter"],["Learning","Apprendre","التعلم"],
+{A:ME,B:R("Woman","Une dame","سيدة")},[
+["A","Sorry, I didn't catch that. Could you say it again?","Pardon, je n'ai pas bien compris. Vous pouvez répéter ?"],
+["B","Of course. The office closes at five.","Bien sûr. Le bureau ferme à dix-sept heures."],
+["A","Could you speak a little more slowly, please? My French isn't very good.","Vous pouvez parler un peu plus lentement, s'il vous plaît ? Mon français n'est pas très bon."],
+["B","No problem. And your French is very good!","Pas de problème. Et votre français est très bon !"],
+["A","Thank you. What does \"guichet\" mean?","Merci. Qu'est-ce que ça veut dire, « guichet » ?"],
+["B","It's the window where you talk to the employee.","C'est la petite fenêtre où on parle à l'employé."],
+["A","Ah, I see. How do you spell it?","Ah, je vois. Ça s'écrit comment ?"],
+["B","G-U-I-C-H-E-T.","G-U-I-C-H-E-T."],
+["A","Thank you for your patience.","Merci pour votre patience."]
+],[["I didn't catch that.","Je n'ai pas bien compris."],["Could you say it again?","Vous pouvez répéter ?"],["More slowly, please.","Plus lentement, s'il vous plaît."],["What does … mean?","Qu'est-ce que ça veut dire, … ?"],["How do you spell it?","Ça s'écrit comment ?"],["I see.","Je vois."]],
+["Keep these sentences ready: they let you continue any conversation, even when you don't understand everything.","Gardez ces phrases en tête : elles permettent de continuer une conversation.","احفظي هذه الجمل: تساعدك على متابعة أي حديث حتى لو لم تفهمي كل شيء."]);
+
+</script>
+<script>
+// Small everyday words: [English, French, example EN, example FR]
+const SMALL = [
+{id:"questions",name:{en:"Question words",fr:"Les mots pour poser des questions",ar:"أدوات السؤال"},
+ note:{en:"In speech, French often puts the question word at the end: Tu viens quand ?",fr:"À l'oral, le mot interrogatif va souvent à la fin : Tu viens quand ?",ar:"في الكلام تأتي أداة السؤال غالبا في آخر الجملة: Tu viens quand ?"},
+ words:[
+ ["what","quoi / qu'est-ce que","What are you doing?","Qu'est-ce que tu fais ?"],
+ ["who","qui","Who is it?","C'est qui ?"],
+ ["where","où","Where do you live?","Tu habites où ?"],
+ ["when","quand","When are you coming?","Tu viens quand ?"],
+ ["why","pourquoi","Why are you laughing?","Pourquoi tu ris ?"],
+ ["because","parce que","Because it's funny.","Parce que c'est drôle."],
+ ["how","comment","How do you say this?","Comment on dit ça ?"],
+ ["how much","combien","How much is it?","C'est combien ?"],
+ ["how many","combien de","How many brothers do you have?","Tu as combien de frères ?"],
+ ["which","quel / quelle","Which colour?","Quelle couleur ?"],
+ ["which one","lequel / laquelle","Which one do you want?","Tu veux lequel ?"],
+ ["whose","à qui","Whose phone is this?","C'est à qui, ce téléphone ?"],
+ ["what time","à quelle heure","What time does it start?","Ça commence à quelle heure ?"],
+ ["how long","combien de temps","How long does it take?","Ça prend combien de temps ?"],
+ ["how often","tous les combien / à quelle fréquence","How often do you go?","Tu y vas tous les combien ?"],
+ ["how old","quel âge","How old are you?","Tu as quel âge ?"],
+ ["what kind of","quel genre de","What kind of music?","Quel genre de musique ?"],
+ ["is it…? / are you…?","est-ce que…","Are you ready?","Est-ce que tu es prête ?"]
+ ]},
+{id:"people",name:{en:"Me, you, him, her",fr:"Moi, toi, lui, elle",ar:"الضمائر"},
+ words:[
+ ["I","je","I'm hungry.","J'ai faim."],["you (friend)","tu","You're right.","Tu as raison."],["you (polite or many)","vous","Are you sure?","Vous êtes sûr ?"],
+ ["he","il",null,null],["she","elle",null,null],["we","nous / on","We're leaving.","On part."],["they","ils / elles",null,null],
+ ["me (alone)","moi","Me? No!","Moi ? Non !"],["you (alone)","toi","And you?","Et toi ?"],["him","lui","With him","Avec lui"],["her","elle","For her","Pour elle"],["us","nous","Come with us.","Viens avec nous."],["them","eux / elles",null,null],
+ ["my","mon / ma / mes","my bag, my house","mon sac, ma maison"],["your","ton / ta / tes · votre / vos",null,null],["his / her","son / sa / ses","her brother","son frère"],["our","notre / nos",null,null],["their","leur / leurs",null,null],
+ ["mine","le mien / la mienne","It's mine.","C'est à moi."],["myself","moi-même","I did it myself.","Je l'ai fait moi-même."]
+ ]},
+{id:"link",name:{en:"Little linking words",fr:"Les petits mots de liaison",ar:"كلمات الربط"},
+ words:[
+ ["and","et","tea and bread","du thé et du pain"],["but","mais","It's nice, but expensive.","C'est joli, mais cher."],["or","ou","Tea or coffee?","Thé ou café ?"],
+ ["because","parce que / car","I stayed because it rained.","Je suis restée parce qu'il pleuvait."],["so (result)","donc / alors","I was tired, so I slept.","J'étais fatiguée, donc j'ai dormi."],
+ ["then","puis / ensuite","First this, then that.","D'abord ça, ensuite ça."],["first","d'abord",null,null],["after that","après",null,null],["finally","enfin / finalement",null,null],
+ ["also / too","aussi","Me too.","Moi aussi."],["either / neither","non plus","Me neither.","Moi non plus."],
+ ["if","si","If you want","Si tu veux"],["when","quand / lorsque","When I arrive","Quand j'arrive"],["while","pendant que","while you sleep","pendant que tu dors"],
+ ["although / even if","bien que / même si","even if it's hard","même si c'est difficile"],["however","pourtant / cependant",null,null],["instead of","au lieu de","instead of going out","au lieu de sortir"],
+ ["actually / in fact","en fait","Actually, I'm busy.","En fait, je suis occupée."],["by the way","au fait","By the way, are you free?","Au fait, tu es libre ?"],["anyway","bref / de toute façon","Anyway, it's fine.","De toute façon, ça va."],
+ ["for example","par exemple",null,null],["that is to say","c'est-à-dire",null,null],["like (as)","comme","like my mother","comme ma mère"],["that (which)","que / qui","the book that I read","le livre que j'ai lu"],["with / without","avec / sans","without sugar","sans sucre"]
+ ]},
+{id:"time",name:{en:"Time words",fr:"Les mots du temps",ar:"كلمات الوقت"},
+ words:[
+ ["today","aujourd'hui"],["yesterday","hier"],["tomorrow","demain"],["the day after tomorrow","après-demain"],["the day before yesterday","avant-hier"],
+ ["now","maintenant"],["right now","tout de suite"],["later","plus tard"],["soon","bientôt"],["already","déjà","I've already eaten.","J'ai déjà mangé."],
+ ["still","encore / toujours","She's still here.","Elle est toujours là."],["not yet","pas encore"],["again","encore / de nouveau"],["just (a moment ago)","venir de","I've just arrived.","Je viens d'arriver."],
+ ["always","toujours"],["never","jamais","I never eat meat.","Je ne mange jamais de viande."],["often","souvent"],["sometimes","parfois / quelquefois"],["usually","d'habitude"],["rarely","rarement"],
+ ["early","tôt"],["late","tard / en retard","I'm late.","Je suis en retard."],["on time","à l'heure"],
+ ["this morning","ce matin"],["this afternoon","cet après-midi"],["this evening / tonight","ce soir"],["last night","hier soir / cette nuit"],
+ ["last week","la semaine dernière"],["next week","la semaine prochaine"],["every day","tous les jours"],["in a minute","dans une minute"],["a week ago","il y a une semaine"],
+ ["during","pendant"],["since","depuis"],["until","jusqu'à"],["before","avant"],["after","après"]
+ ]},
+{id:"place",name:{en:"Place words",fr:"Les mots du lieu",ar:"كلمات المكان"},
+ words:[
+ ["here","ici"],["there","là / là-bas"],["near","près de"],["far from","loin de"],["next to","à côté de"],["in front of","devant"],["behind","derrière"],
+ ["opposite","en face de"],["between","entre"],["on","sur"],["under","sous"],["above","au-dessus de"],["below","en dessous de"],["inside","dedans / à l'intérieur"],["outside","dehors / à l'extérieur"],
+ ["upstairs","en haut"],["downstairs","en bas"],["on the left","à gauche"],["on the right","à droite"],["straight on","tout droit"],["everywhere","partout"],["somewhere","quelque part"],["nowhere","nulle part"],["at home","à la maison / chez moi"]
+ ]},
+{id:"amount",name:{en:"How much and how many",fr:"Les quantités",ar:"الكميات"},
+ words:[
+ ["a lot (of)","beaucoup (de)","a lot of people","beaucoup de monde"],["a little","un peu","a little sugar","un peu de sucre"],["very","très"],["too (much)","trop","too hot","trop chaud"],["enough","assez","That's enough.","Ça suffit."],
+ ["more","plus","more water","plus d'eau"],["less","moins"],["all","tout / tous / toutes","all day","toute la journée"],["everything","tout"],["nothing","rien","I said nothing.","Je n'ai rien dit."],
+ ["something","quelque chose"],["everyone","tout le monde"],["someone","quelqu'un"],["nobody","personne","Nobody came.","Personne n'est venu."],["some","quelques / du / de la","some friends","quelques amis"],
+ ["each / every","chaque"],["both","les deux"],["other","autre"],["only","seulement / ne… que","I only have one.","Je n'en ai qu'un."],["almost","presque"],["about","environ / à peu près"],["half","la moitié / demi"]
+ ]},
+{id:"verbs",name:{en:"Verbs we use all day",fr:"Les verbes de tous les jours",ar:"أفعال نستعملها كل يوم"},
+ words:[
+ ["to be","être","I'm happy.","Je suis contente."],["to have","avoir","I have a question.","J'ai une question."],["to go","aller","I'm going home.","Je rentre à la maison."],["to come","venir","Come here!","Viens ici !"],
+ ["to do / to make","faire","What are you doing?","Tu fais quoi ?"],["to say","dire"],["to tell","dire / raconter","Tell me!","Dis-moi !"],["to know (a fact)","savoir","I don't know.","Je ne sais pas."],
+ ["to know (a person, a place)","connaître","Do you know Sara?","Tu connais Sara ?"],["to want","vouloir"],["can / to be able","pouvoir","Can you help me?","Tu peux m'aider ?"],["to need","avoir besoin de","I need help.","J'ai besoin d'aide."],
+ ["must / to have to","devoir / il faut","I have to go.","Je dois y aller."],["to like","aimer","I like it.","J'aime bien."],["to love","adorer","I love this song.","J'adore cette chanson."],["to think","penser / croire","I think so.","Je pense que oui."],
+ ["to see","voir"],["to look (at)","regarder"],["to hear","entendre"],["to listen","écouter"],["to speak / to talk","parler"],["to ask","demander"],["to answer","répondre"],
+ ["to give","donner"],["to take","prendre"],["to put","mettre"],["to find","trouver"],["to look for","chercher"],["to wait (for)","attendre","Wait for me!","Attends-moi !"],
+ ["to help","aider"],["to try","essayer"],["to leave","partir / quitter"],["to stay","rester"],["to arrive","arriver"],["to come back / go home","rentrer / revenir"],
+ ["to call","appeler"],["to send","envoyer"],["to buy","acheter"],["to pay","payer"],["to eat","manger"],["to drink","boire"],["to sleep","dormir"],["to work","travailler"],
+ ["to understand","comprendre"],["to forget","oublier"],["to remember","se souvenir de"],["to open / close","ouvrir / fermer"],["to begin / to finish","commencer / finir"],["to feel","se sentir","I feel better.","Je me sens mieux."]
+ ]},
+{id:"polite",name:{en:"Polite words",fr:"Les mots de politesse",ar:"كلمات اللباقة"},
+ words:[
+ ["hello","bonjour / salut"],["good evening","bonsoir"],["goodbye","au revoir"],["see you soon","à bientôt"],["see you later","à plus tard / à plus"],["see you tomorrow","à demain"],
+ ["please","s'il te plaît / s'il vous plaît"],["thank you","merci"],["thank you very much","merci beaucoup"],["you're welcome","de rien / je vous en prie"],["excuse me","excusez-moi / pardon"],
+ ["sorry","désolé(e) / pardon"],["no problem","pas de problème / pas de souci"],["it doesn't matter","ce n'est pas grave"],["of course","bien sûr"],["with pleasure","avec plaisir"],
+ ["have a good day","bonne journée"],["have a good evening","bonne soirée"],["good night","bonne nuit"],["enjoy your meal","bon appétit"],["good luck","bonne chance"],["get well soon","bon rétablissement"],
+ ["congratulations","félicitations"],["welcome","bienvenue"],["nice to meet you","enchanté(e)"],["how are you?","comment ça va ? / ça va ?"],["I'm fine, thanks","ça va bien, merci"]
+ ]},
+{id:"answers",name:{en:"Short answers and reactions",fr:"Réponses courtes et réactions",ar:"ردود قصيرة"},
+ words:[
+ ["yes","oui"],["yes (to a negative question)","si","You're not coming? Yes, I am!","Tu ne viens pas ? Si !"],["no","non"],["OK","d'accord / OK"],["sure","bien sûr / ok"],
+ ["exactly","exactement"],["that's right","c'est ça"],["really?","c'est vrai ? / vraiment ?"],["I agree","je suis d'accord"],["I don't agree","je ne suis pas d'accord"],
+ ["maybe","peut-être"],["I think so","je crois / je pense que oui"],["I don't think so","je ne crois pas"],["not really","pas vraiment"],["it depends","ça dépend"],["why not?","pourquoi pas ?"],
+ ["never mind","laisse tomber / c'est pas grave"],["it's up to you","comme tu veux"],["I don't mind","ça m'est égal"],["no way!","pas question !"],["good idea","bonne idée"],["great!","super ! / génial !"],
+ ["that's a pity","c'est dommage"],["wait","attends"],["hurry up","dépêche-toi"],["careful!","attention !"],["I don't know","je ne sais pas"],["I don't understand","je ne comprends pas"]
+ ]},
+{id:"short",name:{en:"Spoken short forms",fr:"Les formes courtes à l'oral",ar:"الاختصارات في الكلام"},
+ note:{en:"People speak faster than they write. Learn to recognise these, but write the full form.",fr:"On parle plus vite qu'on écrit : reconnaissez ces formes, mais écrivez la forme complète.",ar:"الناس يتكلمون أسرع مما يكتبون. تعرفي على هذه الأشكال واكتبي الشكل الكامل."},
+ words:[
+ ["I'm = I am","je suis → chuis"],["you're = you are","tu es → t'es"],["it's = it is","c'est"],["don't = do not","je ne sais pas → j'sais pas / chais pas"],["can't = cannot","je ne peux pas → j'peux pas"],
+ ["isn't = is not","ce n'est pas → c'est pas"],["I'll = I will","je vais…"],["I'd = I would","je voudrais"],["I've = I have","j'ai"],["there's = there is","il y a → y a"],
+ ["gonna = going to","je vais → j'vais"],["wanna = want to","je veux"],["gotta = have got to","il faut → faut"],["kinda = kind of","un peu / genre"],["y'know = you know","tu sais"],
+ ["you have = you've","tu as → t'as"],["what's up?","quoi de neuf ?"],["it's OK","ça va / c'est bon"],["thanks","merci"],["no worries","t'inquiète / pas de souci"]
+ ]}
+];
+
+</script>
+<script>
+// Words spelled exactly the same (meaning the same)
+const SAME_WORDS = ["table","restaurant","important","possible","impossible","normal","simple","message","garage","client","animal","menu","date","bus","taxi","photo","radio","piano","pizza","orange","sandwich","journal","nature","culture","image","page","minute","village","religion","opinion","question","nation","station","information","situation","solution","attention","condition","direction","conversation","organisation","invitation","excellent","intelligent","urgent","patient","accident","moment","document","instrument","parent","client","talent","silence","distance","danger","double","horrible","terrible","flexible","visible","probable","capable","stable","total","final","original","central","signal","capital","social","national","international","service","plan","sport","film","port","art","ski","zone","code","site","test","stop","football","internet","email","table","volume","fruit","machine","police","certain","long","menu","cousin","guide","signal"].filter((w,i,a)=>a.indexOf(w)===i);
+
+// French pattern -> English pattern, with word pairs [French, English]
+const RULES = [
+ {fr:"-tion",en:"-tion",
+  say:{en:"Words ending in -tion are usually the same in both languages. Only the sound changes: English says \"-shun\", French says \"-syon\".",fr:"Les mots en -tion sont presque toujours les mêmes. Seule la prononciation change.",ar:"الكلمات التي تنتهي بـ tion غالبا نفسها في اللغتين، والنطق فقط يختلف."},
+  words:[["information","information"],["situation","situation"],["question","question"],["attention","attention"],["conversation","conversation"],["solution","solution"],["action","action"],["création","creation"],["description","description"],["éducation","education"],["explication","explanation"],["invitation","invitation"],["position","position"],["réservation","reservation"],["prononciation","pronunciation"],["révolution","revolution"]]},
+ {fr:"-ité",en:"-ity",
+  say:{en:"French -ité becomes English -ity.",fr:"Le -ité français devient -ity en anglais.",ar:"نهاية ité الفرنسية تصبح ity بالإنجليزية."},
+  words:[["université","university"],["qualité","quality"],["réalité","reality"],["possibilité","possibility"],["activité","activity"],["électricité","electricity"],["ville / cité","city"],["communauté","community"],["curiosité","curiosity"],["identité","identity"],["nationalité","nationality"],["personnalité","personality"],["priorité","priority"],["sécurité","security"],["société","society"],["créativité","creativity"]]},
+ {fr:"-eux / -euse",en:"-ous",
+  say:{en:"French -eux (feminine -euse) becomes English -ous, sometimes -ious.",fr:"Le -eux (féminin -euse) devient -ous, parfois -ious.",ar:"نهاية eux (وللمؤنث euse) تصبح ous وأحيانا ious."},
+  words:[["délicieux","delicious"],["nerveux","nervous"],["dangereux","dangerous"],["curieux","curious"],["sérieux","serious"],["généreux","generous"],["fameux","famous"],["mystérieux","mysterious"],["religieux","religious"],["précieux","precious"],["ambitieux","ambitious"],["furieux","furious"],["joyeux","joyous"],["anxieux","anxious"]]},
+ {fr:"-ique",en:"-ic / -ical",
+  say:{en:"French -ique becomes English -ic, or -ical for many adjectives.",fr:"Le -ique devient -ic, ou -ical pour beaucoup d'adjectifs.",ar:"نهاية ique تصبح ic أو ical."},
+  words:[["musique","music"],["magique","magic"],["électrique","electric"],["fantastique","fantastic"],["public","public"],["romantique","romantic"],["typique","typical"],["pratique","practical"],["politique","political / politics"],["classique","classic / classical"],["logique","logical"],["physique","physical"],["historique","historic"],["économique","economic"],["technique","technical"],["chimique","chemical"]]},
+ {fr:"-ie",en:"-y",
+  say:{en:"French -ie often becomes English -y.",fr:"Le -ie devient souvent -y.",ar:"نهاية ie تصبح غالبا y."},
+  words:[["géographie","geography"],["biologie","biology"],["photographie","photography"],["économie","economy"],["philosophie","philosophy"],["énergie","energy"],["famille","family"],["batterie","battery"],["catégorie","category"],["compagnie","company"],["comédie","comedy"],["copie","copy"],["galerie","gallery"],["stratégie","strategy"],["technologie","technology"]]},
+ {fr:"-aire",en:"-ary",
+  say:{en:"French -aire often becomes English -ary.",fr:"Le -aire devient souvent -ary.",ar:"نهاية aire تصبح غالبا ary."},
+  words:[["dictionnaire","dictionary"],["anniversaire","anniversary"],["salaire","salary"],["nécessaire","necessary"],["ordinaire","ordinary"],["secrétaire","secretary"],["vocabulaire","vocabulary"],["militaire","military"],["primaire","primary"],["temporaire","temporary"],["contraire","contrary"],["extraordinaire","extraordinary"]]},
+ {fr:"-oire",en:"-ory",
+  say:{en:"French -oire often becomes English -ory.",fr:"Le -oire devient souvent -ory.",ar:"نهاية oire تصبح غالبا ory."},
+  words:[["histoire","history / story"],["mémoire","memory"],["victoire","victory"],["laboratoire","laboratory"],["territoire","territory"],["obligatoire","obligatory"],["gloire","glory"],["accessoire","accessory"]]},
+ {fr:"-el / -elle",en:"-al",
+  say:{en:"French -el becomes English -al.",fr:"Le -el devient -al.",ar:"نهاية el تصبح al."},
+  words:[["naturel","natural"],["culturel","cultural"],["personnel","personal"],["professionnel","professional"],["officiel","official"],["réel","real"],["individuel","individual"],["exceptionnel","exceptional"],["traditionnel","traditional"],["essentiel","essential"],["virtuel","virtual"],["annuel","annual"]]},
+ {fr:"-if / -ive",en:"-ive",
+  say:{en:"French -if (feminine -ive) becomes English -ive.",fr:"Le -if (féminin -ive) devient -ive.",ar:"نهاية if (وللمؤنث ive) تصبح ive."},
+  words:[["actif","active"],["positif","positive"],["négatif","negative"],["créatif","creative"],["attentif","attentive"],["sportif","sporty"],["expressif","expressive"],["impulsif","impulsive"],["massif","massive"],["passif","passive"],["objectif","objective"],["naïf","naive"]]},
+ {fr:"-iste / -isme",en:"-ist / -ism",
+  say:{en:"French -iste becomes -ist, and -isme becomes -ism.",fr:"Le -iste devient -ist et le -isme devient -ism.",ar:"نهاية iste تصبح ist، و isme تصبح ism."},
+  words:[["artiste","artist"],["dentiste","dentist"],["touriste","tourist"],["journaliste","journalist"],["optimiste","optimist"],["pessimiste","pessimist"],["liste","list"],["tourisme","tourism"],["optimisme","optimism"],["racisme","racism"],["réalisme","realism"],["capitalisme","capitalism"]]},
+ {fr:"-eur",en:"-or / -er",
+  say:{en:"French -eur often becomes English -or, sometimes -er or -our.",fr:"Le -eur devient souvent -or, parfois -er ou -our.",ar:"نهاية eur تصبح غالبا or وأحيانا er أو our."},
+  words:[["acteur","actor"],["docteur","doctor"],["moteur","motor"],["directeur","director"],["inventeur","inventor"],["visiteur","visitor"],["erreur","error"],["couleur","colour / color"],["honneur","honour / honor"],["odeur","odour / odor"],["danseur","dancer"]]},
+ {fr:"-ment (adverb)",en:"-ly",
+  say:{en:"French adverbs ending in -ment become English adverbs ending in -ly.",fr:"Les adverbes en -ment deviennent des adverbes en -ly.",ar:"الظروف التي تنتهي بـ ment تصبح بالإنجليزية ly."},
+  words:[["rapidement","rapidly"],["facilement","easily"],["finalement","finally"],["exactement","exactly"],["absolument","absolutely"],["probablement","probably"],["normalement","normally"],["simplement","simply"],["directement","directly"],["généralement","generally"],["totalement","totally"],["vraiment","really"],["certainement","certainly"]]},
+ {fr:"-er (verb)",en:"(no ending)",
+  say:{en:"Many French verbs ending in -er are English verbs without the -er (sometimes with -e).",fr:"Beaucoup de verbes en -er sont des verbes anglais sans le -er.",ar:"كثير من الأفعال الفرنسية المنتهية بـ er هي أفعال إنجليزية بدون er."},
+  words:[["accepter","to accept"],["arriver","to arrive"],["changer","to change"],["continuer","to continue"],["danser","to dance"],["décider","to decide"],["expliquer","to explain"],["imaginer","to imagine"],["inviter","to invite"],["organiser","to organise"],["préparer","to prepare"],["présenter","to present"],["réserver","to reserve / to book"],["visiter","to visit"],["utiliser","to use"],["respecter","to respect"]]},
+ {fr:"-é (past)",en:"-ed",
+  say:{en:"The French past form in -é often matches an English form in -ed.",fr:"Le participe passé en -é correspond souvent à une forme anglaise en -ed.",ar:"صيغة الماضي الفرنسية بـ é تقابل غالبا الصيغة الإنجليزية بـ ed."},
+  words:[["accepté","accepted"],["arrivé","arrived"],["changé","changed"],["décidé","decided"],["organisé","organised"],["préparé","prepared"],["invité","invited"],["visité","visited"],["respecté","respected"],["intéressé","interested"],["imaginé","imagined"],["occupé","busy / occupied"]]},
+ {fr:"é-",en:"s-",
+  say:{en:"Many French words that start with é- start with s- in English. The old s fell out of French long ago.",fr:"Beaucoup de mots qui commencent par é- commencent par s- en anglais.",ar:"كثير من الكلمات التي تبدأ بحرف é بالفرنسية تبدأ بحرف s بالإنجليزية."},
+  words:[["école","school"],["étudiant","student"],["étrange","strange"],["épice","spice"],["éponge","sponge"],["état","state"],["étude","study"],["écran","screen"],["étoile","star"],["épouse","spouse"],["étable","stable"],["écureuil","squirrel"]]},
+ {fr:"ê, î, ô, â, û",en:"+ s",
+  say:{en:"A hat on a vowel (ê, î, ô, â, û) often shows an s that disappeared. Put the s back to find the English word.",fr:"L'accent circonflexe remplace souvent un s disparu. Remettez le s pour trouver le mot anglais.",ar:"علامة القبعة على الحرف (ê و ô وغيرها) مكان حرف s اختفى. أعيدي s تجدين الكلمة الإنجليزية."},
+  words:[["forêt","forest"],["fête","feast"],["hôpital","hospital"],["île","isle / island"],["coût","cost"],["honnête","honest"],["intérêt","interest"],["bête","beast"],["pâte","paste / pasta"],["hôte","host"],["arrêter","to arrest / to stop"],["côte","coast"],["château","castle"],["tempête","tempest / storm"],["conquête","conquest"]]},
+ {fr:"-ence / -ance",en:"-ence / -ance",
+  say:{en:"Words ending in -ence and -ance are almost always the same.",fr:"Les mots en -ence et -ance sont presque toujours les mêmes.",ar:"الكلمات المنتهية بـ ence و ance غالبا نفسها."},
+  words:[["différence","difference"],["expérience","experience"],["science","science"],["patience","patience"],["présence","presence"],["violence","violence"],["référence","reference"],["importance","importance"],["distance","distance"],["chance","chance / luck"],["assurance","insurance"],["confiance","confidence / trust"]]},
+ {fr:"-able / -ible",en:"-able / -ible",
+  say:{en:"Words ending in -able and -ible are very often the same.",fr:"Les mots en -able et -ible sont très souvent les mêmes.",ar:"الكلمات المنتهية بـ able و ible غالبا نفسها."},
+  words:[["agréable","agreeable / pleasant"],["confortable","comfortable"],["incroyable","incredible"],["responsable","responsible"],["possible","possible"],["accessible","accessible"],["remarquable","remarkable"],["acceptable","acceptable"],["adorable","adorable"],["terrible","terrible"]]},
+ {fr:"-ure",en:"-ure",
+  say:{en:"Words ending in -ure are often the same.",fr:"Les mots en -ure sont souvent les mêmes.",ar:"الكلمات المنتهية بـ ure غالبا نفسها."},
+  words:[["culture","culture"],["nature","nature"],["température","temperature"],["aventure","adventure"],["architecture","architecture"],["littérature","literature"],["agriculture","agriculture"],["structure","structure"],["signature","signature"],["mesure","measure"],["posture","posture"]]},
+ {fr:"-ant / -ent",en:"-ant / -ent",
+  say:{en:"Adjectives ending in -ant and -ent are often the same.",fr:"Les adjectifs en -ant et -ent sont souvent les mêmes.",ar:"الصفات المنتهية بـ ant و ent غالبا نفسها."},
+  words:[["important","important"],["élégant","elegant"],["different"],["excellent","excellent"],["intelligent","intelligent"],["urgent","urgent"],["évident","evident / obvious"],["récent","recent"],["permanent","permanent"],["absent","absent"],["présent","present"],["patient","patient"]]},
+ {fr:"-gramme / -logue",en:"-gram / -logue",
+  say:{en:"French -gramme becomes -gram, and -logue stays -logue (American English often writes -log).",fr:"Le -gramme devient -gram ; le -logue reste -logue.",ar:"gramme تصبح gram، و logue تبقى كما هي."},
+  words:[["programme","programme / program"],["kilogramme","kilogram"],["télégramme","telegram"],["diagramme","diagram"],["dialogue","dialogue"],["catalogue","catalogue / catalog"],["monologue","monologue"],["prologue","prologue"]]}
+];
+
+const FALSE_FRIENDS = [
+ {fr:"actuellement",looks:"actually",means:{en:"currently, now",fr:"en ce moment",ar:"حاليا"},right:"actually = en fait"},
+ {fr:"librairie",looks:"library",means:{en:"bookshop",fr:"magasin de livres",ar:"مكتبة لبيع الكتب"},right:"library = bibliothèque"},
+ {fr:"attendre",looks:"attend",means:{en:"to wait",fr:"patienter",ar:"ينتظر"},right:"to attend = assister à"},
+ {fr:"sensible",looks:"sensible",means:{en:"sensitive",fr:"qui ressent fort",ar:"حساس"},right:"sensible = raisonnable"},
+ {fr:"assister à",looks:"assist",means:{en:"to attend, to be present at",fr:"être présent à",ar:"يحضر"},right:"to assist = aider"},
+ {fr:"blesser",looks:"bless",means:{en:"to hurt, to injure",fr:"faire mal",ar:"يجرح"},right:"to bless = bénir"},
+ {fr:"éventuellement",looks:"eventually",means:{en:"possibly, maybe",fr:"peut-être",ar:"ربما"},right:"eventually = finalement"},
+ {fr:"rester",looks:"rest",means:{en:"to stay",fr:"ne pas partir",ar:"يبقى"},right:"to rest = se reposer"},
+ {fr:"location",looks:"location",means:{en:"renting, rental",fr:"le fait de louer",ar:"الإيجار"},right:"location (place) = endroit / emplacement"},
+ {fr:"journée",looks:"journey",means:{en:"day",fr:"une journée entière",ar:"يوم (طوال اليوم)"},right:"journey = voyage / trajet"},
+ {fr:"coin",looks:"coin",means:{en:"corner",fr:"angle",ar:"زاوية"},right:"coin = pièce de monnaie"},
+ {fr:"monnaie",looks:"money",means:{en:"change, coins, currency",fr:"les pièces",ar:"الفكة أو العملة"},right:"money = argent"},
+ {fr:"collège",looks:"college",means:{en:"middle school",fr:"école de 11 à 15 ans",ar:"المدرسة الإعدادية"},right:"college = université / faculté"},
+ {fr:"crayon",looks:"crayon",means:{en:"pencil",fr:"pour écrire",ar:"قلم رصاص"},right:"crayon (colour) = crayon de couleur / pastel"},
+ {fr:"passer un examen",looks:"pass an exam",means:{en:"to take an exam",fr:"faire l'examen",ar:"يجتاز أو يدخل الامتحان (ليس بالضرورة ينجح)"},right:"to pass an exam = réussir un examen"},
+ {fr:"déception",looks:"deception",means:{en:"disappointment",fr:"tristesse quand on attendait mieux",ar:"خيبة أمل"},right:"deception = tromperie"},
+ {fr:"large",looks:"large",means:{en:"wide",fr:"pas étroit",ar:"عريض"},right:"large (big) = grand"},
+ {fr:"car",looks:"car",means:{en:"because / coach (bus)",fr:"parce que, ou un autocar",ar:"لأن، أو حافلة"},right:"car = voiture"}
+];
+
+</script>
+<script>
+{
+const T={
+ brand:{ar:"كتاب القراءة",en:"Reading book",fr:"Livre de lecture"},
+ title:{ar:"الإنجليزية والفرنسية جنبا إلى جنب",en:"English and French side by side",fr:"L'anglais et le français côte à côte"},
+ sub:{ar:"محادثات يومية تقرئينها باللغتين معا، والكلمات الصغيرة التي نستعملها في كل شيء، والكلمات التي تشترك فيها اللغتان.",en:"Everyday conversations to read in both languages at once, the small words we use in everything, and the words the two languages share.",fr:"Des conversations de tous les jours dans les deux langues, les petits mots qu'on utilise partout, et les mots que les deux langues partagent."},
+ nTalk:{ar:"محادثة",en:"conversations",fr:"conversations"},
+ nSmall:{ar:"كلمة يومية",en:"everyday words",fr:"mots du quotidien"},
+ nShared:{ar:"كلمة مشتركة",en:"shared words",fr:"mots communs"},
+ tabTalk:{ar:"المحادثات",en:"Conversations",fr:"Conversations"},
+ tabSmall:{ar:"الكلمات اليومية",en:"Everyday words",fr:"Mots du quotidien"},
+ tabWords:{ar:"الكلمات المشتركة",en:"Shared words",fr:"Mots communs"},
+ show:{ar:"اعرضي:",en:"Show:",fr:"Afficher :"},
+ both:{ar:"اللغتين",en:"Both",fr:"Les deux"},
+ enOnly:{ar:"الإنجليزية فقط",en:"English only",fr:"Anglais seulement"},
+ frOnly:{ar:"الفرنسية فقط",en:"French only",fr:"Français seulement"},
+ hintBoth:{ar:"اضغطي على أي جملة لتسمعيها.",en:"Tap any sentence to hear it.",fr:"Touchez une phrase pour l'écouter."},
+ hintOne:{ar:"حاولي فهم الجملة أولا، ثم اضغطي على الجهة المخفية لتري الترجمة.",en:"Try to understand each line first, then tap the hidden side to see the translation.",fr:"Essayez de comprendre la phrase, puis touchez le côté caché pour voir la traduction."},
+ tap:{ar:"اضغطي للعرض",en:"Tap to show",fr:"Touchez pour voir"},
+ playEn:{ar:"استمعي بالإنجليزية",en:"Play English",fr:"Écouter l'anglais"},
+ playFr:{ar:"استمعي بالفرنسية",en:"Play French",fr:"Écouter le français"},
+ stop:{ar:"إيقاف",en:"Stop",fr:"Arrêter"},
+ slow:{ar:"أبطأ",en:"Slower",fr:"Plus lent"},
+ prev:{ar:"المحادثة السابقة",en:"Previous",fr:"Précédente"},
+ next:{ar:"المحادثة التالية",en:"Next",fr:"Suivante"},
+ phrases:{ar:"عبارات للحفظ",en:"Phrases to keep",fr:"Expressions à retenir"},
+ note:{ar:"ملاحظة",en:"Good to know",fr:"Bon à savoir"},
+ smallIntro:{ar:"الكلمات الصغيرة التي نستعملها في كل جملة: أدوات السؤال، الضمائر، كلمات الربط، الوقت، المكان، الأفعال اليومية والردود القصيرة. اضغطي EN أو FR لتسمعي الكلمة.",en:"The small words we use in every sentence: question words, pronouns, linking words, time, place, daily verbs and short answers. Tap EN or FR to hear a word.",fr:"Les petits mots de chaque phrase : questions, pronoms, mots de liaison, temps, lieu, verbes du quotidien et réponses courtes. Touchez EN ou FR pour écouter."},
+ all:{ar:"الكل",en:"All",fr:"Tout"},
+ search:{ar:"ابحثي عن كلمة بالإنجليزية أو الفرنسية",en:"Search a word in English or French",fr:"Chercher un mot en anglais ou en français"},
+ none:{ar:"لا توجد نتيجة.",en:"Nothing found.",fr:"Aucun résultat."},
+ wordsIntro:{ar:"آلاف الكلمات متشابهة بين الإنجليزية والفرنسية. إذا عرفت القاعدة، تعرفين الكلمة في اللغة الأخرى. الكتابة قريبة لكن الصوت يختلف، لذلك استمعي لكل كلمة.",en:"Thousands of words are almost the same in English and French. Once you know the pattern, you know the word in the other language. The spelling is close but the sound is different, so listen to each word.",fr:"Des milliers de mots se ressemblent en anglais et en français. Si vous connaissez la règle, vous connaissez le mot dans l'autre langue. L'orthographe est proche mais le son change : écoutez chaque mot."},
+ sameTitle:{ar:"نفس الكتابة تماما",en:"Spelled exactly the same",fr:"Exactement la même orthographe"},
+ sameSay:{ar:"اضغطي على الكلمة لتسمعيها بالإنجليزية ثم بالفرنسية.",en:"Tap a word: you hear it in English, then in French.",fr:"Touchez un mot : vous l'entendez en anglais, puis en français."},
+ rulesTitle:{ar:"قواعد تحول الكلمة الفرنسية إلى إنجليزية",en:"Patterns that turn a French word into an English one",fr:"Les règles qui transforment un mot français en mot anglais"},
+ ffTitle:{ar:"احذري: أصدقاء مزيفون",en:"Careful: false friends",fr:"Attention : faux amis"},
+ ffSay:{ar:"كلمات تبدو متشابهة لكن معناها مختلف.",en:"These look the same but mean something different.",fr:"Ils se ressemblent mais ne veulent pas dire la même chose."},
+ means:{ar:"المعنى الصحيح",en:"It means",fr:"Ça veut dire"}
+};
+let L='ar',VIEW='both',CUR=0,SLOW=false,G='all',RG='all';
+try{L=localStorage.getItem('rb-lang')||'ar';CUR=+(localStorage.getItem('rb-cur')||0)||0}catch(e){}
+if(CUR>=DIALOGUES.length)CUR=0;
+const $=s=>document.querySelector(s);
+const tr=k=>(T[k]&&T[k][L])||k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function voice(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang==='en'?'en-us':'fr-fr'))||vs.find(v=>v.lang.toLowerCase().startsWith(lang));}
+function say(text,lang,then){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(text).replace(/\s*\/\s*/g,', ').replace(/→/g,', '));u.lang=lang==='en'?'en-US':'fr-FR';const v=voice(lang);if(v)u.voice=v;u.rate=SLOW?0.75:0.95;if(then)u.onend=then;speechSynthesis.speak(u);}
+function sayAll(lang){speechSynthesis.cancel();const d=DIALOGUES[CUR];let i=0;const next=()=>{if(i>=d.lines.length)return;const l=d.lines[i++];say(lang==='en'?l[1]:l[2],lang,next)};next();}
+const sbtn=(en,fr)=>`<div class="s"><button data-w="${esc(fr)}" data-wl="fr">FR</button><button data-w="${esc(en)}" data-wl="en">EN</button></div>`;
+
+function langs(){$('#langs').innerHTML=[['ar','العربية'],['en','English'],['fr','Français']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===L}">${n}</button>`).join('');}
+function stats(){const nS=SMALL.reduce((a,g)=>a+g.words.length,0),nW=SAME_WORDS.length+RULES.reduce((a,r)=>a+r.words.length,0)+FALSE_FRIENDS.length;
+ $('#stats').innerHTML=`<span><b>${DIALOGUES.length}</b> ${tr('nTalk')}</span><span><b>${nS}</b> ${tr('nSmall')}</span><span><b>${nW}</b> ${tr('nShared')}</span>`;}
+function who(d,s){const w=d.who[s];return typeof w==='string'?w:w[L];}
+function renderView(){
+ $('#view').innerHTML=[['both','both'],['en','enOnly'],['fr','frOnly']].map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===VIEW}">${tr(t)}</button>`).join('');
+ $('#viewhint').textContent=VIEW==='both'?tr('hintBoth'):tr('hintOne');
+}
+function renderList(){$('#dlist').innerHTML=DIALOGUES.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===CUR}">${i+1}. ${esc(L==='fr'?d.title.fr:d.title.en)}</button>`).join('');}
+function renderDialogue(){
+ const d=DIALOGUES[CUR];
+ const rows=d.lines.map((l,i)=>`<div class="row"><div class="who">${esc(who(d,l[0]))}</div>
+   <div class="cell en${VIEW==='fr'?' hid':''}" data-i="${i}" data-lang="en" data-tap="${esc(tr('tap'))}"><span class="txt">${esc(l[1])}</span></div>
+   <div class="cell fr${VIEW==='en'?' hid':''}" data-i="${i}" data-lang="fr" data-tap="${esc(tr('tap'))}" lang="fr"><span class="txt">${esc(l[2])}</span></div></div>`).join('');
+ const ph=d.phrases.map(p=>`<div>${esc(p[0])}</div><div class="f" lang="fr">${esc(p[1])}</div>`).join('');
+ $('#dialogue').innerHTML=`<div class="card">
+  <div class="dhead"><div class="t"><h2>${CUR+1}. ${esc(d.title.en)}</h2><div class="fr" lang="fr">${esc(d.title.fr)}</div></div>
+   <div class="ui topic">${esc(d.topic[L])}</div></div>
+  <div class="bar"><button class="btn main" data-play="en">${tr('playEn')}</button><button class="btn frb" data-play="fr">${tr('playFr')}</button><button class="btn" data-stop>${tr('stop')}</button><button class="btn" data-slow aria-pressed="${SLOW}">${tr('slow')}</button></div>
+  <div class="cols"><div class="colhead"><span></span><span>English</span><span>Français</span></div>${rows}</div>
+  <div class="box"><h3 class="ui">${tr('phrases')}</h3><div class="ph">${ph}</div></div>
+  ${d.note?`<div class="box note"><h3 class="ui">${tr('note')}</h3><p class="ui">${esc(d.note[L])}</p></div>`:''}
+  <div class="nav"><button class="btn" data-go="-1" ${CUR===0?'disabled':''}>${tr('prev')}</button><button class="btn main" data-go="1" ${CUR===DIALOGUES.length-1?'disabled':''}>${tr('next')}</button></div>
+ </div>`;
+}
+function renderSmall(){
+ const q=norm($('#q-small').value.trim());
+ $('#glist').innerHTML=[['all',tr('all')],...SMALL.map(g=>[g.id,g.name[L]])].map(([k,n])=>`<button data-g="${k}" aria-pressed="${k===G}" class="ui">${esc(n)}</button>`).join('');
+ const html=SMALL.filter(g=>q||G==='all'||g.id===G).map(g=>{
+  const ws=g.words.filter(w=>!q||norm(w[0]).includes(q)||norm(w[1]).includes(q)||norm(w[2]).includes(q)||norm(w[3]).includes(q));
+  if(!ws.length)return '';
+  return `<div class="grp"><h2 class="ui">${esc(g.name[L])}</h2>${g.note?`<p class="hint ui">${esc(g.note[L])}</p>`:''}<div class="sw">${ws.map(w=>`<div class="it"><div><span class="e">${esc(w[0])}</span> &nbsp;·&nbsp; <span class="f" lang="fr">${esc(w[1])}</span>${w[2]?`<div class="ex">${esc(w[2])} <i lang="fr">${esc(w[3])}</i></div>`:''}</div>${sbtn(w[2]||w[0],w[3]||w[1])}</div>`).join('')}</div></div>`}).join('');
+ $('#groups').innerHTML=html||`<p class="empty ui">${tr('none')}</p>`;
+}
+function renderWords(){
+ const q=norm($('#q-words').value.trim());
+ const sm=SAME_WORDS.filter(w=>!q||norm(w).includes(q));
+ $('#same').innerHTML=sm.map(w=>`<button data-same="${esc(w)}">${esc(w)}</button>`).join('')||`<span class="empty ui">${tr('none')}</span>`;
+ $('#rlist').innerHTML=[['all',tr('all')],...RULES.map((r,i)=>[String(i),r.fr+' → '+r.en])].map(([k,n])=>`<button data-rg="${k}" aria-pressed="${k===RG}">${esc(n)}</button>`).join('');
+ $('#rules').innerHTML=RULES.map((r,i)=>{
+  if(!q&&RG!=='all'&&RG!==String(i))return '';
+  const ws=r.words.filter(w=>!q||norm(w[0]).includes(q)||norm(w[1]).includes(q));if(!ws.length)return '';
+  return `<div class="rule"><div class="pat"><span class="f">${esc(r.fr)}</span><span>→</span><span class="e">${esc(r.en)}</span></div>
+  <p class="ui">${esc(r.say[L])}</p>
+  <div class="wl">${ws.map(w=>`<div class="w"><div class="pair"><span class="f" lang="fr">${esc(w[0])}</span> → <span class="e">${esc(w[1])}</span></div>${sbtn(w[1],w[0])}</div>`).join('')}</div></div>`}).join('');
+ $('#ff').innerHTML=FALSE_FRIENDS.filter(f=>!q||norm(f.fr).includes(q)||norm(f.looks).includes(q)).map(f=>`<div class="it"><div class="lat"><b lang="fr">${esc(f.fr)}</b> &ne; ${esc(f.looks)}</div><div class="ui mean" dir="${L==='ar'?'rtl':'ltr'}"><span class="x">${tr('means')}:</span> <b>${esc(f.means[L])}</b></div><div class="lat sm">${esc(f.right)}</div></div>`).join('');
+}
+function all(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
+ $('#q-small').placeholder=tr('search');$('#q-words').placeholder=tr('search');
+ langs();stats();renderView();renderList();renderDialogue();renderSmall();renderWords();
+}
+function showTab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['talk','small','words'].forEach(id=>$('#'+id).hidden=id!==t);save('rb-tab',t);}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,.cell');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;save('rb-lang',L);all();return}
+ if(b.dataset.tab){showTab(b.dataset.tab);return}
+ if(b.dataset.v){VIEW=b.dataset.v;renderView();renderDialogue();return}
+ if(b.dataset.d){CUR=+b.dataset.d;save('rb-cur',CUR);speechSynthesis.cancel();renderList();renderDialogue();$('#dialogue').scrollIntoView({block:'start'});return}
+ if(b.dataset.go){CUR=Math.max(0,Math.min(DIALOGUES.length-1,CUR+ +b.dataset.go));save('rb-cur',CUR);speechSynthesis.cancel();renderList();renderDialogue();$('#dialogue').scrollIntoView({block:'start'});return}
+ if(b.dataset.play){sayAll(b.dataset.play);return}
+ if('stop' in b.dataset){speechSynthesis.cancel();return}
+ if('slow' in b.dataset){SLOW=!SLOW;renderDialogue();return}
+ if(b.dataset.g){G=b.dataset.g;renderSmall();return}
+ if(b.dataset.rg){RG=b.dataset.rg;renderWords();return}
+ if(b.dataset.same){speechSynthesis.cancel();const w=b.dataset.same;say(w,'en',()=>say(w,'fr'));return}
+ if(b.dataset.w){speechSynthesis.cancel();say(b.dataset.w,b.dataset.wl);return}
+ if(b.classList.contains('cell')){
+  if(b.classList.contains('hid')){b.classList.remove('hid');return}
+  const l=DIALOGUES[CUR].lines[+b.dataset.i];speechSynthesis.cancel();say(b.dataset.lang==='en'?l[1]:l[2],b.dataset.lang);return}
+});
+$('#q-small').addEventListener('input',renderSmall);
+$('#q-words').addEventListener('input',renderWords);
+all();
+let t0='talk';try{t0=localStorage.getItem('rb-tab')||'talk'}catch(e){}
+showTab(['talk','small','words'].includes(t0)?t0:'talk');
+}
+</script>
+</body>
+</html>
