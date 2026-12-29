@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دروس الإملاء والقواعد · Kerima Planner</title>
+<meta name="claude:search" content="A short Arabic spelling and grammar course built on one person's level test: hamzat al-wasl and al-qat', hamza at the end of a word, final alif, the five nouns, then review lessons on hamza in the middle, ta marbuta and tanween, silent letters, dad and dha, and a grammar review with a final test. Each lesson has the rule in simple words, examples with the reason, a trick to remember, choose-the-right-word practice and a type-the-word practice with Check, hint and answer. Light soft green look, Arabic with English and French explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--field:#dcefe6;--soft:#eef7f2;--ink:#14332a;--mute:#4b6a5f;--line:#c6e0d3;--teal:#1f7a5c;--accent:#d2554f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Noto Naskh Arabic",Inter,serif;font-size:17px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.15;margin:0 0 12px}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"Noto Naskh Arabic",serif;line-height:1.45}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:24px}h3{font-size:19px}
+header{background:var(--field)}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--teal)}
+.langs{display:flex;gap:6px}
+.langs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button,input{font:inherit}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;font-size:16px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{padding:24px 16px 30px}
+.hero p{color:var(--mute);margin:0 0 10px;max-width:62ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stats span{background:#fff;border-radius:999px;padding:6px 14px;font-size:15px}
+.bar{height:8px;background:#fff;border-radius:99px;overflow:hidden;margin-top:16px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.list{display:grid;gap:10px;margin:18px 0}
+.item{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;text-align:start;color:var(--ink);cursor:pointer;width:100%}
+.item:disabled{cursor:default;background:var(--soft);opacity:.75}
+.item .n{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;color:var(--teal);text-align:center}
+.item b{display:block;font-size:17px}
+.item small{color:var(--mute);font-size:14px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag.weak{background:#fbe7e5;color:#8f2f2a}
+.tag.done{background:var(--teal);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;background:#fff}
+.crumb{background:none;border:0;color:var(--teal);cursor:pointer;min-height:44px;padding:0;font-size:15px;text-decoration:underline}
+.rule{margin:0;padding-inline-start:20px}
+.rule li{margin:8px 0}
+.ar{font-family:"Noto Naskh Arabic",serif}
+.ex{display:grid;gap:8px}
+.ex div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 14px}
+.ex .w{font-family:"Noto Naskh Arabic",serif;font-size:24px;direction:rtl}
+.ex small{color:var(--mute);font-size:15px}
+.trick{background:var(--field);border-radius:14px;padding:14px 16px}
+.trick b{color:var(--teal)}
+.mine{border-inline-start:4px solid var(--accent);background:#fdf3f2;border-radius:12px;padding:12px 14px;margin-top:12px}
+.q{margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.sent{font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;direction:rtl;text-align:right;margin:0 0 10px}
+.sent u{text-decoration:none;border-bottom:2px dashed var(--teal);padding:0 1.2em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;min-width:6em;padding:6px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;font-family:"Noto Naskh Arabic",serif;font-size:22px}
+.opt.ok{border-color:var(--teal);background:var(--soft);font-weight:700}
+.opt.no{border-color:var(--accent);background:#fdf3f2}
+.fb{margin:10px 0 0;font-size:15px;border-radius:10px;padding:8px 12px}
+.fb.ok{background:var(--soft);color:var(--teal)}
+.fb.no{background:#fdf3f2;color:#8f2f2a}
+.wr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wr input{flex:1 1 12em;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;font-family:"Noto Naskh Arabic",serif;font-size:22px;direction:rtl;color:var(--ink);background:#fff}
+.wq{font-size:17px;margin:0 0 8px}
+.wq .ar{font-size:22px}
+.score{font-size:15px;color:var(--mute);margin:0 0 12px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 24px}
+.later{color:var(--mute);font-size:15px}
+@media(max-width:520px){.item{grid-template-columns:2.4em minmax(0,1fr)}.item .tag{grid-column:2}.ex div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="brand" href="../#study" id="toPlanner" style="text-decoration:none">Kerima Planner</a><span class="brand" id="brand" style="color:var(--ink)">دروس الإملاء والقواعد</span></span><div class="langs" id="langs" role="group" aria-label="Language"></div></div><div id="headx"></div></header>
+<main class="wrap" id="app"><p>...</p></main>
+<script>
+{
+const T={
+ar:{dir:'rtl',title:'دروس الإملاء والقواعد',intro:'دروس مبنية على نتيجة اختبارك (المستوى 2 من 3، 17 من 21). نبدأ بالقواعد التي أخطأتِ فيها، ثم مراجعة خفيفة لبقية القواعد. كل درس حوالي 20 دقيقة.',les:'{n} دروس',min:'20 دقيقة لكل درس',done:'{n} من {t} انتهت',weak:'نقطة ضعف',rev:'مراجعة',fin:'انتهى',soon:'قريبًا',back:'كل الدروس',ruleH:'القاعدة',exH:'أمثلة',trickH:'طريقة سهلة للتذكر',mineH:'خطؤك في الاختبار',p1H:'تدريب 1: اختاري الصحيح',p2H:'تدريب 2: اكتبي الكلمة بنفسك',p2hint:'اكتبي بلوحة المفاتيح العربية. لا يهم التشكيل.',check:'تحقّقي',hint:'تلميح',show:'الجواب',right:'صحيح',wrong:'ليس صحيحًا. الصحيح: {a}',tryw:'ليس بعد. جرّبي مرة أخرى.',ans:'الجواب: {a}',sc:'{c} من {t} صحيحة',mark:'أنهيتُ هذا الدرس',marked:'انتهى هذا الدرس',unmark:'لم أنتهِ بعد',next:'الدرس التالي',prev:'الدرس السابق',sample:'هذه نسخة للتجربة: الدرسان 1 و 2 جاهزان، والباقي أبنيه بعد رأيك.'},
+en:{dir:'ltr',title:'Spelling and grammar lessons',intro:'Lessons built on your test result (level 2 of 3, 17 of 21). First the rules you missed, then a light review of the rest. Each lesson is about 20 minutes.',les:'{n} lessons',min:'20 minutes a lesson',done:'{n} of {t} done',weak:'Weak point',rev:'Review',fin:'Done',soon:'Coming',back:'All lessons',ruleH:'The rule',exH:'Examples',trickH:'An easy way to remember',mineH:'Your mistake in the test',p1H:'Practice 1: choose the right one',p2H:'Practice 2: write the word yourself',p2hint:'Type with the Arabic keyboard. Vowel marks do not matter.',check:'Check',hint:'Hint',show:'Answer',right:'Correct',wrong:'Not right. Correct: {a}',tryw:'Not yet. Try again.',ans:'Answer: {a}',sc:'{c} of {t} correct',mark:'I finished this lesson',marked:'Lesson finished',unmark:'Not finished yet',next:'Next lesson',prev:'Previous lesson',sample:'This is a sample: lessons 1 and 2 are ready, I build the rest after your opinion.'},
+fr:{dir:'ltr',title:'Leçons d\'orthographe et de grammaire',intro:'Des leçons construites sur votre test (niveau 2 sur 3, 17 sur 21). D\'abord les règles ratées, puis une révision légère du reste. Chaque leçon dure environ 20 minutes.',les:'{n} leçons',min:'20 minutes par leçon',done:'{n} sur {t} terminées',weak:'Point faible',rev:'Révision',fin:'Terminé',soon:'Bientôt',back:'Toutes les leçons',ruleH:'La règle',exH:'Exemples',trickH:'Un moyen facile de retenir',mineH:'Votre erreur au test',p1H:'Exercice 1 : choisissez le bon mot',p2H:'Exercice 2 : écrivez le mot vous-même',p2hint:'Tapez avec le clavier arabe. Les voyelles ne comptent pas.',check:'Vérifier',hint:'Indice',show:'Réponse',right:'Juste',wrong:'Pas juste. Bonne réponse : {a}',tryw:'Pas encore. Réessayez.',ans:'Réponse : {a}',sc:'{c} sur {t} justes',mark:'J\'ai fini cette leçon',marked:'Leçon terminée',unmark:'Pas encore fini',next:'Leçon suivante',prev:'Leçon précédente',sample:'Ceci est un essai : les leçons 1 et 2 sont prêtes, je fais la suite après votre avis.'}};
+// text fields: [en, ar, fr]
+const LS=[
+{id:1,weak:1,title:['Hamzat al-wasl and hamzat al-qat\'','همزة الوصل وهمزة القطع','Hamza de liaison et hamza de coupure'],
+sub:['استخراج or إستخراج?','استخراج أم إستخراج؟','استخراج ou إستخراج ?'],
+rule:[
+['Hamzat al-wasl is said only when you start with the word, and disappears in the middle of speech. We write a plain alif (ا), with no hamza.','همزة الوصل تُنطق إذا بدأنا بالكلمة، وتختفي في وسط الكلام. نكتبها ألفًا فقط (ا) دون همزة.','La hamza de liaison se dit seulement au début de la phrase et disparaît au milieu. On écrit un alif simple (ا), sans hamza.'],
+['It is wasl in: the past, the order and the masdar of 5 and 6 letter verbs (انطلق، انطلاق، استخرج، استخراج، اجتمع، اجتماع), the order of 3 letter verbs (اكتبْ، اذهبْ، افتحْ), al- (ال), and a few nouns: اسم، ابن، ابنة، امرأة، اثنان، اثنتان.','تكون وصلًا في: ماضي الفعل الخماسي والسداسي وأمره ومصدره (انطلق، انطلاق، استخرج، استخراج، اجتمع، اجتماع)، وأمر الفعل الثلاثي (اكتبْ، اذهبْ، افتحْ)، و«ال»، وأسماء قليلة: اسم، ابن، ابنة، امرأة، اثنان، اثنتان.','Elle est de liaison dans : le passé, l\'impératif et le masdar des verbes de 5 et 6 lettres (انطلق، انطلاق، استخرج، استخراج), l\'impératif des verbes de 3 lettres (اكتبْ، اذهبْ), « ال », et quelques noms : اسم، ابن، ابنة، امرأة، اثنان.'],
+['Hamzat al-qat\' is always said, so it is always written (أ or إ): the past, order and masdar of 4 letter verbs (أكرم، أكرِمْ، إكرام، أرسل، إرسال), verbs whose own letters start with hamza (أخذ، أكل، أمر), words like إنّ، أنّ، إلى، أو، إذا، and all other nouns (أحمد، أمّ، أخت، إبراهيم).','همزة القطع تُنطق دائمًا، فتُكتب دائمًا (أ أو إ): ماضي الفعل الرباعي وأمره ومصدره (أكرم، أكرِمْ، إكرام، أرسل، إرسال)، والأفعال التي أصلها همزة (أخذ، أكل، أمر)، والحروف مثل إنّ وأنّ وإلى وأو وإذا، وبقية الأسماء (أحمد، أمّ، أخت، إبراهيم).','La hamza de coupure se dit toujours, donc elle s\'écrit toujours (أ ou إ) : passé, impératif et masdar des verbes de 4 lettres (أكرم، إكرام، أرسل، إرسال), verbes qui commencent par une hamza (أخذ، أكل), des mots comme إنّ، أنّ، إلى، أو، إذا, et les autres noms (أحمد، أمّ، أخت).'],
+['Where to put it: if the hamza has kasra, it goes under the alif (إكرام، إلى، إنّ). Otherwise it goes on top (أكرم، أحمد، أُمّ).','أين نضعها: إذا كانت مكسورة نكتبها تحت الألف (إكرام، إلى، إنّ)، وإلا فوقها (أكرم، أحمد، أُمّ).','Où la mettre : avec kasra, sous l\'alif (إكرام، إلى، إنّ) ; sinon, dessus (أكرم، أحمد، أُمّ).']],
+ex:[['استخراج',['6 letter verb استخرج: wasl','فعل سداسي «استخرج»: وصل','verbe de 6 lettres استخرج : liaison']],['انتظار',['5 letter verb انتظر: wasl','فعل خماسي «انتظر»: وصل','verbe de 5 lettres انتظر : liaison']],['اكتبْ',['order of a 3 letter verb: wasl','أمر فعل ثلاثي: وصل','impératif d\'un verbe de 3 lettres : liaison']],['إرسال',['4 letter verb أرسل, with kasra: qat\' under','فعل رباعي «أرسل» مكسورة: قطع تحت الألف','verbe de 4 lettres أرسل, avec kasra : coupure dessous']],['أكرمَ',['4 letter verb, with fatha: qat\' on top','فعل رباعي مفتوح: قطع فوق الألف','verbe de 4 lettres, avec fatha : coupure dessus']],['ابن',['one of the few wasl nouns','من الأسماء القليلة التي همزتها وصل','un des rares noms à liaison']]],
+trick:['Put و before the word and say it. If you still hear the hamza (وأَكرم، وإِرسال), it is qat\': write it. If it disappears (وَسْتخراج، وَنْتظار), it is wasl: plain alif.','ضعي «و» قبل الكلمة وانطقيها. إذا سمعتِ الهمزة (وأَكرم، وإِرسال) فهي قطع: اكتبيها. وإذا اختفت (وَسْتخراج، وَنْتظار) فهي وصل: ألف فقط.','Mettez و devant le mot et dites-le. Si vous entendez encore la hamza (وأَكرم، وإِرسال), c\'est une coupure : écrivez-la. Si elle disparaît (وَسْتخراج), c\'est une liaison : alif simple.'],
+mine:['You wrote إستخراج. استخراج comes from استخرج (6 letters), so it is wasl: no hamza. Say «واستخراج»: the hamza is gone.','كتبتِ «إستخراج». الكلمة من «استخرج» (6 أحرف)، فهمزتها وصل ولا تُكتب. انطقي «واستخراج»: الهمزة تختفي.','Vous avez écrit إستخراج. Le mot vient de استخرج (6 lettres) : hamza de liaison, on ne l\'écrit pas. Dites « واستخراج » : la hamza disparaît.'],
+choose:[
+['__ الفريقُ في المباراة.',['انتصر','إنتصر','أنتصر'],0,['انتصر is a 5 letter verb: wasl.','«انتصر» فعل خماسي: همزة وصل.','انتصر est un verbe de 5 lettres : liaison.']],
+['أرجو __ الملف اليوم.',['إرسال','ارسال','أرسال'],0,['From أرسل (4 letters): qat\' with kasra, under the alif.','من «أرسل» (رباعي): همزة قطع مكسورة تحت الألف.','De أرسل (4 lettres) : coupure avec kasra, sous l\'alif.']],
+['يا أحمد، __ الدرسَ جيدًا.',['افهمْ','إفهمْ','أفهمْ'],0,['Order of the 3 letter verb فهم: wasl.','أمر الفعل الثلاثي «فهم»: همزة وصل.','Impératif du verbe de 3 lettres فهم : liaison.']],
+['حضرتُ __ الأمهات في المدرسة.',['اجتماع','إجتماع','أجتماع'],0,['From اجتمع (5 letters): wasl.','من «اجتمع» (خماسي): همزة وصل.','De اجتمع (5 lettres) : liaison.']],
+['__ الضيوفَ أمس.',['أكرمنا','اكرمنا','إكرمنا'],0,['أكرم is a 4 letter verb: qat\', with fatha on top.','«أكرم» فعل رباعي: همزة قطع مفتوحة فوق الألف.','أكرم est un verbe de 4 lettres : coupure, avec fatha dessus.']],
+['هذا __ صديقتي.',['ابن','إبن','أبن'],0,['ابن is one of the few wasl nouns.','«ابن» من الأسماء التي همزتها وصل.','ابن fait partie des noms à liaison.']],
+['ذهبتُ __ السوق.',['إلى','الى','ألى'],0,['إلى is a word with hamzat al-qat\' and kasra.','«إلى» حرف همزته قطع مكسورة.','إلى a une hamza de coupure avec kasra.']]],
+write:[
+[['The masdar of','مصدر الفعل','Le masdar de'],'استعمل','استعمال',['6 letters: wasl, no hamza.','6 أحرف: وصل، دون همزة.','6 lettres : liaison, sans hamza.']],
+[['The masdar of','مصدر الفعل','Le masdar de'],'أنتج','إنتاج',['4 letters: qat\', with kasra.','4 أحرف: قطع مكسورة.','4 lettres : coupure avec kasra.']],
+[['The masdar of','مصدر الفعل','Le masdar de'],'انتظر','انتظار',['5 letters: wasl.','5 أحرف: وصل.','5 lettres : liaison.']],
+[['The order of','أمر الفعل','L\'impératif de'],'كتب','اكتب',['Order of a 3 letter verb: wasl.','أمر الفعل الثلاثي: وصل.','Impératif d\'un verbe de 3 lettres : liaison.']],
+[['The masdar of','مصدر الفعل','Le masdar de'],'أعلن','إعلان',['4 letters: qat\', with kasra.','4 أحرف: قطع مكسورة.','4 lettres : coupure avec kasra.']]]},
+{id:2,weak:1,title:['Hamza at the end of a word','الهمزة في آخر الكلمة','La hamza en fin de mot'],
+sub:['شاطئ, not شاطيء','شاطئ وليس شاطيء','شاطئ, pas شاطيء'],
+rule:[
+['At the end of a word, look only at the letter just before the hamza. Its vowel chooses the seat.','في آخر الكلمة انظري فقط إلى الحرف الذي قبل الهمزة. حركته هي التي تختار مكان الهمزة.','En fin de mot, regardez seulement la lettre juste avant la hamza. Sa voyelle choisit le support.'],
+['Fatha before it: on alif (أ): قرأ، بدأ، ملجأ، مبدأ.','قبلها فتحة: على الألف (أ): قرأ، بدأ، ملجأ، مبدأ.','Fatha avant : sur alif (أ) : قرأ، بدأ، ملجأ.'],
+['Damma before it: on waw (ؤ): التباطؤ، التكافؤ، لؤلؤ.','قبلها ضمة: على الواو (ؤ): التباطؤ، التكافؤ، لؤلؤ.','Damma avant : sur waw (ؤ) : التباطؤ، التكافؤ، لؤلؤ.'],
+['Kasra before it: on ya without dots (ئ): شاطئ، قارئ، هادئ، مبادئ. Nothing else is added: no ي before it.','قبلها كسرة: على ياء بلا نقط (ئ): شاطئ، قارئ، هادئ، مبادئ. ولا نزيد شيئًا: لا ياء قبلها.','Kasra avant : sur un ya sans points (ئ) : شاطئ، قارئ، هادئ. On n\'ajoute rien : pas de ي avant.'],
+['A silent letter or a long vowel (ا، و، ي) before it: alone on the line (ء): جزء، دفء، سماء، وضوء، بريء، شيء.','قبلها حرف ساكن أو حرف مدّ (ا، و، ي): على السطر وحدها (ء): جزء، دفء، سماء، وضوء، بريء، شيء.','Une lettre sans voyelle ou une voyelle longue (ا، و، ي) avant : seule sur la ligne (ء) : جزء، دفء، سماء، بريء، شيء.']],
+ex:[['قرأ',['ر has fatha: on alif','الراء مفتوحة: على الألف','ر a une fatha : sur alif']],['التباطؤ',['ط has damma: on waw','الطاء مضمومة: على الواو','ط a une damma : sur waw']],['شاطئ',['ط has kasra: on ya without dots','الطاء مكسورة: على ياء بلا نقط','ط a une kasra : sur ya sans points']],['جزء',['ز has sukun: on the line','الزاي ساكنة: على السطر','ز est sans voyelle : sur la ligne']],['بريء',['long ي before it: on the line','قبلها ياء مدّ: على السطر','ي long avant : sur la ligne']],['سماء',['long ا before it: on the line','قبلها ألف مدّ: على السطر','ا long avant : sur la ligne']]],
+trick:['Listen to the sound before the hamza. A long «ii» (بريـء) means a real ي, then ء on the line. A short «i» (شاطِـئ) means no ي: the hamza sits on ئ. So يء or ئ, never يئ or both.','اسمعي الصوت قبل الهمزة. إذا كان «ي» طويلة (بريـء) فهناك ياء حقيقية، ثم الهمزة على السطر. وإذا كانت كسرة قصيرة (شاطِـئ) فلا ياء، والهمزة على نبرة (ئ). إمّا «يء» وإمّا «ئ»، ولا نجمع بينهما.','Écoutez le son avant la hamza. Un « ii » long (بريـء) veut dire un vrai ي, puis ء sur la ligne. Un « i » court (شاطِـئ) veut dire pas de ي : la hamza va sur ئ.'],
+mine:['You wrote شاطيء. In شاطئ the ط has a short kasra, there is no long ي. So the hamza sits on ئ, with no ي before it.','كتبتِ «شاطيء». في «شاطئ» الطاء مكسورة كسرة قصيرة، ولا توجد ياء طويلة. فالهمزة على نبرة (ئ) ولا ياء قبلها.','Vous avez écrit شاطيء. Dans شاطئ le ط a une kasra courte, il n\'y a pas de ي long. La hamza va donc sur ئ, sans ي avant.'],
+choose:[
+['هذا الطفل __ جدًا.',['هادئ','هاديء','هادء'],0,['د has kasra: ئ.','الدال مكسورة: ئ.','د a une kasra : ئ.']],
+['__ الطالبُ الكتابَ.',['قرأ','قرء','قرئ'],0,['ر has fatha: أ.','الراء مفتوحة: أ.','ر a une fatha : أ.']],
+['لم أفهم أيَّ __.',['شيء','شيئ','شئ'],0,['ي before it has sukun: ء on the line.','الياء قبلها ساكنة: ء على السطر.','Le ي avant est sans voyelle : ء sur la ligne.']],
+['__ في الفرص مهم.',['التكافؤ','التكافأ','التكافئ'],0,['ف has damma: ؤ.','الفاء مضمومة: ؤ.','ف a une damma : ؤ.']],
+['أنتَ __ من هذا الخطأ.',['بريء','بريئ','بريأ'],0,['Long ي before it: ء on the line.','قبلها ياء مدّ: ء على السطر.','ي long avant : ء sur la ligne.']],
+['جلسنا قرب النار نطلب __.',['الدفء','الدفئ','الدفأ'],0,['ف has sukun: ء on the line.','الفاء ساكنة: ء على السطر.','ف est sans voyelle : ء sur la ligne.']],
+['هذا __ من مبادئ ديننا.',['مبدأ','مبدء','مبدئ'],0,['د has fatha: أ.','الدال مفتوحة: أ.','د a une fatha : أ.']]],
+write:[
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'هاديء','هادئ',['Short kasra on د: ئ, no ي.','كسرة قصيرة على الدال: ئ، دون ياء.','Kasra courte sur د : ئ, sans ي.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'جزئ','جزء',['ز has sukun: on the line.','الزاي ساكنة: على السطر.','ز sans voyelle : sur la ligne.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'ملجئ','ملجأ',['ج has fatha: on alif.','الجيم مفتوحة: على الألف.','ج a une fatha : sur alif.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'التباطئ','التباطؤ',['ط has damma: on waw.','الطاء مضمومة: على الواو.','ط a une damma : sur waw.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'قاريء','قارئ',['Short kasra on ر: ئ, no ي.','كسرة قصيرة على الراء: ئ، دون ياء.','Kasra courte sur ر : ئ, sans ي.']]]},
+{id:3,weak:1,title:['Final alif: ى or ا','الألف في آخر الكلمة: ى أو ا','L\'alif final : ى ou ا'],
+sub:['دعا, not دعى','دعا وليس دعى','دعا, pas دعى'],
+rule:[
+['In a 3 letter word, find where the alif comes from. From waw it is written ا: دعا (يدعو)، نجا (ينجو)، علا (يعلو)، عفا (يعفو)، عصا (عصوان). From ya it is written ى: مشى (يمشي)، رمى (يرمي)، بنى (يبني)، جرى (يجري)، فتى (فتيان).','في الكلمة الثلاثية ابحثي عن أصل الألف. إذا كان أصلها واوًا تُكتب (ا): دعا (يدعو)، نجا (ينجو)، علا (يعلو)، عفا (يعفو)، عصا (عصوان). وإذا كان أصلها ياءً تُكتب (ى): مشى (يمشي)، رمى (يرمي)، بنى (يبني)، جرى (يجري)، فتى (فتيان).','Dans un mot de 3 lettres, cherchez l\'origine de l\'alif. D\'un waw on écrit ا : دعا (يدعو)، نجا (ينجو)، علا (يعلو). D\'un ya on écrit ى : مشى (يمشي)، رمى (يرمي)، بنى (يبني)، فتى (فتيان).'],
+['In a word of 4 letters or more, write ى: أعطى، استشفى، مستشفى، مصطفى، ليلى، كبرى. Except when ي comes just before it: then ا, as in دنيا، قضايا، زوايا، ثريا.','في الكلمة التي فيها 4 أحرف أو أكثر نكتب (ى): أعطى، استشفى، مستشفى، مصطفى، ليلى، كبرى. إلا إذا سبقتها ياء فنكتب (ا): دنيا، قضايا، زوايا، ثريا.','Dans un mot de 4 lettres ou plus, on écrit ى : أعطى، مستشفى، مصطفى، ليلى. Sauf si un ي vient juste avant : alors ا, comme دنيا، قضايا، زوايا.'],
+['Foreign names take ا: موريتانيا، فرنسا، أمريكا، كندا. A few old names keep ى: موسى، عيسى.','الأسماء الأجنبية تُكتب بالألف (ا): موريتانيا، فرنسا، أمريكا، كندا. وأسماء قليلة قديمة تُكتب بالياء: موسى، عيسى.','Les noms étrangers prennent ا : موريتانيا، فرنسا، أمريكا، كندا. Quelques noms anciens gardent ى : موسى، عيسى.'],
+['Small words to learn by heart: على، إلى، حتى، متى، لدى (ى) and إذا، لولا، كلا، ما (ا). And ى has no dots, unlike ي: على (on) and علي (the name) are two words.','كلمات صغيرة تُحفظ: على، إلى، حتى، متى، لدى (بالياء)، وإذا، لولا، كلا، ما (بالألف). والألف المقصورة (ى) بلا نقط، أما الياء (ي) فبنقطتين: «على» حرف و«علي» اسم.','Petits mots à retenir : على، إلى، حتى، متى، لدى (ى) et إذا، لولا، كلا، ما (ا). Et ى n\'a pas de points, à la différence de ي : على (sur) et علي (le prénom) sont deux mots.']],
+ex:[['دعا',['present يدعو, from waw: ا','مضارعه يدعو، أصلها واو: ا','présent يدعو, vient d\'un waw : ا']],['مشى',['present يمشي, from ya: ى','مضارعه يمشي، أصلها ياء: ى','présent يمشي, vient d\'un ya : ى']],['مستشفى',['more than 3 letters: ى','أكثر من 3 أحرف: ى','plus de 3 lettres : ى']],['دنيا',['ي before it: ا','قبلها ياء: ا','ي avant : ا']],['موريتانيا',['foreign name: ا','اسم أجنبي: ا','nom étranger : ا']],['إلى',['small word, learn it: ى','حرف يُحفظ: ى','petit mot à retenir : ى']]],
+trick:['For a 3 letter verb, say its present tense: يدعو ends with و, so دعا. يمشي ends with ي, so مشى. For a noun, say its dual: عصوان, so عصا; فتيان, so فتى.','في الفعل الثلاثي انطقي مضارعه: «يدعو» آخره واو، فنكتب «دعا». و«يمشي» آخره ياء، فنكتب «مشى». وفي الاسم انطقي مثناه: «عصوان» فنكتب «عصا»، و«فتيان» فنكتب «فتى».','Pour un verbe de 3 lettres, dites son présent : يدعو finit par و, donc دعا. يمشي finit par ي, donc مشى. Pour un nom, dites son duel : عصوان donc عصا ; فتيان donc فتى.'],
+mine:['You wrote دعى. Its present is يدعو, with waw, so the alif is written standing: دعا.','كتبتِ «دعى». مضارعه «يدعو» بالواو، فتُكتب الألف قائمة: «دعا».','Vous avez écrit دعى. Son présent est يدعو, avec waw : on écrit l\'alif debout, دعا.'],
+choose:[
+['__ الطفلُ في الحديقة.',['جرى','جرا'],0,['يجري, from ya: ى.','«يجري» أصلها ياء: ى.','يجري, d\'un ya : ى.']],
+['__ الرجلُ من الخطر.',['نجا','نجى'],0,['ينجو, from waw: ا.','«ينجو» أصلها واو: ا.','ينجو, d\'un waw : ا.']],
+['ذهبتُ إلى __ لزيارة المريض.',['المستشفى','المستشفا'],0,['More than 3 letters: ى.','أكثر من 3 أحرف: ى.','Plus de 3 lettres : ى.']],
+['__ دارُ امتحان.',['الدنيا','الدنيى'],0,['ي before it: ا.','قبلها ياء: ا.','ي avant : ا.']],
+['نحن من __.',['موريتانيا','موريتانى'],0,['A foreign name: ا.','اسم أجنبي: ا.','Nom étranger : ا.']],
+['__ المعلمُ الطالبَ كتابًا.',['أعطى','أعطا'],0,['4 letters: ى.','4 أحرف: ى.','4 lettres : ى.']],
+['وضعتُ الكتابَ __ الطاولة.',['على','علا','علي'],0,['The small word على is written with ى, no dots.','الحرف «على» يُكتب بالألف المقصورة بلا نقط.','Le petit mot على s\'écrit avec ى, sans points.']]],
+write:[
+[['The past of','الماضي من','Le passé de'],'يرمي','رمى',['Present ends with ي: ى.','مضارعه بالياء: ى.','Le présent finit par ي : ى.']],
+[['The past of','الماضي من','Le passé de'],'يعلو','علا',['Present ends with و: ا.','مضارعه بالواو: ا.','Le présent finit par و : ا.']],
+[['The past of','الماضي من','Le passé de'],'يبني','بنى',['Present ends with ي: ى.','مضارعه بالياء: ى.','Le présent finit par ي : ى.']],
+[['The past of','الماضي من','Le passé de'],'يعفو','عفا',['Present ends with و: ا.','مضارعه بالواو: ا.','Le présent finit par و : ا.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'قضايى','قضايا',['ي before the alif: ا.','قبل الألف ياء: ا.','ي avant l\'alif : ا.']]]},
+{id:4,weak:1,title:['The five nouns','الأسماء الخمسة','Les cinq noms'],
+sub:['على أبي أحمد, not على أبو أحمد','على أبي أحمد وليس على أبو أحمد','على أبي أحمد, pas على أبو أحمد'],
+rule:[
+['The five nouns are أب، أخ، حم (husband\'s family), فم (فو) and ذو (owner of). When one of them is joined to another word (أبو أحمد، أخوكِ، ذو علم), its ending changes with its place in the sentence.','الأسماء الخمسة هي: أب، أخ، حم (قريب الزوج)، فم (فو)، ذو (صاحب). إذا أُضيفت إلى كلمة بعدها (أبو أحمد، أخوكِ، ذو علم) يتغير آخرها حسب موقعها في الجملة.','Les cinq noms sont أب، أخ، حم (belle-famille), فم (فو) et ذو (qui possède). Quand l\'un d\'eux est joint à un autre mot (أبو أحمد، أخوكِ، ذو علم), sa fin change selon sa place dans la phrase.'],
+['و when it is the doer or the subject (marfu\'): جاء أبو أحمد. أخوكِ مجتهد. كان أبوها مريضًا.','بالواو إذا كانت مرفوعة (فاعل، مبتدأ، اسم كان...): جاء أبو أحمد. أخوكِ مجتهد. كان أبوها مريضًا.','و quand c\'est le sujet (marfu\') : جاء أبو أحمد. أخوكِ مجتهد. كان أبوها مريضًا.'],
+['ا when it is an object or after إنّ (mansub): رأيتُ أبا أحمد. إنّ أخاكِ مجتهد.','بالألف إذا كانت منصوبة (مفعول به، اسم إنّ...): رأيتُ أبا أحمد. إنّ أخاكِ مجتهد.','ا quand c\'est un complément ou après إنّ (mansub) : رأيتُ أبا أحمد. إنّ أخاكِ مجتهد.'],
+['ي after a preposition or another noun (majrur): سلّمتُ على أبي أحمد. ذهبتُ مع أخيكِ. بيتُ أبيها. With «my» (ي) it is always أبي، أخي: جاء أبي، رأيتُ أخي.','بالياء إذا كانت مجرورة (بعد حرف جر أو مضاف إليه): سلّمتُ على أبي أحمد. ذهبتُ مع أخيكِ. بيتُ أبيها. ومع ياء المتكلم تبقى دائمًا «أبي، أخي»: جاء أبي، رأيتُ أخي.','ي après une préposition ou un autre nom (majrur) : سلّمتُ على أبي أحمد. ذهبتُ مع أخيكِ. بيتُ أبيها. Avec « mon » (ي), toujours أبي، أخي : جاء أبي، رأيتُ أخي.']],
+ex:[['جاء أبو أحمد',['doer: و','فاعل: بالواو','sujet : و']],['رأيتُ أبا أحمد',['object: ا','مفعول به: بالألف','complément : ا']],['على أبي أحمد',['after على: ي','بعد حرف الجر: بالياء','après على : ي']],['إنّ أخاكِ مجتهد',['after إنّ: ا','بعد إنّ: بالألف','après إنّ : ا']],['رجلٌ ذو خُلُق',['describes رجلٌ (marfu\'): و','صفة لمرفوع: بالواو','décrit رجلٌ (marfu\') : و']]],
+trick:['Put the name محمد in its place and listen to its end. محمدٌ (u) means و: أبو. محمدًا (a) means ا: أبا. محمدٍ (i) means ي: أبي. Example: سلّمتُ على محمدٍ, so على أبي أحمد.','ضعي اسم «محمد» مكانها واسمعي آخره. «محمدٌ» بالضمة: بالواو (أبو). «محمدًا» بالفتحة: بالألف (أبا). «محمدٍ» بالكسرة: بالياء (أبي). مثال: سلّمتُ على محمدٍ، إذن: على أبي أحمد.','Mettez le nom محمد à sa place et écoutez sa fin. محمدٌ (u) : و, أبو. محمدًا (a) : ا, أبا. محمدٍ (i) : ي, أبي. Exemple : سلّمتُ على محمدٍ, donc على أبي أحمد.'],
+mine:['You wrote على أبو أحمد. After على the word is majrur, so it takes ي: على أبي أحمد. Test: على محمدٍ.','كتبتِ «على أبو أحمد». بعد حرف الجر «على» تكون مجرورة، فتأخذ الياء: «على أبي أحمد». جرّبي: على محمدٍ.','Vous avez écrit على أبو أحمد. Après على le mot est majrur, il prend ي : على أبي أحمد. Testez : على محمدٍ.'],
+choose:[
+['جاء __ فاطمة أمس.',['أبو','أبا','أبي'],0,['Doer (marfu\'): و.','فاعل مرفوع: بالواو.','Sujet (marfu\') : و.']],
+['رأيتُ __ في السوق.',['أخاكِ','أخوكِ','أخيكِ'],0,['Object (mansub): ا.','مفعول به منصوب: بالألف.','Complément (mansub) : ا.']],
+['ذهبتُ مع __.',['أخيكِ','أخوكِ','أخاكِ'],0,['After مع (majrur): ي.','بعد «مع» مجرورة: بالياء.','Après مع (majrur) : ي.']],
+['إنّ __ كريم.',['أباكِ','أبوكِ','أبيكِ'],0,['After إنّ (mansub): ا.','اسم إنّ منصوب: بالألف.','Après إنّ (mansub) : ا.']],
+['هو رجلٌ __ خُلُقٍ.',['ذو','ذا','ذي'],0,['It describes رجلٌ, which is marfu\': و.','صفة لـ«رجلٌ» المرفوع: بالواو.','Il décrit رجلٌ, qui est marfu\' : و.']],
+['كان __ مريضًا.',['أبوها','أباها','أبيها'],0,['Subject of كان (marfu\'): و.','اسم كان مرفوع: بالواو.','Sujet de كان (marfu\') : و.']],
+['سلّمتُ على رجلٍ __ علمٍ.',['ذي','ذو','ذا'],0,['It describes رجلٍ, which is majrur: ي.','صفة لـ«رجلٍ» المجرور: بالياء.','Il décrit رجلٍ, qui est majrur : ي.']]],
+write:[
+[['Write the missing word:','اكتبي الكلمة الناقصة:','Écrivez le mot manquant :'],'جاء (أخ + كِ) أمس','أخوك',['Doer: و.','فاعل: بالواو.','Sujet : و.']],
+[['Write the missing word:','اكتبي الكلمة الناقصة:','Écrivez le mot manquant :'],'رأيتُ (أب + أحمد)','أبا أحمد',['Object: ا.','مفعول به: بالألف.','Complément : ا.']],
+[['Write the missing word:','اكتبي الكلمة الناقصة:','Écrivez le mot manquant :'],'مررتُ بـ (أخ + كَ)','أخيك|بأخيك',['After بـ: ي.','بعد حرف الجر: بالياء.','Après بـ : ي.']],
+[['Write the missing word:','اكتبي الكلمة الناقصة:','Écrivez le mot manquant :'],'إنّ (أب + ها) طبيب','أباها',['After إنّ: ا.','بعد إنّ: بالألف.','Après إنّ : ا.']],
+[['Write the missing word:','اكتبي الكلمة الناقصة:','Écrivez le mot manquant :'],'هذا رجلٌ (ذو أو ذا أو ذي) مالٍ','ذو',['رجلٌ is marfu\': و.','«رجلٌ» مرفوع: بالواو.','رجلٌ est marfu\' : و.']]]},
+{id:5,weak:0,title:['Hamza in the middle of a word','الهمزة في وسط الكلمة','La hamza au milieu du mot'],
+sub:['سُئِل، سؤال، رأس، قراءة','سُئِل، سؤال، رأس، قراءة','سُئِل، سؤال، رأس، قراءة'],
+rule:[
+['Look at two vowels: the hamza\'s own vowel and the vowel of the letter before it. The stronger one wins.','انظري إلى حركتين: حركة الهمزة نفسها، وحركة الحرف الذي قبلها. الحركة الأقوى هي التي تختار.','Regardez deux voyelles : celle de la hamza et celle de la lettre d\'avant. La plus forte gagne.'],
+['The order of strength: kasra is strongest (ئ), then damma (ؤ), then fatha (أ), and sukun is the weakest.','ترتيب القوة: الكسرة أقوى (ئ)، ثم الضمة (ؤ)، ثم الفتحة (أ)، والسكون أضعفها.','L\'ordre de force : la kasra est la plus forte (ئ), puis la damma (ؤ), puis la fatha (أ), et le soukoun est le plus faible.'],
+['Examples: سُئِل (kasra wins: ئ)، بِئْر (kasra: ئ)، فِئَة (kasra: ئ)، سُؤال (damma: ؤ)، مُؤْمِن (damma: ؤ)، رَأْس (fatha: أ)، يَسْأَل (fatha: أ).','أمثلة: سُئِل (الكسرة أقوى: ئ)، بِئْر (الكسرة: ئ)، فِئَة (الكسرة: ئ)، سُؤال (الضمة: ؤ)، مُؤْمِن (الضمة: ؤ)، رَأْس (الفتحة: أ)، يَسْأَل (الفتحة: أ).','Exemples : سُئِل (kasra : ئ)، بِئْر (kasra : ئ)، سُؤال (damma : ؤ)، مُؤْمِن (damma : ؤ)، رَأْس (fatha : أ)، يَسْأَل (fatha : أ).'],
+['One special case: a hamza with fatha after a long ا sits alone on the line: قراءة، تساءل، عباءة. So not قرائة.','حالة خاصة: الهمزة المفتوحة بعد ألف المدّ تُكتب على السطر: قراءة، تساءل، عباءة. فلا نكتب «قرائة».','Un cas spécial : une hamza avec fatha après un ا long s\'écrit seule sur la ligne : قراءة، تساءل، عباءة. Donc pas قرائة.']],
+ex:[['سُئِلَ',['hamza has kasra: ئ','الهمزة مكسورة: ئ','la hamza a une kasra : ئ']],['بِئْر',['kasra before: ئ','قبلها كسرة: ئ','kasra avant : ئ']],['سُؤال',['damma before, fatha on it: damma wins, ؤ','قبلها ضمة وهي مفتوحة: الضمة أقوى، ؤ','damma avant, fatha dessus : damma gagne, ؤ']],['رَأْس',['fatha before, sukun on it: أ','قبلها فتحة وهي ساكنة: أ','fatha avant, soukoun dessus : أ']],['قراءة',['fatha after long ا: on the line','مفتوحة بعد ألف مدّ: على السطر','fatha après ا long : sur la ligne']]],
+trick:['Say the word slowly and catch the two vowels. Any i sound, before or on the hamza, means ئ. If not, any u sound means ؤ. If not, أ.','انطقي الكلمة ببطء والتقطي الحركتين. إذا سمعتِ كسرة قبل الهمزة أو عليها فهي (ئ). وإلا إذا سمعتِ ضمة فهي (ؤ). وإلا فهي (أ).','Dites le mot lentement et repérez les deux voyelles. Un son i, avant ou sur la hamza : ئ. Sinon, un son u : ؤ. Sinon : أ.'],
+choose:[
+['__ الطالبُ المعلمَ دائمًا.',['يسأل','يسئل','يسؤل'],0,['Sukun before, fatha on it: أ.','قبلها ساكن وهي مفتوحة: أ.','Soukoun avant, fatha dessus : أ.']],
+['شربنا من __ عميقة.',['بئر','بأر','بير'],0,['Kasra before: ئ.','قبلها كسرة: ئ.','Kasra avant : ئ.']],
+['هو رجلٌ __ بالله.',['مؤمن','مئمن','مومن'],0,['Damma before, sukun on it: ؤ.','قبلها ضمة وهي ساكنة: ؤ.','Damma avant, soukoun dessus : ؤ.']],
+['عندي __ واحد.',['سؤال','سئال','سأال'],0,['Damma before, fatha on it: damma wins, ؤ.','قبلها ضمة وهي مفتوحة: الضمة أقوى، ؤ.','Damma avant, fatha dessus : damma gagne, ؤ.']],
+['أحبّ __ الكتب.',['قراءة','قرائة','قرأة'],0,['Fatha after long ا: on the line.','مفتوحة بعد ألف مدّ: على السطر.','Fatha après ا long : sur la ligne.']],
+['عندي وجعٌ في __.',['رأسي','رئسي','رؤسي'],0,['Fatha before, sukun on it: أ.','قبلها فتحة وهي ساكنة: أ.','Fatha avant, soukoun dessus : أ.']],
+['هذه __ من الناس.',['فئة','فأة','فءة'],0,['Kasra before: ئ.','قبلها كسرة: ئ.','Kasra avant : ئ.']]],
+write:[
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'رأيس','رئيس',['The hamza has kasra: ئ.','الهمزة مكسورة: ئ.','La hamza a une kasra : ئ.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'مسئلة','مسألة',['Sukun before, fatha on it: أ.','قبلها ساكن وهي مفتوحة: أ.','Soukoun avant, fatha dessus : أ.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'فأة','فئة',['Kasra before: ئ.','قبلها كسرة: ئ.','Kasra avant : ئ.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'سئال','سؤال',['Damma before: ؤ.','قبلها ضمة: ؤ.','Damma avant : ؤ.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'يسئل','يسأل',['Sukun before, fatha on it: أ.','قبلها ساكن وهي مفتوحة: أ.','Soukoun avant, fatha dessus : أ.']]]},
+{id:6,weak:0,title:['Ta marbuta, ha and tanween','التاء المربوطة والهاء والتنوين','Ta marbuta, ha et tanwin'],
+sub:['مدرسة، كتابه، سماءً','مدرسة، كتابه، سماءً','مدرسة، كتابه، سماءً'],
+rule:[
+['ة comes at the end of nouns: it sounds t when you go on (مدرستي) and h when you stop (مدرسَه): مدرسة، فاطمة، شجرة، قضاة.','التاء المربوطة (ة) في آخر الأسماء: تُنطق تاءً عند الوصل (مدرستي) وهاءً عند الوقف (مدرسَه): مدرسة، فاطمة، شجرة، قضاة.','ة vient à la fin des noms : on entend t en enchaînant (مدرستي) et h en s\'arrêtant (مدرسَه) : مدرسة، فاطمة، شجرة.'],
+['ه is a pronoun (كتابه، بيته، رأيته) or part of the word (وجه، فقه، انتبه). It stays h even when you go on.','الهاء (ه) ضمير (كتابه، بيته، رأيته) أو حرف أصلي (وجه، فقه، انتبه). وتبقى هاءً حتى عند الوصل.','ه est un pronom (كتابه، بيته) ou une lettre du mot (وجه، فقه، انتبه). Elle reste h même en enchaînant.'],
+['ت open is in verbs (كتبتْ، ذهبتُ), in feminine plurals (معلمات، بنات) and in some nouns (بيت، صوت، بنت، أخت). It stays t when you stop.','التاء المفتوحة (ت) في الأفعال (كتبتْ، ذهبتُ)، وجمع المؤنث (معلمات، بنات)، وأسماء مثل بيت وصوت وبنت وأخت. وتبقى تاءً عند الوقف.','Le ت ouvert est dans les verbes (كتبتْ), les pluriels féminins (معلمات) et des noms (بيت، صوت، بنت، أخت). Il reste t à l\'arrêt.'],
+['Tanween with fatha adds an alif: كتابًا، بيتًا. No alif after ة (مدرسةً), after a hamza that has ا before it (سماءً، ماءً), or after ى (هدًى، فتًى).','تنوين الفتح نزيد معه ألفًا: كتابًا، بيتًا. ولا نزيدها بعد التاء المربوطة (مدرسةً)، ولا بعد همزة قبلها ألف (سماءً، ماءً)، ولا بعد الألف المقصورة (هدًى، فتًى).','Le tanwin avec fatha ajoute un alif : كتابًا، بيتًا. Pas d\'alif après ة (مدرسةً), après une hamza précédée de ا (سماءً، ماءً), ni après ى (هدًى).']],
+ex:[['مدرسة',['t when going on (مدرستي): ة','تاء عند الوصل (مدرستي): ة','t en enchaînant : ة']],['كتابه',['pronoun his: ه','ضمير الغائب: ه','pronom son : ه']],['بيت',['stays t when stopping: ت','تبقى تاءً عند الوقف: ت','reste t à l\'arrêt : ت']],['كتابًا',['tanween with an alif','تنوين مع ألف','tanwin avec alif']],['سماءً',['ا before the hamza: no alif','قبل الهمزة ألف: بلا ألف','ا avant la hamza : sans alif']]],
+trick:['Stop on the word. If you say h (مدرسَه) it is ة or ه. Then go on with another word: if it turns into t (مدرستُنا) it is ة; if it stays h (كتابُه هنا) it is ه.','قفي على الكلمة: إذا نطقتِها هاءً (مدرسَه) فهي «ة» أو «ه». ثم صِليها بما بعدها: إذا صارت تاءً (مدرستُنا) فهي «ة»، وإذا بقيت هاءً (كتابُه هنا) فهي «ه».','Arrêtez-vous sur le mot. Si vous dites h, c\'est ة ou ه. Puis enchaînez : si ça devient t (مدرستُنا), c\'est ة ; si ça reste h (كتابُه هنا), c\'est ه.'],
+choose:[
+['قرأتُ __ جميلة.',['قصة','قصه','قصت'],0,['t when going on (قصتي): ة.','تاء عند الوصل (قصتي): ة.','t en enchaînant (قصتي) : ة.']],
+['هذا __ أخي.',['بيت','بية','بيه'],0,['Stays t when stopping: ت.','تبقى تاءً عند الوقف: ت.','Reste t à l\'arrêt : ت.']],
+['هذا __ جميل.',['وجه','وجة','وجت'],0,['ه is part of the word: it stays h.','الهاء أصلية: تبقى هاءً.','ه fait partie du mot : il reste h.']],
+['الطالبةُ __ الدرس.',['كتبت','كتبة','كتبه'],0,['A verb: open ت.','فعل: تاء مفتوحة.','Un verbe : ت ouvert.']],
+['اشتريتُ __.',['كتابًا','كتابً','كتابن'],0,['Tanween with fatha adds an alif.','تنوين الفتح مع ألف.','Tanwin avec fatha : on ajoute un alif.']],
+['دخلتُ __ جديدةً.',['مدرسةً','مدرسةًا','مدرستًا'],0,['No alif after ة.','لا ألف بعد التاء المربوطة.','Pas d\'alif après ة.']],
+['شربتُ __ باردًا.',['ماءً','ماءًا','ماءا'],0,['ا before the hamza: no tanween alif.','قبل الهمزة ألف: لا ألف للتنوين.','ا avant la hamza : pas d\'alif de tanwin.']]],
+write:[
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'المدرسه','المدرسة',['t when going on: ة.','تاء عند الوصل: ة.','t en enchaînant : ة.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'فاطمت','فاطمة',['A name, h when stopping: ة.','اسم، هاء عند الوقف: ة.','Un prénom, h à l\'arrêt : ة.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'وجة','وجه',['ه is part of the word.','الهاء أصلية.','ه fait partie du mot.']],
+[['Fix the tanween: رأيتُ','صحّحي التنوين: رأيتُ','Corrigez le tanwin : رأيتُ'],'سماءًا','سماءً',['ا before the hamza: no alif.','قبل الهمزة ألف: بلا ألف.','ا avant la hamza : sans alif.']],
+[['Fix the tanween: اشتريتُ','صحّحي التنوين: اشتريتُ','Corrigez le tanwin : اشتريتُ'],'بيتً','بيتًا',['Tanween with fatha adds an alif.','تنوين الفتح مع ألف.','Tanwin avec fatha : alif.']]]},
+{id:7,weak:0,title:['Silent letters, dad and dha','حروف تُكتب ولا تُنطق، والضاد والظاء','Lettres muettes, dad et dha'],
+sub:['ذهبوا، هذا، نظيف، ضيف','ذهبوا، هذا، نظيف، ضيف','ذهبوا، هذا، نظيف، ضيف'],
+rule:[
+['Written, not said: the alif after the plural waw in verbs (ذهبوا، لم يكتبوا), the و in أولئك and عمرو, and the ل of the sun letters (الشمس، النور). No alif after a waw in a noun (معلمو المدرسة) or a verb whose own last letter is و (يدعو، يرجو).','حروف تُكتب ولا تُنطق: الألف بعد واو الجماعة في الفعل (ذهبوا، لم يكتبوا)، والواو في «أولئك» و«عمرو»، واللام الشمسية (الشمس، النور). ولا ألف بعد واو الاسم (معلمو المدرسة)، ولا بعد واو هي من أصل الفعل (يدعو، يرجو).','Écrit mais pas dit : l\'alif après le waw du pluriel des verbes (ذهبوا), le و de أولئك et عمرو, et le ل des lettres solaires (الشمس). Pas d\'alif après le waw d\'un nom (معلمو المدرسة) ni d\'un verbe dont la dernière lettre est و (يدعو).'],
+['Said, not written: the long a in هذا، هذه، ذلك، لكن، الله، الرحمن. So not هاذا، لاكن.','حروف تُنطق ولا تُكتب: الألف في هذا، هذه، ذلك، لكن، الله، الرحمن. فلا نكتب «هاذا» ولا «لاكن».','Dit mais pas écrit : le a long de هذا، هذه، ذلك، لكن، الله، الرحمن. Donc pas هاذا ni لاكن.'],
+['ض and ظ sound alike in our speech, so learn the words. ظ: ظهر، نظيف، انتظر، عظيم، حفظ، ظلم، ظنّ، نظر، حظّ، لفظ، ظلّ، ظبي. ض: ضيف، أرض، مريض، ضحك، أبيض، رضا، ضعيف، فضل، قاضي، ضوء، بيض.','الضاد والظاء متقاربتان في نطقنا، فاحفظي الكلمات. بالظاء: ظهر، نظيف، انتظر، عظيم، حفظ، ظلم، ظنّ، نظر، حظّ، لفظ، ظلّ، ظبي. وبالضاد: ضيف، أرض، مريض، ضحك، أبيض، رضا، ضعيف، فضل، قاضي، ضوء، بيض.','ض et ظ se ressemblent quand on parle, donc apprenez les mots. ظ : ظهر، نظيف، انتظر، عظيم، حفظ، ظلم، نظر، حظّ. ض : ضيف، أرض، مريض، ضحك، أبيض، ضعيف، فضل، ضوء.']],
+ex:[['ذهبوا',['plural waw in a verb: add ا','واو الجماعة في فعل: نزيد ألفًا','waw du pluriel dans un verbe : alif']],['يدعو',['the و is from the verb: no ا','الواو من أصل الفعل: بلا ألف','le و vient du verbe : sans alif']],['معلمو المدرسة',['a noun: no ا','اسم: بلا ألف','un nom : sans alif']],['هذا',['long a said, not written','ألف تُنطق ولا تُكتب','a long dit, pas écrit']],['نظيف',['from النظافة: ظ','من النظافة: ظ','de النظافة : ظ']],['مريض',['from المرض: ض','من المرض: ض','de المرض : ض']]],
+trick:['For ض or ظ, think of another word from the same family that you are sure of: نظيف comes from نظافة and انتظر comes from نظر, both ظ. The ظ list is short, so learn it; most other words take ض.','في الضاد والظاء فكّري في كلمة من نفس العائلة تعرفينها: «نظيف» من «النظافة»، و«انتظر» من «النظر»، وكلاهما بالظاء. وقائمة الظاء قصيرة، فاحفظيها، وأكثر الكلمات الأخرى بالضاد.','Pour ض ou ظ, pensez à un mot de la même famille dont vous êtes sûre : نظيف vient de نظافة, انتظر de نظر, tous deux avec ظ. La liste des ظ est courte : apprenez-la ; la plupart des autres mots prennent ض.'],
+choose:[
+['الأولاد لم __ بعد.',['يذهبوا','يذهبو'],0,['Plural waw in a verb: add ا.','واو الجماعة في الفعل: نزيد ألفًا.','Waw du pluriel : on ajoute ا.']],
+['هو __ إلى الخير.',['يدعو','يدعوا'],0,['The و is from the verb: no ا.','الواو من أصل الفعل: بلا ألف.','Le و vient du verbe : sans alif.']],
+['__ الكتابُ مفيد.',['هذا','هاذا'],0,['The long a is not written.','الألف تُنطق ولا تُكتب.','Le a long ne s\'écrit pas.']],
+['جاء __ المدرسة.',['معلمو','معلموا'],0,['A noun: no ا.','اسم: بلا ألف.','Un nom : sans alif.']],
+['__ الطالبُ الدرسَ.',['حفظ','حفض'],0,['حفظ is in the ظ list.','«حفظ» من كلمات الظاء.','حفظ est dans la liste des ظ.']],
+['زارنا __ أمس.',['ضيف','ظيف'],0,['ضيف is with ض.','«ضيف» بالضاد.','ضيف s\'écrit avec ض.']],
+['صلّينا __ في المسجد.',['الظهر','الضهر'],0,['ظهر is in the ظ list.','«الظهر» من كلمات الظاء.','ظهر est dans la liste des ظ.']]],
+write:[
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'ذهبو','ذهبوا',['Plural waw in a verb: add ا.','واو الجماعة: نزيد ألفًا.','Waw du pluriel : alif.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'هاذه','هذه',['The long a is not written.','الألف لا تُكتب.','Le a long ne s\'écrit pas.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'انتضر','انتظر',['From النظر: ظ.','من النظر: ظ.','De النظر : ظ.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'الأرظ','الأرض',['أرض is with ض.','«أرض» بالضاد.','أرض s\'écrit avec ض.']],
+[['Fix this word:','صحّحي الكلمة:','Corrigez ce mot :'],'لاكن','لكن',['The long a is not written.','الألف لا تُكتب.','Le a long ne s\'écrit pas.']]]},
+{id:8,weak:0,title:['Grammar review and final test','مراجعة القواعد واختبار أخير','Révision de grammaire et test final'],
+sub:['إنّ وكان، المثنى والجمع، العدد','إنّ وكان، المثنى والجمع، العدد','إنّ وكان، المثنى والجمع، العدد'],
+rule:[
+['إنّ and its sisters (أنّ، كأنّ، لكنّ، ليت، لعلّ): the noun after them is mansub, the news is marfu\': إنّ العلمَ نورٌ.','إنّ وأخواتها (أنّ، كأنّ، لكنّ، ليت، لعلّ): اسمها منصوب وخبرها مرفوع: إنّ العلمَ نورٌ.','إنّ et ses sœurs (أنّ، كأنّ، لكنّ، ليت، لعلّ) : le nom après est mansub, l\'attribut marfu\' : إنّ العلمَ نورٌ.'],
+['كان and its sisters (أصبح، صار، ظلّ، ليس، بات، أمسى): the noun after them is marfu\', the news is mansub: كان الجوُّ جميلًا. ليس الأمرُ سهلًا.','كان وأخواتها (أصبح، صار، ظلّ، ليس، بات، أمسى): اسمها مرفوع وخبرها منصوب: كان الجوُّ جميلًا. ليس الأمرُ سهلًا.','كان et ses sœurs (أصبح، صار، ظلّ، ليس، أمسى) : le nom après est marfu\', l\'attribut mansub : كان الجوُّ جميلًا. ليس الأمرُ سهلًا.'],
+['Dual: ان when marfu\', ين when mansub or majrur (جاء الطالبان، رأيتُ الطالبين). Sound masculine plural: ون when marfu\', ين otherwise (جاء المعلمون، شكرتُ المعلمين).','المثنى: بالألف (ان) في الرفع، وبالياء (ين) في النصب والجر: جاء الطالبان، رأيتُ الطالبين. وجمع المذكر السالم: بالواو (ون) في الرفع، وبالياء (ين) في غيره: جاء المعلمون، شكرتُ المعلمين.','Duel : ان au marfu\', ين au mansub et majrur (جاء الطالبان، رأيتُ الطالبين). Pluriel masculin régulier : ون au marfu\', ين sinon (جاء المعلمون، شكرتُ المعلمين).'],
+['Verbs like يكتبون، تكتبين، يكتبان keep the ن, but lose it after لن، أن، لم and the لا that forbids: لن تذهبوا، لم يكتبوا، لا تتأخري. Numbers 3 to 10 take the opposite gender: ثلاثة كتب، ثلاث بنات.','الأفعال مثل يكتبون وتكتبين ويكتبان تبقى فيها النون، وتُحذف بعد لن وأن ولم ولا الناهية: لن تذهبوا، لم يكتبوا، لا تتأخري. والأعداد من 3 إلى 10 تخالف المعدود: ثلاثة كتب، ثلاث بنات.','Les verbes comme يكتبون، تكتبين، يكتبان gardent le ن, mais le perdent après لن، أن، لم et le لا d\'interdiction : لن تذهبوا، لم يكتبوا. Les nombres de 3 à 10 prennent le genre opposé : ثلاثة كتب، ثلاث بنات.']],
+ex:[['إنّ العلمَ نورٌ',['after إنّ: mansub','اسم إنّ منصوب','après إنّ : mansub']],['كان الجوُّ جميلًا',['news of كان: mansub','خبر كان منصوب','attribut de كان : mansub']],['رأيتُ الطالبين',['dual object: ين','مثنى منصوب: ين','duel complément : ين']],['لن تذهبوا',['after لن: no ن','بعد لن: تُحذف النون','après لن : sans ن']],['ثلاثة كتب',['كتاب is masculine: ثلاثة','«كتاب» مذكر: ثلاثة','كتاب est masculin : ثلاثة']]],
+trick:['This last lesson mixes everything, spelling too. If you miss one, go back to its lesson. When all of these are right, you have fixed the four mistakes from your test.','هذا الدرس الأخير يجمع كل شيء، والإملاء أيضًا. إذا أخطأتِ في سؤال فارجعي إلى درسه. وإذا صحّ كل شيء فقد أصلحتِ الأخطاء الأربعة التي في اختبارك.','Cette dernière leçon mélange tout, l\'orthographe aussi. Si vous ratez une question, revenez à sa leçon. Si tout est juste, vous avez corrigé les quatre erreurs de votre test.'],
+choose:[
+['إنّ __ نورٌ.',['العلمَ','العلمُ','العلمِ'],0,['After إنّ: mansub.','اسم إنّ منصوب.','Après إنّ : mansub.']],
+['أصبح الطالبُ __.',['مجتهدًا','مجتهدٌ','مجتهدٍ'],0,['News of أصبح: mansub.','خبر أصبح منصوب.','Attribut de أصبح : mansub.']],
+['جاء __.',['الطالبان','الطالبين'],0,['Dual doer: ان.','مثنى مرفوع: ان.','Duel sujet : ان.']],
+['شكرتُ __.',['المهندسين','المهندسون'],0,['Plural object: ين.','جمع منصوب: ين.','Pluriel complément : ين.']],
+['لم __ واجبكم.',['تكتبوا','تكتبون'],0,['After لم: the ن goes.','بعد لم: تُحذف النون.','Après لم : le ن tombe.']],
+['الطلابُ __ الآن.',['يدرسون','يدرسوا'],0,['No لن or لم: the ن stays.','لا جازم ولا ناصب: تبقى النون.','Ni لن ni لم : le ن reste.']],
+['في الصفّ __ بناتٍ.',['خمس','خمسة'],0,['بنت is feminine: خمس.','«بنت» مؤنث: خمس.','بنت est féminin : خمس.']],
+['ليس الأمرُ __.',['سهلًا','سهلٌ'],0,['ليس is a sister of كان: mansub.','ليس من أخوات كان: الخبر منصوب.','ليس est une sœur de كان : mansub.']],
+['__ النتائجَ من الملف.',['استخرجتُ','إستخرجتُ'],0,['6 letter verb: hamzat al-wasl.','فعل سداسي: همزة وصل.','Verbe de 6 lettres : liaison.']],
+['جلسنا على __.',['الشاطئ','الشاطيء'],0,['Short kasra before: ئ.','قبلها كسرة: ئ.','Kasra courte avant : ئ.']],
+['__ الرجلُ ربَّه.',['دعا','دعى'],0,['يدعو: ا.','«يدعو»: ا.','يدعو : ا.']],
+['سلّمتُ على __ خالد.',['أبي','أبو','أبا'],0,['After على: ي.','بعد «على»: بالياء.','Après على : ي.']]],
+write:[
+[['Write the word (plural of مجتهد):','اكتبي الكلمة (جمع «مجتهد»):','Écrivez le mot (pluriel de مجتهد) :'],'إنّ الطلابَ ___','مجتهدون',['News of إنّ is marfu\': ون.','خبر إنّ مرفوع: ون.','Attribut de إنّ, marfu\' : ون.']],
+[['Write the word (dual of المعلم):','اكتبي الكلمة (مثنى «المعلم»):','Écrivez le mot (duel de المعلم) :'],'رأيتُ ___','المعلمين',['Object: ين.','مفعول به: ين.','Complément : ين.']],
+[['Write the verb (يذهبون after لن):','اكتبي الفعل («يذهبون» بعد لن):','Écrivez le verbe (يذهبون après لن) :'],'لن ___','يذهبوا',['After لن: the ن goes, add ا.','بعد لن: تُحذف النون وتُزاد الألف.','Après لن : le ن tombe, on ajoute ا.']],
+[['Write the number 3:','اكتبي العدد 3:','Écrivez le nombre 3 :'],'عندي ___ أقلام','ثلاثة',['قلم is masculine: ثلاثة.','«قلم» مذكر: ثلاثة.','قلم est masculin : ثلاثة.']],
+[['Write the number 4:','اكتبي العدد 4:','Écrivez le nombre 4 :'],'عندي ___ صديقات','أربع',['صديقة is feminine: أربع.','«صديقة» مؤنث: أربع.','صديقة est féminin : أربع.']]]}
+];
+const KEY='kerima-arabic-course-v1';
+let S;
+const fresh=()=>({lang:'ar',view:0,done:{},ch:{},wr:{}});
+const app=document.getElementById('app'), headx=document.getElementById('headx');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>T[S.lang], li=()=>({en:0,ar:1,fr:2})[S.lang], tx=v=>v[li()];
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640\u200c\u200d\u200f\u200e]/g,'').replace(/[\s.,،؛:!?؟«»"']/g,'');
+const ready=l=>!!l.rule;
+const nReady=LS.filter(ready).length;
+function langs(){document.getElementById('langs').innerHTML=[['ar','العربية'],['en','English'],['fr','Français']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${S.lang===k}">${n}</button>`).join('')}
+function home(){
+  const t=L(), dn=LS.filter(l=>S.done[l.id]).length;
+  headx.innerHTML=`<div class="wrap hero"><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p><div class="stats"><span>${esc(fmt(t.les,{n:LS.length}))}</span><span>${esc(t.min)}</span><span>${esc(fmt(t.done,{n:dn,t:LS.length}))}</span></div><div class="bar"><i style="width:${Math.round(dn/LS.length*100)}%"></i></div></div>`;
+  app.innerHTML=`${nReady<LS.length?`<p class="later">${esc(t.sample)}</p>`:''}<div class="list">${LS.map(l=>`<button class="item" data-open="${l.id}" ${ready(l)?'':'disabled'}><span class="n">${l.id}</span><span><b>${esc(tx(l.title))}</b><small class="ar">${esc(tx(l.sub))}</small></span><span class="tag ${S.done[l.id]?'done':l.weak?'weak':''}">${esc(S.done[l.id]?t.fin:!ready(l)?t.soon:l.weak?t.weak:t.rev)}</span></button>`).join('')}</div>`;
+}
+function chooseHTML(l){
+  const t=L();
+  return l.choose.map((q,k)=>{const key=l.id+'-'+k, a=S.ch[key];
+    const fill=a!==undefined?q[1][a]:null;
+    const s=esc(q[0]).replace('__',fill?`<b>${esc(fill)}</b>`:'<u>&#8203;</u>');
+    const n=q[1].length, r=(k*2+l.id)%n, ord=q[1].map((x,j)=>(j+r)%n);
+    return `<div class="q"><p class="sent">${s}</p><div class="opts">${ord.map(i=>{const o=q[1][i];return `<button class="opt${a===undefined?'':i===q[2]?' ok':i===a?' no':''}" dir="rtl" data-ch="${key}" data-i="${i}" ${a!==undefined?'disabled':''}>${esc(o)}</button>`}).join('')}</div>${a===undefined?'':`<p class="fb ${a===q[2]?'ok':'no'}">${esc(a===q[2]?t.right:fmt(t.wrong,{a:q[1][q[2]]}))}. ${esc(tx(q[3]))}</p>`}</div>`}).join('');
+}
+function writeHTML(l){
+  const t=L();
+  return l.write.map((w,k)=>{const key=l.id+'-'+k, st=S.wr[key]||{};
+    return `<div class="q"><p class="wq">${esc(tx(w[0]))} <span class="ar">«${esc(w[1])}»</span></p><div class="wr"><input id="w${key}" dir="rtl" lang="ar" autocomplete="off" value="${esc(st.v||'')}" aria-label="${esc(tx(w[0]))} ${esc(w[1])}"><button class="btn small" data-wck="${key}">${esc(t.check)}</button><button class="btn small ghost" data-whint="${key}">${esc(t.hint)}</button><button class="btn small ghost" data-wshow="${key}">${esc(t.show)}</button></div><div id="wf${key}">${wfb(l,k,st)}</div></div>`}).join('');
+}
+function wfb(l,k,st){
+  const t=L(), w=l.write[k];
+  if(st.show) return `<p class="fb no">${esc(fmt(t.ans,{a:w[2].split('|')[0]}))}. ${esc(tx(w[3]))}</p>`;
+  if(st.ok) return `<p class="fb ok">${esc(t.right)}: ${esc(w[2].split('|')[0])}</p>`;
+  if(st.tried) return `<p class="fb no">${esc(t.tryw)}${st.hint?' '+esc(tx(w[3])):''}</p>`;
+  if(st.hint) return `<p class="fb ok">${esc(tx(w[3]))}</p>`;
+  return '';
+}
+function lesson(){
+  const l=LS.find(x=>x.id===S.view), t=L(), i=LS.indexOf(l);
+  const chOk=l.choose.filter((q,k)=>S.ch[l.id+'-'+k]===q[2]).length, wrOk=l.write.filter((w,k)=>(S.wr[l.id+'-'+k]||{}).ok).length;
+  const prev=LS[i-1], next=LS[i+1];
+  headx.innerHTML=`<div class="wrap hero"><button class="crumb" data-go="home">${esc(t.back)}</button><h1>${l.id}. ${esc(tx(l.title))}</h1><p class="ar">${esc(tx(l.sub))}</p></div>`;
+  app.innerHTML=`<div class="card"><h2>${esc(t.ruleH)}</h2><ul class="rule">${l.rule.map(r=>`<li>${esc(tx(r))}</li>`).join('')}</ul></div>
+<div class="card"><h2>${esc(t.exH)}</h2><div class="ex">${l.ex.map(e=>`<div><span class="w">${esc(e[0])}</span><small>${esc(tx(e[1]))}</small></div>`).join('')}</div></div>
+<div class="card trick"><h3>${esc(t.trickH)}</h3><p style="margin:0">${esc(tx(l.trick))}</p>${l.mine?`<div class="mine"><b>${esc(t.mineH)}</b><br>${esc(tx(l.mine))}</div>`:''}</div>
+<div class="card"><h2>${esc(t.p1H)}</h2><p class="score">${esc(fmt(t.sc,{c:chOk,t:l.choose.length}))}</p>${chooseHTML(l)}</div>
+<div class="card"><h2>${esc(t.p2H)}</h2><p class="score">${esc(t.p2hint)} ${esc(fmt(t.sc,{c:wrOk,t:l.write.length}))}</p>${writeHTML(l)}</div>
+<div class="card" style="text-align:center"><button class="btn${S.done[l.id]?' ghost':''}" data-mark="${l.id}">${esc(S.done[l.id]?t.unmark:t.mark)}</button>${S.done[l.id]?`<p class="score" style="margin:10px 0 0">${esc(t.marked)}</p>`:''}</div>
+<div class="nav">${prev&&ready(prev)?`<button class="btn ghost" data-open="${prev.id}">${esc(t.prev)}</button>`:'<span></span>'}${next&&ready(next)?`<button class="btn" data-open="${next.id}">${esc(t.next)}</button>`:`<button class="btn ghost" data-go="home">${esc(t.back)}</button>`}</div>`;
+}
+function render(keep){
+  const t=L();
+  document.documentElement.lang=S.lang; document.documentElement.dir=t.dir;
+  document.title=t.title+' · Kerima Planner'; document.getElementById('brand').textContent=t.title;
+  langs();
+  const y=scrollY;
+  if(S.view&&LS.find(x=>x.id===S.view&&ready(x))) lesson(); else {S.view=0; home()}
+  if(keep) scrollTo(0,y);
+  save();
+}
+function wkey(k){const [id,n]=k.split('-').map(Number); return [LS.find(x=>x.id===id),n]}
+document.addEventListener('input',e=>{const m=e.target.id&&e.target.id.match(/^w(\d+-\d+)$/); if(m){(S.wr[m[1]]=S.wr[m[1]]||{}).v=e.target.value; save()}});
+document.addEventListener('keydown',e=>{const m=e.key==='Enter'&&e.target.id&&e.target.id.match(/^w(\d+-\d+)$/); if(m){e.preventDefault(); const b=document.querySelector(`[data-wck="${m[1]}"]`); b&&b.click()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const d=b.dataset;
+  if(d.lang){S.lang=d.lang; render(true); return}
+  if(d.open){S.view=+d.open; render(); scrollTo(0,0); return}
+  if(d.go==='home'){S.view=0; render(); scrollTo(0,0); return}
+  if(d.ch!==undefined){S.ch[d.ch]=+d.i; render(true); return}
+  if(d.mark){S.done[d.mark]=!S.done[d.mark]; render(true); return}
+  const k=d.wck||d.whint||d.wshow; if(!k) return;
+  const [l,n]=wkey(k), st=S.wr[k]=S.wr[k]||{}, inp=document.getElementById('w'+k);
+  if(inp) st.v=inp.value;
+  if(d.wck){ if(l.write[n][2].split('|').some(x=>norm(st.v||'')===norm(x))){st.ok=true;st.tried=false} else {st.ok=false;st.tried=true} }
+  if(d.whint) st.hint=true;
+  if(d.wshow) st.show=true;
+  save();
+  const f=document.getElementById('wf'+k); if(f) f.innerHTML=wfb(l,n,st);
+  if(d.wck&&st.ok) render(true);
+});
+function start(dd){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  S=Object.assign(fresh(), saved||{}, dd&&dd.view!==undefined?dd:{});
+  ['done','ch','wr'].forEach(k=>{if(typeof S[k]!=='object'||!S[k]) S[k]={}});
+  if(!T[S.lang]) S.lang='ar';
+  render();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
