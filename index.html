@@ -328,8 +328,10 @@ function pushQueue(){const out=[],now=Date.now(),T=todayS();
   if(TMR.run&&TMR.end>now)out.push({id:'t'+TMR.end,at:TMR.end,t:L3('Timer','Minuteur','المؤقت'),b:L3('Time is up','C\'est l\'heure','انتهى الوقت'),k:'tmr'});
   out.sort((a,b)=>a.at-b.at);return out.slice(0,120)}
 let pushT=null;
-function pushSync(){if(!P.pushOn||!P.pushTok)return;clearTimeout(pushT);pushT=setTimeout(async()=>{if(!FB.user||!FB.m||!FB.db)return;const F=FB.m.F,q=pushQueue();
-  try{await F.setDoc(F.doc(FB.db,'users',FB.user.uid,'push',DEVID),{token:P.pushTok,q,next:q.length?q[0].at:0,upd:Date.now(),ua:navigator.userAgent.slice(0,120)},{merge:true})}catch(e){}},800)}
+function pushSync(){clearTimeout(pushT);pushT=setTimeout(async()=>{if(!FB.user||!FB.m||!FB.db)return;const F=FB.m.F,q=pushQueue(),now=Date.now();
+  /* one shared list for the whole account: any device writes it, every phone gets it */
+  try{await F.setDoc(F.doc(FB.db,'users',FB.user.uid,'push','all'),{q,next:q.length?q[0].at:0,upd:now,by:DEVID},{merge:true})}catch(e){}
+  if(P.pushOn&&P.pushTok){try{await F.setDoc(F.doc(FB.db,'users',FB.user.uid,'push',DEVID),{token:P.pushTok,q:[],next:0,upd:now,ua:navigator.userAgent.slice(0,120)},{merge:true})}catch(e){}}},800)}
 async function pushOn(){
   const st=pushState();
   if(st==='home'){toastMsg(L3('First add the app to your Home Screen, then open it from there.','Ajoute d\'abord l\'appli à l\'écran d\'accueil, puis ouvre-la depuis là.','أضيفي التطبيق إلى الشاشة الرئيسية أولا، ثم افتحيه من هناك.'));return}
@@ -2697,7 +2699,7 @@ function fbListen(){
   const F=FB.m.F;if(FB.unsub)FB.unsub();let first=true;
   FB.unsub=F.onSnapshot(F.doc(FB.db,'users',FB.user.uid),snap=>{
     const d=snap.exists()?snap.data():null;
-    if(first){first=false;setTimeout(phSyncUp,4000);
+    if(first){first=false;setTimeout(phSyncUp,4000);setTimeout(()=>{try{pushSync()}catch(_){}},5000);
       if(!d){setrev(Date.now());fbPush();return}
       let o=null;try{o=JSON.parse(d.data)}catch(e){}
       if(o&&(d.rev||0)>lrev()){try{if(lrev()===0)localStorage.setItem('lp4_before_login',localStorage.getItem('lp4')||'')}catch(e){}fbApply(o,d.rev||0)}
