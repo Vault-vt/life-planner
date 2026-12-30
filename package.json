@@ -1,0 +1,8 @@
+{
+  "name": "planner-push",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "send": "node scripts/send-reminders.js", "test": "node scripts/test-mock.js" },
+  "dependencies": { "firebase-admin": "^12.7.0" }
+}
