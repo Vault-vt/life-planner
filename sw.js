@@ -1,4 +1,4 @@
-const CACHE = "planner-v3";
+const CACHE = "planner-v8";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./favicon-32.png"];
 
 self.addEventListener("install", function(e) {
@@ -54,16 +54,19 @@ self.addEventListener("push", function(e) {
     badge: "icon-192.png",
     tag: n.tag || undefined,
     renotify: !!n.tag,
-    data: { url: "./" }
+    data: { go: n.kind || "" }
   }));
 });
 
 self.addEventListener("notificationclick", function(e) {
   e.notification.close();
+  var go = (e.notification.data && e.notification.data.go) || "";
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(list) {
-      for (var i = 0; i < list.length; i++) { if ("focus" in list[i]) return list[i].focus(); }
-      return self.clients.openWindow("./");
+      for (var i = 0; i < list.length; i++) {
+        if ("focus" in list[i]) { try { list[i].postMessage({ go: go }); } catch (err) {} return list[i].focus(); }
+      }
+      return self.clients.openWindow("./" + (go ? "?go=" + encodeURIComponent(go) : ""));
     })
   );
 });
