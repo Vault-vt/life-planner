@@ -411,7 +411,7 @@ function ntGroupDone(g,d){const it=duaList().filter(q=>q[1]===g).map(q=>q[0]).co
 const ntK=s=>({care:'care',sp:'sports',rc:'recipes',trk:'tracks'}[s]||'day');
 function ntItems(d,now,out,ns){
   const N=D.nt,T=todayS(),Q=D.q||{};
-  const add=(key,hm,t,b,k)=>{const m=String(hm||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return;{const dk=N.dys&&Object.keys(N.dys).find(z=>key===z||key.startsWith(z+'r'));if(dk&&N.dys[dk]&&N.dys[dk].length&&!N.dys[dk].includes(wd(d)))return}if(!ns&&ntMuted(key,d))return;const hh=pad2(+m[1])+':'+m[2],at=new Date(d+'T'+hh+':00').getTime();if(!(at>now-NT_BACK))return;out.push({id:('n'+key+d+hh).replace(/[^A-Za-z0-9]/g,''),nk:key,at,t:String(t),b:String(b),k})};
+  const add=(key,hm,t,b,k)=>{const m=String(hm||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return;{const dk=N.dys&&Object.keys(N.dys).find(z=>key===z||key.startsWith(z+'r')||key.startsWith(z+'x'));if(dk&&N.dys[dk]&&N.dys[dk].length&&!N.dys[dk].includes(wd(d)))return}if(!ns&&ntMuted(key,d))return;const hh=pad2(+m[1])+':'+m[2],at=new Date(d+'T'+hh+':00').getTime();if(!(at>now-NT_BACK))return;out.push({id:('n'+key+d+hh).replace(/[^A-Za-z0-9]/g,''),nk:key,at,t:String(t),b:String(b),k})};
   const later=(hm,mins)=>{if(ns)return'';const m=toM(hm)+mins;return m>=1440?'':pad2(Math.floor(m/60))+':'+pad2(m%60)};
   const per=ntPeriod(d),pt=prTimes(d)||{};
   /* prayer times: listed, off unless she turns it on; silent during her period */
@@ -1304,8 +1304,8 @@ function dayLog(d){const T=todayS();if(d>T)return'';const R=[],add=(ic,col,t,a)=
   return card(title(d===T?'What you did today':'What you did this day',R.length+' thing'+(R.length>1?'s':''))+R.map((r,i)=>(i?hr:'')+'<div data-act="'+r[3]+'" style="display:flex;align-items:center;gap:12px;padding:8px 0">'+tile(r[0],r[1],32)+'<span style="flex:1;font-size:13px;font-weight:600;line-height:17px">'+r[2]+'</span>'+sv('M9 18l6-6-6-6',14,c.muted,2)+'</div>').join(''),'#8B73F0')}
 const AUTOK={prayer:['mosque','#2FC7B8'],tracks:['bell','#4FA8E8'],dhikr:['sparkles','#1FA38F'],care:['flower-2','#E86F9A'],quran:['book-open','#1FA38F'],'quran:hifz':['book-open','#1FA38F'],study:['graduation-cap','#4FA8E8'],period:['droplets','#D77ACB'],ramadan:['moon-star','#F2B63C'],recipes:['chef-hat','#D9A06B'],sports:['dumbbell','#FF9A62'],day:['bell','#8A8FA3']};
 /* what comes by itself on a day (water, sleep, adhkar times...): read only, nothing is created */
-function autoOn(d){try{if(!D.nt)ntFix();const out=[];ntItems(d,new Date(d+'T00:00:00').getTime(),out,1);
-  return out.filter(x=>!(x.nk&&ntMuted(x.nk,d))).map(x=>{const m=nkGrp(x.nk)||AUTOK[x.k]||AUTOK.day,hm=new Date(x.at).toTimeString().slice(0,5);return{auto:1,ad:d,ak:x.k,mu:x.nk?ntMuted(x.nk,d):0,id:x.id,nk:x.nk,t:String(x.t).split('\n')[0],s:hm,e:'',k:'Task',rep:'once',col:m[1],ic:m[0],done:{}}})}catch(e){return[]}}
+function autoOn(d){try{if(!D.nt)ntFix();if(!D.nt._mg7g){const M=D.nt.mud||{};Object.keys(M).forEach(x=>{Object.keys(M[x]||{}).forEach(k=>{if(/^(sd|dg|am|ae|as)/.test(k))delete M[x][k]})});D.nt._mg7g=1;try{save()}catch(e){}}const out=[];ntItems(d,new Date(d+'T00:00:00').getTime(),out,1);
+  return out.filter(x=>!(x.nk&&(D.nt.mu||{})[ntMuK(x.nk)])).map(x=>{const m=nkGrp(x.nk)||AUTOK[x.k]||AUTOK.day,hm=new Date(x.at).toTimeString().slice(0,5);return{auto:1,ad:d,ak:x.k,mu:x.nk?ntMuted(x.nk,d):0,id:x.id,nk:x.nk,t:String(x.t).split('\n')[0],s:hm,e:'',k:'Task',rep:'once',col:m[1],ic:m[0],done:{}}})}catch(e){return[]}}
 const AUTODUP=[[/^nqh/,/hifz/i],[/^nam/,/morning adhkar/i],[/^nae/,/evening adhkar/i],[/^nas/,/adhkar.*sleep|sleep.*adhkar|night adhkar/i],[/^nwa/,/water/i],[/^nqw/,/wird/i],[/^nqm/,/muraja/i],[/^nnp/,/phone/i],[/^nsl/,/^sleep/i]];
 function autoDup(a,L){if(AUTODUP.some(([r,t,st])=>r.test(a.id)&&L.some(i=>t.test(i.t||'')&&(!st||i.s===a.s))))return true;
   const m=/^nl([a-z]+)/.exec(a.id);if(m&&a.nk&&/^l/.test(a.nk)){const w=(a.nk.slice(1)==='js'?'javascript':a.nk.slice(1)).toLowerCase();return L.some(i=>String(i.t||'').toLowerCase().includes(w))}return false}
@@ -1321,7 +1321,7 @@ function scopeSheet(ic,col,cb){const old=document.getElementById('ntnf');if(old)
 function autoMute(nk,d,ic,col){const N=D.nt;if(!N)return;const k=ntMuK(nk);N.mu=N.mu||{};N.mud=N.mud||{};
   const was=ntMuted(nk,d);
   if(was){delete N.mu[k];if(N.mud[d])delete N.mud[d][k];save();render();pushSync();return}
-  scopeSheet(ic||'bell',col||'#8B73F0',a=>{if(a==='one'){N.mud[d]=N.mud[d]||{};N.mud[d][k]=1;save();render();pushSync()}else autoTgl(nk)})}
+  scopeSheet(ic||'bell',col||'#8B73F0',a=>{if(a==='one'){const dk=k.replace(/x\d+$/,'');if(/^(sd|dg|am|ae|as)/.test(dk)){N.dys=N.dys||{};let dy=(N.dys[dk]||[]).slice();if(!dy.length)dy=[0,1,2,3,4,5,6];dy=dy.filter(z=>z!==wd(d));if(!dy.length){autoTgl(nk);return}N.dys[dk]=dy;save();render();pushSync();return}N.mud[d]=N.mud[d]||{};N.mud[d][k]=1;save();render();pushSync()}else autoTgl(nk)})}
 function autoTgl(nk){const N=D.nt;if(!N)return;let k=nk;if(/^(am|ae|as)r$/.test(k))k=k.slice(0,2);
   if(k.startsWith('sd')){const kk=k.slice(2),key=(N.sd&&N.sd[kk])?kk:kk.replace(/r$/,'');if(N.sd&&N.sd[key])N.sd[key].on=0}
   else if(k.startsWith('wa'))N.wa.on=0;
@@ -1330,7 +1330,7 @@ function autoTgl(nk){const N=D.nt;if(!N)return;let k=nk;if(/^(am|ae|as)r$/.test(
   else if(N[k])N[k].on=0;
   save();render();pushSync()}
 function autoRow(i){const col=i.col,nk=String(i.nk||''),ic=/^wa/.test(nk)?'glass-water':/^sl/.test(nk)?'bed':/^np/.test(nk)?'smartphone':i.ic,src={prayer:L3('Prayer','Prière','الصلاة'),tracks:L3('Tracks','Suivis','المتابعة'),dhikr:L3('Dhikr','Dhikr','الذكر'),quran:L3('Quran','Coran','القرآن'),study:L3('Study','Études','الدراسة'),period:L3('Period','Règles','الدورة'),ramadan:L3('Ramadan','Ramadan','رمضان'),care:L3('Self-care','Soin','العناية')}[i.ak]||'';
-  return'<div style="display:grid;grid-template-columns:44px 16px minmax(0,1fr);column-gap:8px"><div style="text-align:right;padding-top:2px"><div style="font-size:13px;font-weight:700;line-height:16px">'+i.s+'</div></div><div style="position:relative"><span style="position:absolute;left:7px;top:0;bottom:0;width:2px;background:'+c.line+'"></span><span style="position:absolute;left:2px;top:3px;width:12px;height:12px;border-radius:6px;background:'+col+';border:2px solid '+c.bg+';box-sizing:border-box;box-shadow:0 0 0 1px '+col+'"></span></div><div style="padding-bottom:8px"><div style="box-sizing:border-box;min-height:52px;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:'+pastel(col)+';color:'+c.ink+'"><span style="flex:none;width:30px;height:30px;border-radius:11px;background:'+c.chip+';display:flex;align-items:center;justify-content:center">'+sv(I(ic),17,'currentColor',1.8)+'</span><span style="min-width:0;flex:1"><span style="display:block;font-size:14px;font-weight:700;line-height:18px">'+esc(i.t)+'</span>'+(src?'<span style="display:block;font-size:11px;line-height:14px;color:'+c.muted+'">'+src+'</span>':'')+'</span>'+(i.nk?nfBtn(!i.mu,col,null,'atg:'+String(i.nk).replace(/:/g,'~')+':'+(i.ad||''),null):'')+'</div></div></div>'}
+  return'<div style="display:grid;grid-template-columns:44px 16px minmax(0,1fr);column-gap:8px"><div style="text-align:right;padding-top:2px"><div style="font-size:13px;font-weight:700;line-height:16px">'+i.s+'</div></div><div style="position:relative"><span style="position:absolute;left:7px;top:0;bottom:0;width:2px;background:'+c.line+'"></span><span style="position:absolute;left:2px;top:3px;width:12px;height:12px;border-radius:6px;background:'+col+';border:2px solid '+c.bg+';box-sizing:border-box;box-shadow:0 0 0 1px '+col+'"></span></div><div style="padding-bottom:8px"><div data-asht="'+escA(String(i.nk||'')+'|'+(i.ad||'')+'|'+(i.ak||'')+'|'+i.t)+'" style="box-sizing:border-box;min-height:52px;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:'+pastel(col)+';color:'+c.ink+';cursor:pointer;opacity:'+(autoDone(i.nk,i.ad)?.62:1)+'"><span style="flex:none;width:30px;height:30px;border-radius:11px;background:'+c.chip+';display:flex;align-items:center;justify-content:center">'+sv(I(ic),17,'currentColor',1.8)+'</span><span style="min-width:0;flex:1"><span style="display:block;font-size:14px;font-weight:700;line-height:18px">'+esc(i.t)+'</span>'+(src?'<span style="display:block;font-size:11px;line-height:14px;color:'+c.muted+'">'+src+'</span>':'')+'</span>'+(i.nk?nfBtn(!i.mu,col,null,'atg:'+String(i.nk).replace(/:/g,'~')+':'+(i.ad||''),null):'')+'</div></div></div>'}
 function vDay(mode){
   const T=todayS(),S=dsel();
   const DK=isDesk();
@@ -2973,6 +2973,38 @@ function newItemPick(){const old=document.getElementById('ntnip');if(old)old.rem
     if(f){D.it.splice(D.it.indexOf(f),1);toastMsg(L3('Removed from this day','Retiré de ce jour','أزيل من هذا اليوم'))}
     else{D.it.push({id:nid(),t:r.t,k:r.k,d:S,s:'',e:'',rep:'once',days:[],rem:0,nf:'',src:r.src,pb:'',pl:'',br:'',col:r.col,ic:r.ic,steps:r.steps.map(t=>({t})),nt:r.nt,done:{},from:tb.lab});toastMsg(L3('Added to this day','Ajouté à ce jour','أضيف إلى هذا اليوم'))}
     save();render();draw()})}
+
+/* round 8: tap an automatic day row: I did it + Go to it */
+function autoDone(nk,d){nk=String(nk||'');if(!nk||!d)return false;const m=/^p(Fajr|Dhuhr|Asr|Maghrib|Isha)$/.exec(nk);if(m)return!!(((D.pr||{}).log||{})[d]||{})[m[1]];
+  if(/^sdq_/.test(nk)){const q=duaList().find(x=>ntSdKey('q',x[0])===nk.slice(2).replace(/x\d+$/,''));if(q)return duaSaid(q[0],d)}
+  if(/^sdu_/.test(nk)){const u=(D.du||[]).find(x=>ntSdKey('u',x.id)===nk.slice(2).replace(/x\d+$/,''));if(u)return duaSaid('u'+u.id,d)}
+  return!!((D.adn||{})[d]||{})[nk.replace(/x\d+$/,'')]}
+function autoSetDone(nk,d,on){nk=String(nk||'');const m=/^p(Fajr|Dhuhr|Asr|Maghrib|Isha)$/.exec(nk);
+  if(m){D.pr=D.pr||{};D.pr.log=D.pr.log||{};const L=D.pr.log[d]=D.pr.log[d]||{};if(on)L[m[1]]=1;else delete L[m[1]];return}
+  let id='';if(/^sdq_/.test(nk)){const q=duaList().find(x=>ntSdKey('q',x[0])===nk.slice(2).replace(/x\d+$/,''));if(q)id=q[0]}
+  if(/^sdu_/.test(nk)){const u=(D.du||[]).find(x=>ntSdKey('u',x.id)===nk.slice(2).replace(/x\d+$/,''));if(u)id='u'+u.id}
+  if(id){D.duq=D.duq||{};const L=D.duq[d]=D.duq[d]||{};if(on)L[id]=1;else delete L[id];return}
+  D.adn=D.adn||{};const L=D.adn[d]=D.adn[d]||{},k=nk.replace(/x\d+$/,'');if(on)L[k]=1;else delete L[k]}
+function autoGo(nk,ak){nk=String(nk||'');P.sheet=null;
+  if(/^sd/.test(nk)){const key=nk.slice(2).replace(/x\d+$/,'');let g='';const q=duaList().find(x=>ntSdKey('q',x[0])===key);if(q)g=q[1];else{const u=(D.du||[]).find(x=>ntSdKey('u',x.id)===key);if(u)g=u.g||''}
+    if(/^z_/.test(key)){setView('dhikr');P.dztab='dhikr';render();return}
+    setView('dhikr');P.dztab='dua';if(g)P.duo=g;render();setTimeout(()=>{const el=document.querySelector('[data-ntt="sd.'+key+'.t"]');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'auto',block:'center'})},350);return}
+  if(/^(am|ae|as)/.test(nk)||/^dg/.test(nk)){setView('dhikr');P.dztab=/^dg/.test(nk)?'dua':'dhikr';render();return}
+  if(/^p(Fajr|Dhuhr|Asr|Maghrib|Isha)$/.test(nk)||ak==='prayer'){setView('prayer');render();return}
+  const a=String(ak||'').split(':')[0];const v={tracks:'tracks',quran:'quran',study:'study',period:'period',ramadan:'ramadan',care:'care',dhikr:'dhikr',recipes:'recipes',sports:'sports'}[a]||(/^(wa|sl|np)/.test(nk)?'tracks':/^q/.test(nk)?'quran':/^l/.test(nk)?'study':'');
+  if(v){setView(v);render()}}
+function autoSheet(nk,d,ak,t){const old=document.getElementById('ntnf');if(old)old.remove();const gi=nkGrp(nk)||AUTOK[String(ak||'').split(':')[0]]||AUTOK.day,col=gi[1];
+  const ov=document.createElement('div');ov.id='ntnf';ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(30,25,45,.4);display:flex;align-items:flex-end;justify-content:center';
+  const draw=()=>{const dn=autoDone(nk,d),fut=d>todayS();
+    ov.innerHTML='<div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;border-radius:28px 28px 0 0;background:'+c.surface+';color:'+c.ink+';padding:10px 18px 26px;box-sizing:border-box;box-shadow:0 -10px 40px '+c.soft2+'"><span style="align-self:center;width:40px;height:4px;border-radius:2px;background:'+c.line+'"></span><div style="display:flex;align-items:center;gap:12px">'+tile(gi[0],col,44)+'<div style="flex:1;min-width:0;font-family:Fraunces,serif;font-size:21px;line-height:25px">'+esc(t)+'</div><button data-asa="x" aria-label="Close" style="width:32px;height:32px;border-radius:11px;border:0;background:'+c.soft+';color:'+c.ink+';display:flex;align-items:center;justify-content:center">'+sv('M18 6 6 18M6 6l12 12',16,'currentColor',2)+'</button></div>'
+    +'<div style="display:flex;gap:8px">'+(fut?'':'<button data-asa="dn" style="flex:1;height:52px;border-radius:18px;border:0;cursor:pointer;background:'+(dn?mixc(col,c.surface,isDk()?.72:.84):col)+';color:'+(dn?c.ink:'#fff')+';font-family:Figtree,sans-serif;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 '+mixc(col,'#000',.78)+'">'+sv(dn?'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5':'M20 6 9 17l-5-5',17,'currentColor',3)+(dn?L3('Undo','Annuler','تراجع'):L3('I did it','Je l\'ai fait','أنجزتها'))+'</button>')
+    +'<button data-asa="go" style="'+(fut?'flex:1;':'flex:none;')+'height:52px;padding:0 16px;border-radius:18px;border:0;cursor:pointer;background:'+c.soft+';color:'+c.ink+';font-family:Figtree,sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px">'+L3('Go to it','Y aller','اذهبي إليه')+sv('M9 18l6-6-6-6',14,'currentColor',2.4)+'</button></div></div>'};
+  draw();document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{if(e.target===ov){ov.remove();return}const b=e.target.closest('[data-asa]');if(!b)return;const a=b.dataset.asa;
+    if(a==='x'){ov.remove();return}
+    if(a==='go'){ov.remove();autoGo(nk,ak);return}
+    if(a==='dn'){autoSetDone(nk,d,!autoDone(nk,d));save();pushSync();render();ov.remove()}})}
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-asht]');if(!r)return;if(e.target.closest('[data-act^="atg:"]')||e.target.closest('input,button'))return;e.preventDefault();e.stopPropagation();const p=r.getAttribute('data-asht').split('|');autoSheet(p[0],p[1],p[2],p.slice(3).join('|'))},true);
 /* ---------- round 6: time picker (big hour and minute), clash check, add to my day ---------- */
 (function(){const st=document.createElement('style');st.textContent='input[data-tm]::-webkit-calendar-picker-indicator{display:none}input[data-tm]{cursor:pointer;-webkit-appearance:none;appearance:none;text-align:center}';document.head.appendChild(st)})();
 
@@ -3016,7 +3048,7 @@ function tpOpen(inp,opt){opt=opt||{};const old=document.getElementById('ntpicker
     const cl=ov.querySelector('[data-tpcl]'),tk=ctx.date?tpTaken(ctx.date,val(),ctx.ex):[];
     if(tk.length){const nx=tpNext(ctx.date,val(),ctx.ex),k=tk[0];cl.innerHTML='<div style="display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 10px;background:'+c.soft+';border-left:5px solid '+c.primary+'"><span style="flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:16px">'+L3('At this time: ','À cette heure : ','في هذا الوقت: ')+esc(k.t)+(tk.length>1?' +'+(tk.length-1):'')+'</span>'+(nx?'<button data-tp="nx" data-v="'+nx+'" style="flex:none;height:34px;border-radius:11px;border:0;padding:0 12px;background:'+c.selBg+';color:'+c.selFg+';font-size:12.5px;font-weight:700;cursor:pointer">'+L3('Use ','Utiliser ','استخدمي ')+nx+'</button>':'')+'</div>'}else cl.innerHTML=''};
   const fin=v=>{ov.remove();if(opt.onSet)opt.onSet(v);if(inp){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}};
-  const step=(id,d)=>{if(id==='h')H=(H+d+24)%24;else M=(M+d*5+60)%60;draw()};
+  const step=(id,d)=>{if(id==='h')H=(H+d+24)%24;else M=(M+d+60)%60;draw()};
   draw();
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-tp],[data-tpm]');if(!b){if(e.target===ov)ov.remove();return}
     if(b.dataset.tpm!=null){M=+b.dataset.tpm;draw();return}
